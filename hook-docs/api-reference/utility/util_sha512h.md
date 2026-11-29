@@ -3,6 +3,9 @@
 **Summary.** Compute the SHA-512Half of a buffer — the first 32 bytes of the SHA-512
 digest. This is the hashing primitive Xahau uses throughout (ledger hashes, transaction
 IDs, and, when combined with a namespace prefix, keylet indices).
+<!-- evidence: release commit `d20e8ffb561034101d24668adbe9a513f639cb37` implements
+`util_sha512h` with `ripple::sha512Half`, returning the 32-byte `uint256` digest
+(`src/xrpld/app/hook/detail/HookAPI.cpp:60-63`). -->
 
 **Signature.**
 
@@ -28,6 +31,10 @@ int64_t util_sha512h(
 | `TOO_SMALL` | -4 | `write_len < 32`. |
 | `OUT_OF_BOUNDS` | -1 | A region is out of bounds. |
 
+<!-- evidence: the release wrapper requires at least 32 output bytes, checks both
+WASM regions, writes exactly 32 digest bytes, and the release test covers the
+`TOO_SMALL` and `OUT_OF_BOUNDS` cases (`src/xrpld/app/hook/detail/applyHook.cpp:2996-3021`,
+`src/test/app/SetHook_test.cpp:15788-15802`). -->
 **Common failure patterns.**
 - Sizing the output buffer at 64 bytes and assuming a full SHA-512 — only the first
   32 bytes (SHA-512Half) are produced.
