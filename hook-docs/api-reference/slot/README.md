@@ -4,7 +4,7 @@ sidebarTitle: "Slot APIs"
 
 # Slot APIs
 
-This page documents the seventeen **slot** Hook APIs: the *slot* family (an
+This page documents the **slot** Hook APIs: the *slot* family (an
 efficient handle system for transaction and ledger-object data), the metadata/XPOP slot
 loaders, and the *ledger info* family (sequence, times, hashes, nonces, and keylet
 enumeration). The slot family is documented here; the ledger-info family has its own page,
@@ -32,8 +32,8 @@ server-side handle — and then drills into it.
   free slot for me", and the chosen slot number is returned. Passing a specific number targets
   that slot (overwriting whatever was there).
 - Typical lifecycle:
-  1. [`slot_set`](slot_set.md) loads an object from a **keylet** (34 bytes) or a **transaction
-     id** (32 bytes) into a slot.
+  1. [`slot_set`](slot_set.md) loads an object from a **keylet** (34 bytes) into a slot.
+     <!-- evidence: `fix20261005` makes the former 32-byte transaction-id form return `INVALID_ARGUMENT`; the release implementation accepts only 34-byte keylets (`src/xrpld/app/hook/detail/HookAPI.cpp:2293-2328`, commit `d20e8ffb561034101d24668adbe9a513f639cb37`). -->
   2. [`slot_subfield`](slot_subfield.md) / [`slot_subarray`](slot_subarray.md) drill into that slot,
      placing a subfield or array element into another slot.
   3. [`slot`](slot.md), [`slot_size`](slot_size.md), [`slot_count`](slot_count.md),
@@ -50,18 +50,17 @@ produces the 34-byte serialized keylet these functions expect.
 
 | Function | Purpose |
 |---|---|
-| [`slot_set`](slot_set.md) | Load a ledger object or transaction into a slot. |
+| [`slot_set`](slot_set.md) | Load a ledger object by keylet into a slot. <!-- evidence: `slot_set` accepts only 34-byte keylets under the release's `fix20261005` rules (`src/xrpld/app/hook/detail/HookAPI.cpp:2293-2328`, commit `d20e8ffb561034101d24668adbe9a513f639cb37`). --> |
 | [`slot`](slot.md) | Write a slot's serialized contents to memory (or return as `int64_t`). |
 | [`slot_size`](slot_size.md) | Byte size of the data in a slot. |
 | [`slot_clear`](slot_clear.md) | Free a slot. |
 | [`slot_count`](slot_count.md) | Number of elements in a slotted array. |
 | [`slot_subfield`](slot_subfield.md) | Expand a subfield of a slotted object into a new slot. |
 | [`slot_subarray`](slot_subarray.md) | Expand an array element of a slotted array into a new slot. |
-| [`slot_type`](slot_type.md) | Return a slot field code, or whether an amount is XAH. |
-<!-- evidence: `slot_type` returns `fieldCode` for `flags == 0` and `amount.native()` for `flags == 1` (`src/xrpld/app/hook/detail/applyHook.cpp:2075-2084` in xahaud `origin/release`). -->
+| [`slot_type`](slot_type.md) | Return a slot field code, or whether an amount is XAH. <!-- evidence: `slot_type` returns `fieldCode` for `flags == 0` and `amount.native()` for `flags == 1` (`src/xrpld/app/hook/detail/applyHook.cpp:2108-2117` in release commit `d20e8ffb561034101d24668adbe9a513f639cb37`). --> |
 | [`slot_float`](slot_float.md) | Interpret a slotted amount as an XFL value. |
-| [`meta_slot`](meta_slot.md) | Load the originating transaction's metadata into a slot. |
-| [`xpop_slot`](xpop_slot.md) | Load an XPOP's inner transaction and metadata into two slots. <!-- evidence: `HookAPI::xpop_slot` extracts both objects and returns their slot numbers (`src/xrpld/app/hook/detail/HookAPI.cpp:2405-2458` in xahaud `release`). --> |
+| [`meta_slot`](meta_slot.md) | Load provisional originating-transaction metadata into a slot. <!-- evidence: `HookAPI::meta_slot` requires `hookCtx.result.provisionalMeta` and stores it in the requested or auto-allocated slot (`src/xrpld/app/hook/detail/HookAPI.cpp:2600-2626` in release commit `d20e8ffb561034101d24668adbe9a513f639cb37`). --> |
+| [`xpop_slot`](xpop_slot.md) | Load an XPOP's inner transaction and metadata into two slots. <!-- evidence: `HookAPI::xpop_slot` extracts both objects and returns their slot numbers (`src/xrpld/app/hook/detail/HookAPI.cpp:2629-2692` in release commit `d20e8ffb561034101d24668adbe9a513f639cb37`). --> |
 
 ## Related documents
 
