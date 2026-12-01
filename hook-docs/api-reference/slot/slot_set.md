@@ -36,9 +36,12 @@ retrievable transaction.
 - Passing a specific `slot` overwrites its previous contents; passing `0` returns the newly
   allocated slot number.
 - A keylet with a zero key returns `DOESNT_EXIST`.
-<!-- evidence: slot `0` is replaced with a free slot before the object is stored; a non-zero slot is assigned directly, and a zero key is rejected (`src/xrpld/app/hook/detail/HookAPI.cpp:2093-2105,2129-2140`). -->
-- A hook running later in the same ledger can load a newly stored emitted transaction by its emitted-transaction keylet and then extract `sfEmittedTxn` with [`slot_subfield`](slot_subfield.md). This same-ledger lookup depends on `fix20261005`.
-<!-- evidence: release commit `d20e8ffb561034101d24668adbe9a513f639cb37` stores `sfEmittedTxn` in the template slot with `set()` under `fix20261005`, and the release test verifies that a later hook can load the keylet and find `sfEmittedTxn` (`src/xrpld/app/hook/detail/applyHook.cpp:1547-1579`; `src/test/app/HookAPI_test.cpp:664-717`). -->
+  <!-- evidence: slot `0` is replaced with a free slot before the object is stored; a non-zero slot is assigned directly, and a zero key is rejected (`src/xrpld/app/hook/detail/HookAPI.cpp:2093-2105,2129-2140`). -->
+- A hook running later in the same ledger can load an emitted transaction's entry with its
+  emitted-transaction keylet. With `fix20261005` enabled, [`slot_subfield`](slot_subfield.md)
+  can then extract `sfEmittedTxn` from that slot; without it, `slot_subfield` returns
+  `DOESNT_EXIST` for `sfEmittedTxn` on an entry created earlier in the same ledger.
+  <!-- evidence: under `fix20261005` the emitted entry stores `sfEmittedTxn` in its template slot with `set()`; otherwise it is appended with `emplace_back()` and reads absent until re-serialized (`src/xrpld/app/hook/detail/applyHook.cpp:1566-1579`). The release test slots the entry with `slot_set` in both cases and expects `slot_subfield(sfEmittedTxn)` to succeed only with the fix, `DOESNT_EXIST` otherwise (`src/test/app/HookAPI_test.cpp:687-717`), both in release commit `d20e8ffb561034101d24668adbe9a513f639cb37`. -->
 
 **Minimal example.**
 
