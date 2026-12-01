@@ -41,9 +41,9 @@ returns the value as an `int64_t` (`TOO_BIG` if > 8 bytes).
 - Reading an entry that another account never set → `DOESNT_EXIST`.
 - Supplying a destination buffer smaller than the stored value → `TOO_SMALL`; the value is not
   truncated.
-<!-- Evidence: the wrapper passes the requested value and destination length to
-`WRITE_WASM_MEMORY_OR_RETURN_AS_INT64` in `src/xrpld/app/hook/detail/applyHook.cpp:1749-1755`,
-which checks the length before writing in `include/xrpl/hook/Macro.h:295-303`. -->
+  <!-- Evidence: the wrapper passes the requested value and destination length to
+  `WRITE_WASM_MEMORY_OR_RETURN_AS_INT64` in `src/xrpld/app/hook/detail/applyHook.cpp:1749-1755`,
+  which checks the length before writing in `include/xrpl/hook/Macro.h:295-303`. -->
 
 **Caveats / notes.**
 - Reading foreign state requires **no** grant — any hook can read any account's state if it
