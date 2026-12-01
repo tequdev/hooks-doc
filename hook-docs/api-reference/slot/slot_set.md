@@ -37,9 +37,9 @@ keylet does not resolve to a ledger object.
 - Passing a specific `slot` overwrites its previous contents; passing `0` returns the newly
   allocated slot number.
 - A keylet with a zero key returns `DOESNT_EXIST`.
-<!-- evidence: slot `0` is replaced with a free slot before the object is stored; a non-zero slot is assigned directly, and a zero key is rejected (`src/xrpld/app/hook/detail/HookAPI.cpp:2309-2310,2353-2364` in release commit `d20e8ffb561034101d24668adbe9a513f639cb37`). -->
+  <!-- evidence: slot `0` is replaced with a free slot before the object is stored; a non-zero slot is assigned directly, and a zero key is rejected (`src/xrpld/app/hook/detail/HookAPI.cpp:2309-2310,2353-2364` in release commit `d20e8ffb561034101d24668adbe9a513f639cb37`). -->
 - The ledger RNG state keylet is intentionally unreadable to Hooks and also returns `DOESNT_EXIST`; this prevents one Hook from predicting later RNG draws.
-<!-- evidence: `HookAPI::slot_set` compares the supplied keylet key with `keylet::random().key` and rejects it before reading the ledger view (`src/xrpld/app/hook/detail/HookAPI.cpp:2312-2316` in release commit `d20e8ffb561034101d24668adbe9a513f639cb37`). -->
+  <!-- evidence: `HookAPI::slot_set` compares the supplied keylet key with `keylet::random().key` and rejects it before reading the ledger view (`src/xrpld/app/hook/detail/HookAPI.cpp:2312-2316` in release commit `d20e8ffb561034101d24668adbe9a513f639cb37`). -->
 
 **Minimal example.**
 
