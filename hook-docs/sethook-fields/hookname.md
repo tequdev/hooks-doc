@@ -39,7 +39,7 @@ different accounts, or under different names in the same account's chain.
 2. As the common transaction-level field (any transaction type) —
    `temMALFORMED` if present without `featureHooks` or `featureNamedHooks`
    in shared preflight.
-<!-- `Transactor.cpp:152-160`:
+<!-- `Transactor.cpp:152-164`:
    ```cpp
    if (ctx.tx.isFieldPresent(sfHookName))
    {
@@ -47,7 +47,11 @@ different accounts, or under different names in the same account's chain.
            !ctx.rules.enabled(featureNamedHooks))
            return temMALFORMED;
 
-       if (!SetHook::validateHookName(ctx.tx.getFieldVL(sfHookName), ctx.j))
+       auto const& name = ctx.tx.getFieldVL(sfHookName);
+
+       if (name.size() == 0 && ctx.rules.enabled(fix20260929))
+           return temMALFORMED;
+       if (!SetHook::validateHookName(name, ctx.j))
            return temMALFORMED;
    }
    ```
@@ -86,7 +90,7 @@ message and the code agree once you account for the hex encoding. The name
 must also be valid UTF-8 — a purely random 4-byte
 blob like `DEADBEEF` (hex) fails this even though it passes the length check
 while `"41424344"` encodes ASCII `ABCD`.
-<!-- `URIToken::validateUTF8`; `SetHook_test.cpp:1990-2012`,
+<!-- `isValidUTF8` (`SetHook.cpp:660`); `SetHook_test.cpp:1990-2012`,
 `"DEADBEEF" // not utf-8`; `"41424344"` is used in passing tests. -->
 
 **Transaction-level empty-name rule.** The `sfHookName` carried by the
