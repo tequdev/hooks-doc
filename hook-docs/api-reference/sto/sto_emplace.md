@@ -31,12 +31,12 @@ int64_t sto_emplace(
 | `TOO_SMALL` | -4 | `write_len < sread_len + fread_len`, or a buffer below its minimum (source < 2, field < 2). |
 | `TOO_BIG` | -3 | `sread_len > 16384`, or `fread_len > 4096`. |
 | `MEM_OVERLAP` | -43 | Output overlaps source and/or field buffers. |
-| `PARSE_ERROR` | -18 | Source is malformed (or the injected field's own field id does not match `field_id`). |
+| `PARSE_ERROR` | -18 | Source is malformed, or the injected field is not exactly one well-formed field whose field id matches `field_id`. |
 | `INTERNAL_ERROR` | -2 | Result exceeded the output buffer. |
 
 **Common failure patterns.**
 - Passing only the field payload instead of the fully-formed field (prefix + payload)
-  → wrong output, or `PARSE_ERROR`.
+  → `PARSE_ERROR`.
 - Reusing the source buffer as the output buffer → `MEM_OVERLAP`. Use a distinct
   output buffer.
 - Undersizing the output; always allocate `sread_len + fread_len`.
@@ -45,7 +45,7 @@ int64_t sto_emplace(
 insertion index. If a field with `field_id` already exists it is replaced. The
 source object is validated before insertion; malformed source data returns `PARSE_ERROR`. Use [`sto_erase`](sto_erase.md) to remove a field. This is the
 workhorse for assembling transaction blobs before [`emit`](../emit/emit.md).
-<!-- evidence: in release commit `d20e8ffb561034101d24668adbe9a513f639cb37`, `HookAPI::sto_emplace` validates `source_object` and returns `PARSE_ERROR` (gated by `fix20260929`, enabled on mainnet; `src/xrpld/app/hook/detail/HookAPI.cpp:265-296`). -->
+<!-- evidence: in release commit `d20e8ffb561034101d24668adbe9a513f639cb37`, `HookAPI::sto_emplace` validates `source_object` and returns `PARSE_ERROR` (gated by `fix20260929`, enabled on mainnet; `src/xrpld/app/hook/detail/HookAPI.cpp:291-296`); it parses the injected field with `get_stobject_length` and returns `PARSE_ERROR` when it does not parse, when its parsed length differs from its buffer length, or when its field id differs from `field_id` (gated by `fixHookAPI20251128` and `fix20260929`, both enabled on mainnet; `HookAPI.cpp:298-324`). -->
 
 **Minimal example.**
 

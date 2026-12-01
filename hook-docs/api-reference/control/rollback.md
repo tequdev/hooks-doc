@@ -30,9 +30,11 @@ terminates as a rollback, but records `OUT_OF_BOUNDS` (-1) as the hook execution
 
 **Caveats / notes.**
 - Terminates execution immediately.
-- A hook that returns without calling `accept` behaves like an implicit rollback (see the
-  termination model above), but you should call `rollback` explicitly with a meaningful
-  reason string and code so the failure is diagnosable in metadata.
+- A hook that returns without calling `accept` is rejected like a rollback, but with exit
+  type `UNSET` and no reason string (see [Control APIs](README.md)). Call `rollback`
+  explicitly with a meaningful reason string and code so the failure is diagnosable in
+  metadata.
+  <!-- evidence: `exitType` starts as `UNSET` (gated by `fixXahauV3`, enabled on mainnet) and `exitReason` as an empty string (`src/xrpld/app/hook/detail/applyHook.cpp:1085-1090`); a non-ACCEPT result returns `tecHOOK_REJECTED` (`src/xrpld/app/tx/detail/Transactor.cpp:1481-1498`), release commit `d20e8ffb561034101d24668adbe9a513f639cb37`. -->
 - The common `ASSERT(x)` / `NOPE(x)` macros are thin wrappers around `rollback` (see
   [Control flow: accept / rollback / assert](../../macros/control-flow.md)).
 
