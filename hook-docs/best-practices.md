@@ -27,7 +27,7 @@ worked [Examples](examples/) that demonstrate each idea.
 | [`_g` guard first in every loop](#guard-discipline-g-first-in-every-loop) | Install rejected (`GUARD_MISSING`) if the loop doesn't open with `_g`; `GUARD_VIOLATION (-16)` at runtime if an unguarded/over-iterating path executes anyway |
 | [No user-defined function calls / no `call_indirect`](#no-user-defined-functions-—-inline-everything) | `SetHook` rejected (`temMALFORMED`) |
 | [`memory.grow`, `memory.copy`, `memory.fill` are disallowed](#no-memory-grow-memory-copy-memory-fill) | `SetHook` rejected (`temMALFORMED`) |
-| [Block/loop nesting depth ≤ 16 (32 post-`fixGuardDepth32`)](#bound-nesting-depth) | `SetHook` rejected (`temMALFORMED`) |
+| [Block/loop nesting depth ≤ 32](#bound-nesting-depth) | `SetHook` rejected (`temMALFORMED`) |
 | [Guard-checked worst-case instruction count < 65,535](#keep-hooks-small-and-under-the-instruction-cap) | `SetHook` rejected (`temMALFORMED`) |
 | [Compiled WASM ≤ 65,535 bytes](#keep-hooks-small-and-under-the-instruction-cap) | `SetHook` rejected (`temMALFORMED`) |
 | [Hook chain ≤ 10 hooks per account](#other-install-time-limits) | `SetHook` rejected (`temMALFORMED`) |
@@ -40,8 +40,8 @@ worked [Examples](examples/) that demonstrate each idea.
 Where enforced (source), by rule:
 - `_g` guard first in every loop: include/xrpl/hook/Guard.h (SetHook validator)
 - No user-defined function calls / no call_indirect: include/xrpl/hook/Guard.h (CALL_ILLEGAL, CALL_INDIRECT)
-- memory.grow, memory.copy, memory.fill are disallowed: include/xrpl/hook/Guard.h (MEMORY_GROW, and memory.copy/memory.fill under fix20250131)
-- Block/loop nesting depth <= 16 (32 post-fixGuardDepth32): include/xrpl/hook/Guard.h (NESTING_LIMIT)
+- memory.grow, memory.copy, memory.fill are disallowed: include/xrpl/hook/Guard.h (MEMORY_GROW, and memory.copy/memory.fill gated by fix20250131, enabled on mainnet)
+- Block/loop nesting depth <= 32 (gated by fixGuardDepth32, enabled on mainnet): include/xrpl/hook/Guard.h (NESTING_LIMIT)
 - Guard-checked worst-case instruction count < 65,535: include/xrpl/hook/Guard.h (INSTRUCTION_EXCESS)
 - Compiled WASM <= 65,535 bytes: src/xrpld/app/tx/detail/SetHook.cpp (hook::maxHookWasmSize, WASM_TOO_BIG)
 - Hook chain <= 10 hooks per account: src/xrpld/app/tx/detail/SetHook.cpp (hook::maxHookChainLength)
@@ -103,7 +103,7 @@ resulting WASM installs — a stray real call will be rejected at `SetHook`.
 ### No `memory.grow`, `memory.copy`, `memory.fill`
 
 The guard checker unconditionally rejects `memory.grow` (`MEMORY_GROW`), and
-(since the `fix20250131` guard-rules revision) also rejects the bulk-memory
+also rejects the bulk-memory
 `memory.copy` and `memory.fill` instructions. A hook's linear memory is fixed
 at compile time — don't rely on growing it, and don't rely on the compiler
 lowering `memcpy`/`memset` to these opcodes for large or non-constant-sized
@@ -116,8 +116,8 @@ closes them off entirely rather than trying to bound them.
 
 ### Bound nesting depth
 
-The guard checker enforces a maximum block/loop nesting depth — 16 levels by
-default, 32 under the `fixGuardDepth32` guard-rules revision (`NESTING_LIMIT`).
+The guard checker enforces a maximum block/loop nesting depth of 32 levels
+(`NESTING_LIMIT`).
 Exceeding it rejects the hook at install time.
 <!-- Guard.h: NESTING_LIMIT, "Maximum allowable depth of blocks reached... Flatten your loops and conditions!" -->
 

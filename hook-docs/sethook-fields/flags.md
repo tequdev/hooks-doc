@@ -32,9 +32,8 @@ still legally stored and read on a `ltHOOK_DEFINITION` SLE (see below).
 **Don't confuse this with the transaction-level `sfFlags`.** A `SetHook`
 transaction, like every transaction, carries its own top-level `sfFlags`
 (the standard signing/canonical-signature bits). That field is checked
-independently, unrelated to any `sfHook` object's flags, and gated by
-`fixInvalidTxFlags`.
-<!-- `SetHook::preflight`,
+independently, unrelated to any `sfHook` object's flags.
+<!-- `SetHook::preflight` (gated by `fixInvalidTxFlags`, enabled on mainnet),
 `src/xrpld/app/tx/detail/SetHook.cpp:745-750`:
 
 ```cpp

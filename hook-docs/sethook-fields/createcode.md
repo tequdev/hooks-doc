@@ -187,12 +187,8 @@ SetHook_test.cpp:799-891.
 -->
 
 **Verified example — WASM containing `memory.fill`/`memory.copy`.** These
-instructions are rejected as malformed (`temMALFORMED`) only once
-`fix20250131` is enabled; before the fix they pass guard/smoke validation
-and `tesSUCCESS`. This shows guard validation rules are themselves
-amendment-gated and can change what `sfCreateCode` accepts across network
-upgrades.
-<!-- SetHook_test.cpp:2038-2081, "Test fill/copy" -->
+instructions are rejected as malformed (`temMALFORMED`).
+<!-- SetHook_test.cpp:2038-2081, "Test fill/copy"; the rejection is gated by `fix20250131`, enabled on mainnet -->
 
 **Common mistakes:**
 - Treating "omitted" and "empty" as equivalent. Omitting `sfCreateCode`

@@ -144,41 +144,34 @@ directory and erases every `ltHOOK_STATE` entry found.
 `namespacesToDestroy`; `keylet::hookStateDir(account, ns)`;
 `SetHook.cpp:2119-2124`; `SetHook.cpp:902-907`. -->
 
-- **`fixNSDelete` gates two behaviors** (`ctx.rules.enabled(fixNSDelete)`,
-  with the feature declared in the server source):
-  <!-- `include/xrpl/protocol/detail/features.macro:88`. -->
-  1. **A per-transaction cap.** With the fix, at most
+- **Namespace deletion has two behaviors:**
+  <!-- Gated by `ctx.rules.enabled(fixNSDelete)`, enabled on mainnet; `include/xrpl/protocol/detail/features.macro:88`. -->
+  1. **A per-transaction cap.** At most
      256 entries are deleted per `SetHook`; if more
      remain, the function returns `tesPARTIAL`
      and the caller must resubmit an identical `hsoNSDELETE` to continue.
-     Without the fix, the loop is unbounded and deletes the entire namespace
-     in one pass.
      <!-- `hook::maxNamespaceDelete()` at
      `include/xrpl/hook/Enum.h:112-117`; `SetHook.cpp:950-954,1058`. -->
-  2. **Owner-reserve refund.** With the fix, `sleAccount`'s `sfOwnerCount`
-     is reduced according to the number of entries deleted. **Without the
-     fix, the reserve is never refunded**
-     even though the state entries are gone — a real pre-fix reserve
-     accounting bug, confirmed by the verified example below.
+  2. **Owner-reserve refund.** `sleAccount`'s `sfOwnerCount`
+     is reduced according to the number of entries deleted.
      <!-- `toDelete.size() * scale`; `SetHook.cpp:1040-1052`,
      `adjustOwnerCount`. -->
 - `sfHookStateCount` on the account is decremented by the number of entries
-  actually deleted regardless of the fix.
+  actually deleted.
   <!-- `SetHook.cpp:1025-1038`. -->
 - The namespace is removed from the account's `sfHookNamespaces` tracking
   vector only on a **complete** (non-partial) delete.
   <!-- `SetHook.cpp:1054-1055`. -->
 
-**Verified example — pre-fix reserve leak vs. post-fix partial delete:**
+**Verified example — partial delete:**
 a hook writes 256 Hook State entries (`sfOwnerCount` reaches 258). One
 `hsoNSDELETE` transaction is submitted for that namespace:
 <!-- `SetHook_test.cpp:1153-1272`, "Checks partial nsdelete operation". -->
 
-| `fixNSDelete` | Result | Directory after | `sfOwnerCount` after |
+| Submission | Result | Directory after | `sfOwnerCount` after |
 |---|---|---|---|
-| disabled | `tesSUCCESS` (single pass, unbounded) | gone | **still 258** (reserve not refunded — bug) |
-| enabled | `tesPARTIAL` (capped at 256) | still present | 2 (256 entries refunded) |
-| enabled, resubmitted | `tesSUCCESS` | gone | 1 (fully refunded) |
+| first | `tesPARTIAL` (capped at 256) | still present | 2 (256 entries refunded) |
+| resubmitted | `tesSUCCESS` | gone | 1 (fully refunded) |
 
 **Common mistakes:**
 - Assuming `hsoNSDELETE`'s `sfHookNamespace` must match a namespace
@@ -189,9 +182,6 @@ a hook writes 256 Hook State entries (`sfOwnerCount` reaches 258). One
   literally `hsoNSDELETE`. It also fires as a side effect on any other
   operation (notably `hsoDELETE`), but targets the chain slot's *previous*
   namespace rather than a namespace named in the same transaction.
-- Relying on pre-`fixNSDelete` behavior for reserve accounting — before the
-  fix, deleting a namespace's state does not return the owner reserve it
-  was consuming.
 - Forgetting `tesPARTIAL` requires a resubmission with the *same*
   `sfHookNamespace` (and `hsfNSDELETE` flag) to finish deleting namespaces
   larger than 256 entries.

@@ -123,8 +123,7 @@ chains exceed the same 256.
 at its top. The HookSet validator, with log codes `GUARD_IMPORT` and
 `GUARD_MISSING`, rejects hooks whose loops are not properly guarded. At
 runtime, exceeding a guard's iteration count returns `GUARD_VIOLATION`
-(`-16`). The guard rules are versioned by amendments: `GuardRuleFix20250131`
-and `GuardRuleDepth32`, gated by `fix20250131` and `fixGuardDepth32`. See
+(`-16`). See
 [Compiling Hooks](compiling.md) for the full validator behavior.
 <!-- include/xrpl/hook/Guard.h; GUARD_IMPORT, GUARD_MISSING in Enum.h; getGuardRulesVersion in Enum.h. GUARD_PARAMETERS (Enum.h:181) is defined but not raised by any code path in this checkout — grep of src/ and include/ finds only its own definition. -->
 
