@@ -40,21 +40,17 @@ different accounts, or under different names in the same account's chain.
    `temMALFORMED` if present without `featureHooks` or `featureNamedHooks`
    in shared preflight.
    <!-- `Transactor.cpp:152-164`:
-   ```cpp
    if (ctx.tx.isFieldPresent(sfHookName))
    {
        if (!ctx.rules.enabled(featureHooks) ||
            !ctx.rules.enabled(featureNamedHooks))
            return temMALFORMED;
-
        auto const& name = ctx.tx.getFieldVL(sfHookName);
-
        if (name.size() == 0 && ctx.rules.enabled(fix20260929))
            return temMALFORMED;
        if (!SetHook::validateHookName(name, ctx.j))
            return temMALFORMED;
    }
-   ```
    -->
    The same validation also enforces the length/UTF-8 rule below for
    *every* transaction carrying `sfHookName`, not only `SetHook`.
