@@ -56,11 +56,11 @@ Evidence:
 - For an `STI_AMOUNT` field like `sfAmount` the serialized form is 8 bytes for native XAH
   (drops with the high bits set) or 48 bytes for an IOU/issued amount; size your buffer for
   the worse case (see [Amount and STO helpers](../../macros/amount-and-sto.md) `AMOUNT_TO_DROPS`).
-- During an emit-failure callback with `fix20261005` enabled, `otxn_field` reads from the
+- During an emit-failure callback, `otxn_field` reads from the
   original emitted transaction rather than the `ttEMIT_FAILURE` pseudo-transaction. A field
   present only on the emitted transaction is therefore available, while a field present only
   on the pseudo-transaction returns `DOESNT_EXIST`.
-  <!-- evidence: `fix20261005` captures the original emitted transaction before the pseudo-transaction erases its ledger entry and hands it to the callback (`src/xrpld/app/tx/detail/Transactor.cpp:2112-2128`, `src/xrpld/app/hook/detail/applyHook.cpp:1048-1065`), and `HookAPI::otxn_field` checks field presence on that object before returning it (`src/xrpld/app/hook/detail/HookAPI.cpp:1587-1606`), Xahau release commit `d20e8ffb561034101d24668adbe9a513f639cb37`. -->
+  <!-- evidence: `fix20261005` (enabled on mainnet) captures the original emitted transaction before the pseudo-transaction erases its ledger entry and hands it to the callback (`src/xrpld/app/tx/detail/Transactor.cpp:2112-2128`, `src/xrpld/app/hook/detail/applyHook.cpp:1048-1065`), and `HookAPI::otxn_field` checks field presence on that object before returning it (`src/xrpld/app/hook/detail/HookAPI.cpp:1587-1606`), Xahau release commit `d20e8ffb561034101d24668adbe9a513f639cb37`. -->
 - To parse a returned amount as a floating value, prefer loading the transaction into a slot
   and using [`slot_float`](../slot/slot_float.md), or the STO helpers in
   [utility](../sto/README.md).

@@ -17,23 +17,24 @@ int64_t rollback(uint32_t read_ptr, uint32_t read_len, int64_t error_code);
 | `read_len` | `uint32_t` | Length of the reason string. Capped at 256 bytes (longer input is truncated). |
 | `error_code` | `int64_t` | Application-defined code recorded as `sfHookReturnCode`. |
 
-<!-- evidence: `HOOK_EXIT` in `include/xrpl/hook/Macro.h:235-275` caps `read_len` at 256, skips the memory read when `read_ptr` is zero, validates a non-zero pointer after truncation, and normally returns `RC_ROLLBACK`. With `fix20260929` enabled, an out-of-bounds reason also sets `ExitType::ROLLBACK`, records `OUT_OF_BOUNDS`, and returns `RC_ROLLBACK`; the release marks this fix supported and DefaultYes (`include/xrpl/protocol/detail/features.macro:40` from xahaud commit `d20e8ffb561034101d24668adbe9a513f639cb37`, release `2026.10.13-release+4119`). -->
+<!-- evidence: `HOOK_EXIT` in `include/xrpl/hook/Macro.h:235-275` caps `read_len` at 256, skips the memory read when `read_ptr` is zero, validates a non-zero pointer after truncation, and normally returns `RC_ROLLBACK`. An out-of-bounds reason also sets `ExitType::ROLLBACK`, records `OUT_OF_BOUNDS`, and returns `RC_ROLLBACK`; the path is gated by `fix20260929`, enabled on mainnet; the release marks this fix supported and DefaultYes (`include/xrpl/protocol/detail/features.macro:40` from xahaud commit `d20e8ffb561034101d24668adbe9a513f639cb37`, release `2026.10.13-release+4119`). -->
 
 **Return value.** Terminates execution and normally returns `RC_ROLLBACK` (-19) to the VM.
-If a supplied reason string is out of bounds and `fix20260929` is enabled, it still
+If a supplied reason string is out of bounds, it still
 terminates as a rollback, but records `OUT_OF_BOUNDS` (-1) as the hook execution exit code.
-Before that fix, the API returned `OUT_OF_BOUNDS` directly.
 
 **Common failure patterns.**
-- An out-of-bounds reason string is a visible rollback under `fix20260929`, with
+- An out-of-bounds reason string is a visible rollback, with
   `OUT_OF_BOUNDS` recorded as the exit code.
 - Assuming rollback only aborts "your" logic — it rejects the whole originating transaction.
 
 **Caveats / notes.**
 - Terminates execution immediately.
-- A hook that returns without calling `accept` behaves like an implicit rollback (see the
-  termination model above), but you should call `rollback` explicitly with a meaningful
-  reason string and code so the failure is diagnosable in metadata.
+- A hook that returns without calling `accept` is rejected like a rollback, but with exit
+  type `UNSET` and no reason string (see [Control APIs](README.md)). Call `rollback`
+  explicitly with a meaningful reason string and code so the failure is diagnosable in
+  metadata.
+  <!-- evidence: `exitType` starts as `UNSET` (gated by `fixXahauV3`, enabled on mainnet) and `exitReason` as an empty string (`src/xrpld/app/hook/detail/applyHook.cpp:1085-1090`); a non-ACCEPT result returns `tecHOOK_REJECTED` (`src/xrpld/app/tx/detail/Transactor.cpp:1481-1498`), release commit `d20e8ffb561034101d24668adbe9a513f639cb37`. -->
 - The common `ASSERT(x)` / `NOPE(x)` macros are thin wrappers around `rollback` (see
   [Control flow: accept / rollback / assert](../../macros/control-flow.md)).
 

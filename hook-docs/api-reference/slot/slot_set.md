@@ -1,7 +1,7 @@
 # slot_set
 
 **Summary.** Load a ledger object identified by a serialized keylet into a slot.
-<!-- evidence: in release commit `d20e8ffb561034101d24668adbe9a513f639cb37`, `HookAPI::slot_set` accepts 34-byte keylets; under `fix20261005`, 32-byte transaction hashes return `INVALID_ARGUMENT` (`src/xrpld/app/hook/detail/HookAPI.cpp:2291-2348`). -->
+<!-- evidence: in release commit `d20e8ffb561034101d24668adbe9a513f639cb37`, `HookAPI::slot_set` accepts 34-byte keylets; gated by `fix20261005` (enabled on mainnet), 32-byte transaction hashes return `INVALID_ARGUMENT` (`src/xrpld/app/hook/detail/HookAPI.cpp:2291-2348`). -->
 
 **Signature.**
 
@@ -31,9 +31,8 @@ keylet does not resolve to a ledger object.
 
 **Caveats / notes.**
 - 34 bytes = a serialized keylet (2-byte type + 32-byte key), as produced by
-  [`util_keylet`](../utility/util_keylet.md). The former 32-byte transaction-id input is no
-  longer accepted when `fix20261005` is enabled.
-<!-- evidence: `HookAPI::slot_set` rejects non-34-byte input under `fix20261005` before attempting transaction lookup (`src/xrpld/app/hook/detail/HookAPI.cpp:2293-2328` in release commit `d20e8ffb561034101d24668adbe9a513f639cb37`). -->
+  [`util_keylet`](../utility/util_keylet.md). A 32-byte transaction-id input is not accepted.
+<!-- evidence: `HookAPI::slot_set` rejects non-34-byte input (gated by `fix20261005`, enabled on mainnet) before attempting transaction lookup (`src/xrpld/app/hook/detail/HookAPI.cpp:2293-2328` in release commit `d20e8ffb561034101d24668adbe9a513f639cb37`). -->
 - Passing a specific `slot` overwrites its previous contents; passing `0` returns the newly
   allocated slot number.
 - A keylet with a zero key returns `DOESNT_EXIST`.
@@ -41,10 +40,9 @@ keylet does not resolve to a ledger object.
 - The ledger RNG state keylet is intentionally unreadable to Hooks and also returns `DOESNT_EXIST`; this prevents one Hook from predicting later RNG draws.
   <!-- evidence: `HookAPI::slot_set` compares the supplied keylet key with `keylet::random().key` and rejects it before reading the ledger view (`src/xrpld/app/hook/detail/HookAPI.cpp:2312-2316` in release commit `d20e8ffb561034101d24668adbe9a513f639cb37`). -->
 - A hook running later in the same ledger can load an emitted transaction's entry with its
-  emitted-transaction keylet. With `fix20261005` enabled, [`slot_subfield`](slot_subfield.md)
-  can then extract `sfEmittedTxn` from that slot; without it, `slot_subfield` returns
-  `DOESNT_EXIST` for `sfEmittedTxn` on an entry created earlier in the same ledger.
-  <!-- evidence: under `fix20261005` the emitted entry stores `sfEmittedTxn` in its template slot with `set()`; otherwise it is appended with `emplace_back()` and reads absent until re-serialized (`src/xrpld/app/hook/detail/applyHook.cpp:1566-1579`). The release test slots the entry with `slot_set` in both cases and expects `slot_subfield(sfEmittedTxn)` to succeed only with the fix, `DOESNT_EXIST` otherwise (`src/test/app/HookAPI_test.cpp:687-717`), both in release commit `d20e8ffb561034101d24668adbe9a513f639cb37`. -->
+  emitted-transaction keylet. [`slot_subfield`](slot_subfield.md)
+  can then extract `sfEmittedTxn` from that slot.
+  <!-- evidence: gated by `fix20261005` (enabled on mainnet), the emitted entry stores `sfEmittedTxn` in its template slot with `set()`; otherwise it is appended with `emplace_back()` and reads absent until re-serialized (`src/xrpld/app/hook/detail/applyHook.cpp:1566-1579`). The release test slots the entry with `slot_set` in both cases and expects `slot_subfield(sfEmittedTxn)` to succeed only with the fix (`src/test/app/HookAPI_test.cpp:687-717`), both in release commit `d20e8ffb561034101d24668adbe9a513f639cb37`. -->
 
 **Minimal example.**
 

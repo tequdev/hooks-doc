@@ -23,14 +23,12 @@ int64_t sto_subarray(uint32_t read_ptr, uint32_t read_len, uint32_t array_id);
 
 **Caveats.** If the buffer begins with an array wrapper (`0xFn`), the implementation
 unwraps it before indexing; a raw array from `sto_subfield`/`slot_subfield` works
-directly. The `fixHookAPI20251128` amendment corrects unwrapping for field values > 15
-(two-byte wrappers `0xF0 nn`) — behavior differs slightly before/after that amendment
-for such arrays. Under `fix20260929`, the input is validated before indexing, so malformed
+directly. Unwrapping handles field values > 15
+(two-byte wrappers `0xF0 nn`). The input is validated before indexing, so malformed
 serialized data (including a wrapped array whose last byte is not the array end marker
-`0xF1`) returns
-`PARSE_ERROR`; this pre-validation is not performed before that amendment. Up to 1024
+`0xF1`) returns `PARSE_ERROR`. Up to 1024
 elements are scanned.
-<!-- evidence: in release commit `d20e8ffb561034101d24668adbe9a513f639cb37`, `HookAPI::sto_subarray` validates the input and wrapped-array trailing terminator when `fix20260929` is enabled (`src/xrpld/app/hook/detail/HookAPI.cpp:175-195`). -->
+<!-- evidence: in release commit `d20e8ffb561034101d24668adbe9a513f639cb37`, `HookAPI::sto_subarray` validates the input and wrapped-array trailing terminator (gated by `fix20260929`, enabled on mainnet; `src/xrpld/app/hook/detail/HookAPI.cpp:175-195`). -->
 
 **Minimal example.**
 

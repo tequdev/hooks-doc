@@ -17,15 +17,13 @@ int64_t float_set(int32_t exponent, int64_t mantissa);
 
 **Return value.** The normalized XFL. A `mantissa` of `0` returns the XFL `0` (the `exponent`
 is ignored). The range check applies to the exponent after the mantissa is normalized to 16
-digits. With `fix20261005` enabled, an exponent above the XFL range returns
-`EXPONENT_OVERSIZED` (-28) and an exponent below the range returns `EXPONENT_UNDERSIZED` (-29);
-without that amendment both return `INVALID_FLOAT` (-10024).
-<!-- evidence: in release commit `d20e8ffb561034101d24668adbe9a513f639cb37`, `HookAPI::float_set` maps normalized overflow and underflow to `EXPONENT_OVERSIZED` and `EXPONENT_UNDERSIZED` when `fix20261005` is enabled and to `INVALID_FLOAT` otherwise (`src/xrpld/app/hook/detail/HookAPI.cpp:1032-1058`); `normalize_xfl` only fails with `XFL_OVERFLOW` and returns 0 on underflow (`src/xrpld/app/hook/HookAPI.h:182-289`). -->
+digits. An exponent above the XFL range returns
+`EXPONENT_OVERSIZED` (-28) and an exponent below the range returns `EXPONENT_UNDERSIZED` (-29).
+<!-- evidence: in release commit `d20e8ffb561034101d24668adbe9a513f639cb37`, `HookAPI::float_set` maps normalized overflow and underflow to `EXPONENT_OVERSIZED` and `EXPONENT_UNDERSIZED` when `fix20261005` (enabled on mainnet) is set and to `INVALID_FLOAT` otherwise (`src/xrpld/app/hook/detail/HookAPI.cpp:1032-1058`); `normalize_xfl` only fails with `XFL_OVERFLOW` and returns 0 on underflow (`src/xrpld/app/hook/HookAPI.h:182-289`). -->
 
 **Common failure patterns.**
 - An exponent/mantissa combination that normalizes above or below the representable range →
-  `EXPONENT_OVERSIZED` or `EXPONENT_UNDERSIZED`, respectively (`INVALID_FLOAT` without
-  `fix20261005`). For example, `float_set(96, 1)` normalizes to exponent 81 and fails, while
+  `EXPONENT_OVERSIZED` or `EXPONENT_UNDERSIZED`, respectively. For example, `float_set(96, 1)` normalizes to exponent 81 and fails, while
   `float_set(95, 1)` succeeds.
   <!-- evidence: release tests assert the exponent errors under `fix20261005` (and `INVALID_FLOAT` otherwise) for `float_set(-97, 1)`, `float_set(+97, 1)`, `float_set(96, 1)`, and `float_set(-82, 1)`, and success for `float_set(95, 1)` and `float_set(-81, 1)` (`src/test/app/HookAPI_test.cpp:1959-1983`). -->
 

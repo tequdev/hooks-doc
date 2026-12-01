@@ -23,7 +23,7 @@ int64_t sto_validate(uint32_t tread_ptr, uint32_t tread_len);
 | invalid | 0 | A field failed to parse, or trailing/short bytes remain. |
 | `OUT_OF_BOUNDS` | -1 | Region out of bounds. |
 
-<!-- evidence: With `fix20261005`, `sto_validate` returns false for buffers shorter than two bytes instead of `TOO_SMALL`; the release test covers empty, one-byte, and one-byte field-code inputs (`src/xrpld/app/hook/detail/HookAPI.cpp:72-81`, `src/test/app/HookAPI_test.cpp:4711-4741`, release commit `d20e8ffb561034101d24668adbe9a513f639cb37`). -->
+<!-- evidence: `sto_validate` returns false for buffers shorter than two bytes (gated by `fix20261005`, enabled on mainnet); the release test covers empty, one-byte, and one-byte field-code inputs (`src/xrpld/app/hook/detail/HookAPI.cpp:72-81`, `src/test/app/HookAPI_test.cpp:4711-4741`, release commit `d20e8ffb561034101d24668adbe9a513f639cb37`). -->
 
 **Caveats.** Validation is structural (well-formed field encoding), not semantic — it
 does not check that required fields are present for a given object type, nor that
