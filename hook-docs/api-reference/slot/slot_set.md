@@ -40,6 +40,11 @@ keylet does not resolve to a ledger object.
   <!-- evidence: slot `0` is replaced with a free slot before the object is stored; a non-zero slot is assigned directly, and a zero key is rejected (`src/xrpld/app/hook/detail/HookAPI.cpp:2309-2310,2353-2364` in release commit `d20e8ffb561034101d24668adbe9a513f639cb37`). -->
 - The ledger RNG state keylet is intentionally unreadable to Hooks and also returns `DOESNT_EXIST`; this prevents one Hook from predicting later RNG draws.
   <!-- evidence: `HookAPI::slot_set` compares the supplied keylet key with `keylet::random().key` and rejects it before reading the ledger view (`src/xrpld/app/hook/detail/HookAPI.cpp:2312-2316` in release commit `d20e8ffb561034101d24668adbe9a513f639cb37`). -->
+- A hook running later in the same ledger can load an emitted transaction's entry with its
+  emitted-transaction keylet. With `fix20261005` enabled, [`slot_subfield`](slot_subfield.md)
+  can then extract `sfEmittedTxn` from that slot; without it, `slot_subfield` returns
+  `DOESNT_EXIST` for `sfEmittedTxn` on an entry created earlier in the same ledger.
+  <!-- evidence: under `fix20261005` the emitted entry stores `sfEmittedTxn` in its template slot with `set()`; otherwise it is appended with `emplace_back()` and reads absent until re-serialized (`src/xrpld/app/hook/detail/applyHook.cpp:1566-1579`). The release test slots the entry with `slot_set` in both cases and expects `slot_subfield(sfEmittedTxn)` to succeed only with the fix, `DOESNT_EXIST` otherwise (`src/test/app/HookAPI_test.cpp:687-717`), both in release commit `d20e8ffb561034101d24668adbe9a513f639cb37`. -->
 
 **Minimal example.**
 
