@@ -19,22 +19,20 @@ int64_t accept(uint32_t read_ptr, uint32_t read_len, int64_t error_code);
 
 **Return value.** Does not return to the caller in the normal sense — it terminates hook
 execution. Internally returns the sentinel `RC_ACCEPT` (-20) to the VM. If a supplied reason
-string is out of bounds, behavior depends on the `fix20260929` amendment: with the fix active,
-the hook terminates as a visible rollback with `OUT_OF_BOUNDS` (-1) recorded as its exit code;
-before the fix, the API returns `OUT_OF_BOUNDS` directly.
+string is out of bounds, the hook terminates as a visible rollback with `OUT_OF_BOUNDS` (-1)
+recorded as its exit code.
 
 <!-- evidence: `HOOK_EXIT` caps `read_len` at 256, skips the memory read when `read_ptr` is
 zero, validates non-zero pointers after truncation, stores the reason, and returns `RC_ACCEPT`.
-When `fix20260929` is enabled, an out-of-bounds reason sets `ExitType::ROLLBACK`, records
-`OUT_OF_BOUNDS`, and returns `RC_ROLLBACK`; the release marks this fix supported and
+An out-of-bounds reason sets `ExitType::ROLLBACK`, records
+`OUT_OF_BOUNDS`, and returns `RC_ROLLBACK`; the path is gated by `fix20260929`, enabled on mainnet; the release marks this fix supported and
 DefaultYes (`include/xrpl/hook/Macro.h:235-275`; `include/xrpl/protocol/detail/features.macro:40`
 from xahaud commit `d20e8ffb561034101d24668adbe9a513f639cb37`, release
 `2026.10.13-release+4119`). -->
 
 **Common failure patterns.**
 - Passing a non-zero `read_ptr` with a `read_len` that runs past the end of memory does not
-  accept: with `fix20260929` enabled the hook rolls back with `OUT_OF_BOUNDS` recorded as the
-  exit code; before the fix, `accept` returns `OUT_OF_BOUNDS`.
+  accept: the hook rolls back with `OUT_OF_BOUNDS` recorded as the exit code.
 - Expecting code after `accept` to run — it does not.
 
 **Caveats / notes.**

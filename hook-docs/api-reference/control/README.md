@@ -29,12 +29,11 @@ and return the special sentinel codes `RC_ACCEPT` (-20) or `RC_ROLLBACK` (-19) t
 which stops execution. Code after an `accept`/`rollback` call in the same path never runs.
 
 If a hook function returns normally (falls off the end of `hook()`) without calling either,
-the default exit type is `ROLLBACK`. Under the `fixXahauV3`
-amendment the default becomes `WASM_ERROR` instead; either way, not calling `accept`
+the default exit type is `WASM_ERROR`, so not calling `accept`
 rejects the transaction. **Always call `accept` explicitly on the success path.**
 
 <!-- see applyHook.cpp: the result is initialised with exitType = ROLLBACK "unless the
-hook calls accept()". -->
+hook calls accept()"; the default is switched to WASM_ERROR under `fixXahauV3`, enabled on mainnet. -->
 
 Each hook execution records a metadata entry (`sfHookExecution`) that captures the outcome:
 

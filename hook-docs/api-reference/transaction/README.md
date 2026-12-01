@@ -41,7 +41,7 @@ ledger directory), and the `otxn_*` functions read from **that** transaction ins
 incoming one. Concretely:
 
 <!-- evidence: on a failure callback (`isCallback && (wasmParam & 1)`),
-`fix20261005` supplies the original emitted transaction to `emitFailure`
+`fix20261005` (enabled on mainnet) supplies the original emitted transaction to `emitFailure`
 (`src/xrpld/app/hook/detail/applyHook.cpp:1048-1065`, Xahau release commit
 `d20e8ffb561034101d24668adbe9a513f639cb37`). -->
 
