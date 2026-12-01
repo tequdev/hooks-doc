@@ -136,14 +136,15 @@ condition" above) makes the object something other than NOOP.
     `sfHookOnIncoming` and `sfHookOnOutgoing` together (and they must
     differ) — never a mix of `sfHookOn` with either directional field. See
     [HookOnIncoming / HookOnOutgoing](hookon-incoming-outgoing.md).
-[^onv2-gate]: Directional `HookOn` fields require `featureHookOnV2` or
-    `featureHookOnV2_1`, and **both** `sfHookOnIncoming` and
-    `sfHookOnOutgoing` must be supplied together with different values. The
-    current release uses `featureHookOnV2_1`. See
+[^onv2-gate]: With `featureHookOnV2_1`, directional `HookOn` fields on an
+    install or update must be supplied as **both** `sfHookOnIncoming` and
+    `sfHookOnOutgoing` together, with different values, and never with
+    `sfHookOn`. See
     [HookOnIncoming / HookOnOutgoing](hookon-incoming-outgoing.md).
     <!-- Release commit `d20e8ffb561034101d24668adbe9a513f639cb37`:
-    `src/xrpld/app/tx/detail/SetHook.cpp:253-305`; the release test exercises
-    both `featureHookOnV2` and `featureHookOnV2_1` at
+    `src/xrpld/app/tx/detail/SetHook.cpp:219-221,427-432,478-483` apply
+    these checks to install and update only under `featureHookOnV2_1`; the
+    release test exercises both `featureHookOnV2` and `featureHookOnV2_1` at
     `src/test/app/SetHook_test.cpp:1664-1742`. -->
 [^canemit]: Gated globally: any non-blank `sfHook` object carrying
     `sfHookCanEmit` without `featureHookCanEmit` enabled is `temDISABLED`,
@@ -304,11 +305,12 @@ condition" above) makes the object something other than NOOP.
 
 - `featureHooks` gates the entire transaction type.
   <!-- include/xrpl/protocol/detail/features.macro:99; SetHook.cpp:733-739 -->
-- `featureHookOnV2` or its replacement `featureHookOnV2_1` governs the
-  directional `HookOn` form: use plain `sfHookOn`, or use the
-  `sfHookOnIncoming`/`sfHookOnOutgoing` pair with different values. See
+- `featureHookOnV2` or its replacement `featureHookOnV2_1` lets a create use
+  the `sfHookOnIncoming`/`sfHookOnOutgoing` pair (with different values)
+  instead of plain `sfHookOn`; `featureHookOnV2_1` also applies those checks
+  to install and update. See
   [HookOnIncoming / HookOnOutgoing](hookon-incoming-outgoing.md).
-  <!-- Release commit `d20e8ffb561034101d24668adbe9a513f639cb37`: `include/xrpl/protocol/detail/features.macro:42,74`; `src/xrpld/app/tx/detail/SetHook.cpp:427-432,478-483`. -->
+  <!-- Release commit `d20e8ffb561034101d24668adbe9a513f639cb37`: `include/xrpl/protocol/detail/features.macro:42,74-75`; `src/xrpld/app/tx/detail/SetHook.cpp:253-305,533-535` (create), `SetHook.cpp:219-221,427-432,478-483` (install/update). -->
 - `featureHookCanEmit` and `featureNamedHooks`
   each gate their field **globally**, on every
   non-blank `sfHook` object regardless of inferred operation.

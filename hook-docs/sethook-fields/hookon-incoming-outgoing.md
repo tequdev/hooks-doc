@@ -12,10 +12,10 @@ transaction).
 **Amendment gating:** the directional form is enabled by either
 `featureHookOnV2` or its replacement, `featureHookOnV2_1`; the current release
 supports `featureHookOnV2_1` and marks `featureHookOnV2` unsupported. Before
-either amendment is enabled, plain `HookOn` is mandatory.<!-- Release commit
-`d20e8ffb561034101d24668adbe9a513f639cb37`: `include/xrpl/protocol/detail/features.macro:42,74`
-marks `HookOnV2_1` supported and `HookOnV2` unsupported; `src/xrpld/app/tx/detail/SetHook.cpp:253-305`
-accepts the directional pair when either amendment is enabled; `src/test/app/SetHook_test.cpp:1664-1742`
+either amendment is enabled, plain `HookOn` is mandatory on create.<!-- Release commit
+`d20e8ffb561034101d24668adbe9a513f639cb37`: `include/xrpl/protocol/detail/features.macro:42,74-75`
+marks `HookOnV2_1` supported and `HookOnV2` unsupported; `src/xrpld/app/tx/detail/SetHook.cpp:253-305,533-535`
+accepts the directional pair on create when either amendment is enabled; `src/test/app/SetHook_test.cpp:1664-1742`
 checks the preflight behavior for both feature variants. -->
 
 **Validation rules:**<!-- (`SetHook.cpp:253-305`) -->

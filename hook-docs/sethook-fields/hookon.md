@@ -6,26 +6,36 @@ field where each bit position corresponds to a `TxType` value.
 **Amendment gating:** before either `featureHookOnV2` or `featureHookOnV2_1`,
 `sfHookOn` is mandatory on create — omitting it is rejected. Once either
 directional amendment is enabled, a create may use the incoming/outgoing pair.
-<!-- From `SetHook.cpp:253-305`:
+<!-- From `SetHook.cpp:255-265` (`validateHookOn`, called for every create at
+`SetHook.cpp:533-535`):
 
 ```cpp
-if (!ctx.rules.enabled(featureHookOnV2) &&
-    !ctx.rules.enabled(featureHookOnV2_1))
+if (!hookSetObj.isFieldPresent(sfHookOn))
 {
-    // sfHookOn is mandatory before either directional amendment.
-}
+    if (!ctx.rules.enabled(featureHookOnV2) &&
+        !ctx.rules.enabled(featureHookOnV2_1))
+    {
+        ...
+            << "]: Malformed transaction: SetHook must include "
+               "sfHookOn before featureHookOnV2_1 is enabled.";
+        return false;
+    }
+    ...
 ```
 -->
 
 
-Once a directional amendment is enabled, a create/install/update may supply **either**
+Once a directional amendment is enabled, a create may supply **either**
 `sfHookOn` alone **or** the `sfHookOnIncoming`/`sfHookOnOutgoing` pair, but never
-both — see [HookOnIncoming / HookOnOutgoing](hookon-incoming-outgoing.md) for
+both. With `featureHookOnV2_1`, the same rule also applies to install and
+update — see [HookOnIncoming / HookOnOutgoing](hookon-incoming-outgoing.md) for
 the mutual-exclusivity rule and confirming test cases. `featureHookOnV2` is
 unsupported in the current release.<!-- Release commit
-`d20e8ffb561034101d24668adbe9a513f639cb37`: `include/xrpl/protocol/detail/features.macro:42,74`
-and `src/xrpld/app/tx/detail/SetHook.cpp:253-305` establish the two amendment
-gates and their validation rules. -->
+`d20e8ffb561034101d24668adbe9a513f639cb37`: `include/xrpl/protocol/detail/features.macro:42,74-75`
+mark `HookOnV2_1` supported and `HookOnV2` unsupported;
+`src/xrpld/app/tx/detail/SetHook.cpp:253-305,533-535` validate the create
+form under either amendment, and `SetHook.cpp:219-221,427-432,478-483` apply
+the checks to install and update only under `featureHookOnV2_1`. -->
 
 **Runtime semantics — the bit layout.** The active-high/active-low split is
 easy to get backwards, so it's worth spelling out precisely.
