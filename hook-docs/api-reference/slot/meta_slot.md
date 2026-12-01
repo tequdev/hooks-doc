@@ -1,7 +1,7 @@
 # meta_slot
 
 **Summary.** Load the originating transaction's provisional metadata object into a slot.
-<!-- evidence: `HookAPI::meta_slot` requires `hookCtx.result.provisionalMeta`, stores that object in the requested slot, and returns the slot number (`src/xrpld/app/hook/detail/HookAPI.cpp:2375-2401` in xahaud `release`). -->
+<!-- evidence: `HookAPI::meta_slot` requires `hookCtx.result.provisionalMeta`, stores that object in the requested slot, and returns the slot number (`src/xrpld/app/hook/detail/HookAPI.cpp:2600-2626` in release commit `d20e8ffb561034101d24668adbe9a513f639cb37`). -->
 
 **Signature.**
 
@@ -19,20 +19,20 @@ int64_t meta_slot(uint32_t slot_no);
 `PREREQUISITE_NOT_MET` (-9) if provisional metadata is not available in the current execution;
 `INVALID_ARGUMENT` (-7) if `slot_no` exceeds `max_slots`; `NO_FREE_SLOTS` (-6) if
 `slot_no == 0` and none are free.
-<!-- evidence: the release implementation checks for `provisionalMeta` first, then validates the slot number and free-slot condition (`src/xrpld/app/hook/detail/HookAPI.cpp:2378-2394`). -->
+<!-- evidence: the release implementation checks for `provisionalMeta` first, then validates the slot number and free-slot condition (`src/xrpld/app/hook/detail/HookAPI.cpp:2602-2618` in release commit `d20e8ffb561034101d24668adbe9a513f639cb37`). -->
 
 **Common failure patterns.**
-- Calling it when no provisional metadata exists → `PREREQUISITE_NOT_MET`. In the release test,
-  the strong execution calls `hook_again()` and gets this error, while the subsequent weak
-  execution loads metadata successfully; see [`hook_again`](../control/hook_again.md).
-<!-- evidence: `SetHook_test.cpp` expects `meta_slot(1) == PREREQUISITE_NOT_MET` before `hook_again()` and loads the metadata slot on the later execution (`src/test/app/SetHook_test.cpp:8123-8143` in xahaud `release`). -->
+- Calling it during a strong execution → `PREREQUISITE_NOT_MET`. Strong executions run before
+  the transaction is applied and have no provisional metadata; weak executions, including the
+  re-run requested with [`hook_again`](../control/hook_again.md), and callbacks receive it.
+  <!-- evidence: strong executions pass no metadata to `executeHookChain`/`doTSH`, while the post-apply path builds a provisional `TxMeta` and passes it to the callback, weak TSH, and again-as-weak executions (`src/xrpld/app/tx/detail/Transactor.cpp:2066-2082,2483-2524`); `SetHook_test.cpp` expects `meta_slot(1) == PREREQUISITE_NOT_MET` after `hook_again()` in the strong run and `meta_slot(1) == 1` in the weak run (`src/test/app/SetHook_test.cpp:8877-8895`), both in release commit `d20e8ffb561034101d24668adbe9a513f639cb37`. -->
 
 **Caveats / notes.**
 - The slotted object is the transaction's `TxMeta`; drill into it with
   [`slot_subfield`](slot_subfield.md) / [`slot_subarray`](slot_subarray.md) the same way as any
   other slotted object.
 - Passing a non-zero slot replaces that slot's entry; passing `0` allocates a free slot.
-<!-- evidence: `meta_slot` selects a free slot only when `slot_into == 0`, then assigns the provisional metadata entry to that slot (`src/xrpld/app/hook/detail/HookAPI.cpp:2385-2400`). -->
+  <!-- evidence: `meta_slot` selects a free slot only when `slot_into == 0`, then assigns the provisional metadata entry to that slot (`src/xrpld/app/hook/detail/HookAPI.cpp:2612-2623` in release commit `d20e8ffb561034101d24668adbe9a513f639cb37`). -->
 
 **Minimal example.**
 
