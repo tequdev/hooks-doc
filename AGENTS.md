@@ -23,6 +23,10 @@ the custom theme in `hook-docs/.vitepress/theme/`, and the repo-root `middleware
 - Do not state how many API functions exist, in total or per group ("the ten control
   APIs"). Every such number becomes stale when an amendment adds a function; describe
   the group instead.
+- Fix amendments that are already enabled on Xahau mainnet are treated as plain behavior:
+  describe only the post-fix behavior and do not describe how it differed before the fix.
+  Check the validated ledger's `Amendments` object (amendment ID = SHA-512Half of the name)
+  when unsure. An evidence comment may still note the gate.
 - Every page is also served as raw Markdown (`<page>.md`, or `Accept: text/markdown`)
   with frontmatter and HTML comments stripped, so nothing a reader needs may live only in
   frontmatter or comments.
@@ -70,6 +74,9 @@ the custom theme in `hook-docs/.vitepress/theme/`, and the repo-root `middleware
 - A comment that supports a bullet goes inside that bullet, indented two spaces under it.
   An unindented `<!-- -->` line between two bullets ends the list, and the next bullet
   renders as a separate list.
+
+- An evidence comment indented inside a list item must not contain code fences or blank
+  lines; markdown-it parses them as Markdown and the build fails.
 
 ## Theme
 
