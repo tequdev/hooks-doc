@@ -89,7 +89,7 @@ before it ever compares the field code.<!-- src/xrpld/app/hook/detail/HookAPI.cp
 | [`etxn_fee_base`](api-reference/emit/etxn_fee_base.md) | `STTx` (ledger deserializer) | **Skipped.** The fee reflects the fields that survive parsing. |
 | [`sto_validate`](api-reference/sto/sto_validate.md) | `get_stobject_length` | **Rejected** — returns `0` (invalid). |
 | [`sto_subfield`](api-reference/sto/sto_subfield.md), [`sto_subarray`](api-reference/sto/sto_subarray.md) | `get_stobject_length` | **Rejected** — `PARSE_ERROR` (-18) as soon as the scan reaches a NOP. |
-| [`sto_emplace`](api-reference/sto/sto_emplace.md), [`sto_erase`](api-reference/sto/sto_erase.md) | `get_stobject_length` | **Rejected** — `PARSE_ERROR` (-18) if a NOP precedes the target field in the source object, or (under `fixHookAPI20251128`) the injected field starts with one. |
+| [`sto_emplace`](api-reference/sto/sto_emplace.md), [`sto_erase`](api-reference/sto/sto_erase.md) | `get_stobject_length` | **Rejected** — `PARSE_ERROR` (-18) if a NOP precedes the target field in the source object, or the injected field starts with one. |
 | `otxn_field`, `slot_*`, `state*` | n/a | Not applicable. These read objects the ledger has already parsed, or load them by keylet/hash; there is no NOP byte to encounter. |
 
 Too many NOPs (64 or more in one container) is a parse failure like any other:

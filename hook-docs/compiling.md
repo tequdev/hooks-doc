@@ -128,11 +128,10 @@ to reject a stray real call after the fact. See
 [Best Practices: No user-defined functions — inline everything](best-practices.md#no-user-defined-functions-—-inline-everything).
 
 `memory.grow` is rejected unconditionally (`MEMORY_GROW`); the bulk-memory
-`memory.copy` and `memory.fill` instructions are additionally rejected once
-the `fix20250131` guard-rules revision is enabled (`GuardRuleFix20250131`).
+`memory.copy` and `memory.fill` instructions are rejected as well.
 Small, constant-sized `memcpy`/`memset` calls are typically lowered by the
 compiler to plain load/store instructions and are unaffected.
-<!-- include/xrpl/hook/Guard.h:686-694 — memory.grow (0x40U) unconditional MEMORY_GROW reject; Guard.h:639-653 — memory.copy (fc_type 10) and memory.fill (fc_type 11) rejected only if rulesVersion & GuardRuleFix20250131 -->
+<!-- include/xrpl/hook/Guard.h:686-694 — memory.grow (0x40U) unconditional MEMORY_GROW reject; Guard.h:639-653 — memory.copy (fc_type 10) and memory.fill (fc_type 11) rejected, gated by rulesVersion & GuardRuleFix20250131 (`fix20250131`, enabled on mainnet) -->
 
 ### Guard validation at install time
 
@@ -154,10 +153,9 @@ and the macro forms.
 Two more structural limits are enforced in the same pass, both walking the
 block/loop/if nesting tree the guard scan builds:
 
-- **Block/loop/if nesting depth** is capped at 16 levels (32 under the
-  `fixGuardDepth32` guard-rules revision); exceeding it rejects with
+- **Block/loop/if nesting depth** is capped at 32 levels; exceeding it rejects with
   `NESTING_LIMIT`.
-  <!-- include/xrpl/hook/Guard.h:794-808 — max_level = 16, or 32 if rulesVersion & GuardRuleDepth32; recursion_limit_reached in compute_wce rejects with NESTING_LIMIT -->
+  <!-- include/xrpl/hook/Guard.h:794-808 — max_level = 32 under rulesVersion & GuardRuleDepth32 (`fixGuardDepth32`, enabled on mainnet); recursion_limit_reached in compute_wce rejects with NESTING_LIMIT -->
 - **Worst-case instruction count**, computed by multiplying each loop's
   instruction count by its declared `maxiter` recursively up the block tree,
   must stay under 65,535; reaching or exceeding it rejects with
@@ -292,7 +290,7 @@ print it (`HookSet(28)` is `GUARD_MISSING`); the
 | `CALL_ILLEGAL` | 6 | The module calls a locally-defined (non-inlined) helper function instead of a Hook API import. |
 | `CALL_INDIRECT` | 7 | The module uses a function pointer / `call_indirect`. |
 | `MEMORY_GROW` | 52 | The module uses `memory.grow`. |
-| `NESTING_LIMIT` | 84 | Block/loop/if nesting exceeds 16 levels (32 post-`fixGuardDepth32`). |
+| `NESTING_LIMIT` | 84 | Block/loop/if nesting exceeds 32 levels. |
 | `INSTRUCTION_EXCESS` | 51 | Guard-computed worst-case instruction count reaches 65,535. |
 | `WASM_TEST_FAILURE` | 78 | Guard validation passed but WasmEdge couldn't load/validate the module (genuinely malformed WASM). |
 | `API_MISSING` / `API_INVALID` | 4 / 3 | `sfHookApiVersion` absent, or not `0`, on `hsoCREATE`. |

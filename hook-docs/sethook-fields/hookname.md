@@ -46,7 +46,7 @@ different accounts, or under different names in the same account's chain.
            !ctx.rules.enabled(featureNamedHooks))
            return temMALFORMED;
        auto const& name = ctx.tx.getFieldVL(sfHookName);
-       if (name.size() == 0 && ctx.rules.enabled(fix20260929))
+       if (name.size() == 0 && ctx.rules.enabled(fix20260929)) // enabled on mainnet
            return temMALFORMED;
        if (!SetHook::validateHookName(name, ctx.j))
            return temMALFORMED;
@@ -91,15 +91,15 @@ while `"41424344"` encodes ASCII `ABCD`.
 
 **Transaction-level empty-name rule.** The `sfHookName` carried by the
 triggering transaction is different from an empty `sfHookName` inside a
-`SetHook` `sfHook` object. With `fix20260929` enabled, a transaction that
+`SetHook` `sfHook` object. A transaction that
 includes an empty `HookName` is rejected as `temMALFORMED`; omit the field
 when no transaction-level hook target is intended. The empty value remains
 valid in a `SetHook` hook object because it removes the installed hook's name.
 <!-- `src/xrpld/app/tx/detail/Transactor.cpp:152-163` rejects an empty
-transaction-level `sfHookName` when `fix20260929` is enabled;
+transaction-level `sfHookName` (gated by `fix20260929`, enabled on mainnet);
 `src/test/app/SetHook_test.cpp:2083-2097` and `:2180-2213` verify that an
 empty `sfHookName` in a SetHook update removes the installed name, while
-`:2390-2410` verifies the amendment-gated transaction-level rejection.
+`:2390-2410` verifies the transaction-level rejection.
 Release commit: `d20e8ffb561034101d24668adbe9a513f639cb37`. -->
 
 **Runtime semantics — targeting, not filtering.** During execution and fee

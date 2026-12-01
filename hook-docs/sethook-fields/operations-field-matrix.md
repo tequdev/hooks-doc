@@ -82,8 +82,7 @@ else in the object does **not** update anything.
 inference** gate the whole transaction regardless of what individual
 objects infer to: `featureHooks` must be enabled (`temDISABLED`
 otherwise); the transaction's own top-level `sfFlags` must be clean of
-non-universal bits when `fixInvalidTxFlags` is enabled
-(`temINVALID_FLAG`); `sfHooks` must be present, non-empty, and at most
+non-universal bits (`temINVALID_FLAG`); `sfHooks` must be present, non-empty, and at most
 `hook::maxHookChainLength()` = 10 entries (`temMALFORMED`); every element
 must be an `sfHook` object; a present `sfCreateCode` may not exceed
 `hook::maxHookWasmSize()` = 65,535 bytes regardless of operation; every
@@ -287,7 +286,7 @@ condition" above) makes the object something other than NOOP.
   prior hook at that position, if any, is carried through unchanged); only
   the named namespace's Hook State is affected. See
   [HookNamespace](hooknamespace.md) for the full deletion mechanics,
-  including the `fixNSDelete`-gated partial-delete (`tesPARTIAL`) and
+  including the partial-delete (`tesPARTIAL`) and
   owner-reserve-refund behavior.
 
 ### `hsoNOOP`

@@ -123,8 +123,7 @@ chains exceed the same 256.
 at its top. The HookSet validator, with log codes `GUARD_IMPORT` and
 `GUARD_MISSING`, rejects hooks whose loops are not properly guarded. At
 runtime, exceeding a guard's iteration count returns `GUARD_VIOLATION`
-(`-16`). The guard rules are versioned by amendments: `GuardRuleFix20250131`
-and `GuardRuleDepth32`, gated by `fix20250131` and `fixGuardDepth32`. See
+(`-16`). See
 [Compiling Hooks](compiling.md) for the full validator behavior.
 <!-- include/xrpl/hook/Guard.h; GUARD_IMPORT, GUARD_MISSING in Enum.h; getGuardRulesVersion in Enum.h. GUARD_PARAMETERS (Enum.h:181) is defined but not raised by any code path in this checkout — grep of src/ and include/ finds only its own definition. -->
 
@@ -269,7 +268,9 @@ an `sfHookExecution` object and collects them into an `sfHookExecutions` array.
 The fields set on each `sfHookExecution` object are:
 <!-- src/xrpld/app/hook/detail/applyHook.cpp, around line 1566 -->
 
-- `sfHookResult` — the exit type (`ExitType`: `ACCEPT`, `ROLLBACK`, `WASM_ERROR`).
+- `sfHookResult` — the exit type (`ExitType`: `ACCEPT`, `ROLLBACK`, `WASM_ERROR`, or `UNSET`
+  when the hook returned without calling `accept` or `rollback`).
+  <!-- evidence: `exitType` starts as `UNSET` (gated by `fixXahauV3`, enabled on mainnet; `src/xrpld/app/hook/detail/applyHook.cpp:1085-1088`) and the release test expects `sfHookResult == UNSET` in metadata for a hook execution that ended without an exit type being set (`src/test/app/SetHook_test.cpp:3670-3677`), release commit `d20e8ffb561034101d24668adbe9a513f639cb37`. -->
 - `sfHookAccount` — the account the hook that produced this entry is installed on.
 - `sfHookReturnCode` — the exit/return code the hook passed to `accept`/`rollback`.
 - `sfHookReturnString` — the message buffer passed to `accept`/`rollback`.
