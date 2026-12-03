@@ -41,7 +41,10 @@ before writing, and returns the byte count from `WRITE_WASM_MEMORY_AND_RETURN`
 - Sizing the output buffer to 20 bytes (AccountID length) instead of ~35 → `TOO_SMALL`.
 
 **Caveats.** The output is *not* NUL-terminated. Use the return value as the length;
-if you need a C string, write a `\0` yourself at `write_ptr + returnvalue`.
+if you need a C string, reserve one extra byte and ensure `write_len > returnvalue`
+before writing a terminator at `write_ptr + returnvalue`; otherwise the terminator would be
+outside the output buffer.
+<!-- evidence: the release wrapper copies exactly `raddr.size()` bytes and returns that count; it does not write a terminator (`src/xrpld/app/hook/detail/applyHook.cpp:3098-3107`, commit `d20e8ffb561034101d24668adbe9a513f639cb37`). -->
 
 **Minimal example.**
 
