@@ -30,9 +30,9 @@ which starts at `-1`), so `etxn_reserve` must come before those APIs. The indepe
 `etxn_generation` and `etxn_nonce` helpers do not require a reservation.
 <!-- evidence: `HookAPI::etxn_burden`, `HookAPI::etxn_details`, `HookAPI::etxn_fee_base`, and
 `HookAPI::emit` check `expected_etxn_count` (as does `HookAPI::prepare`, `HookAPI.cpp:387-388`), while `HookAPI::etxn_generation` and
-`HookAPI::etxn_nonce` do not (xahaud `src/xrpld/app/hook/detail/HookAPI.cpp:475-476,
-813-816, 827-834, 858-863, 932-979`; wrappers in
-`src/xrpld/app/hook/detail/applyHook.cpp:1834-1839, 2765-2795`). -->
+`HookAPI::etxn_nonce` do not (xahaud release commit `22678ca539b5771a90ee84e7278730dfcfa09ad4`,
+`src/xrpld/app/hook/detail/HookAPI.cpp:475-476, 543-547, 849-865, 868-874, 932-979`;
+wrappers in `src/xrpld/app/hook/detail/applyHook.cpp:1834-1839, 2765-2795`). -->
 
 1. **Reserve.** Call [`etxn_reserve(n)`](etxn_reserve.md) once, declaring the number of
    transactions this hook execution intends to emit. Until this is done, the
@@ -77,8 +77,9 @@ transactions forever:
 - **Burden** — [`etxn_burden()`](etxn_burden.md) returns `otxn_burden() * expected_etxn_count`.
   Because each hop multiplies the burden by the number of children reserved, a fan-out of
   emissions makes the burden grow geometrically. Burden overflow is reported as
-  `FEE_TOO_LARGE` (-10). Burden is carried so downstream fee/anti-abuse accounting can price
+  `FEE_TOO_LARGE` (-10) when the product exceeds the maximum representable burden. Burden is carried so downstream fee/anti-abuse accounting can price
   deeper emission chains more expensively.
+  <!-- evidence: the release implementation bounds the product by `(1ULL << 63) - 1` before returning it (`src/xrpld/app/hook/detail/HookAPI.cpp:849-865`, commit `22678ca539b5771a90ee84e7278730dfcfa09ad4`). -->
 
 `emit` verifies that the generation and burden a hook wrote into `sfEmitDetails` match the
 values `etxn_generation()`/`etxn_burden()` compute, so you cannot forge a lower value.
