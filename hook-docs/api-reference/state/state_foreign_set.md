@@ -18,7 +18,7 @@ int64_t state_foreign_set(uint32_t read_ptr, uint32_t read_len,
 | Name | Type | Description |
 |---|---|---|
 | `read_ptr` | `uint32_t` | Pointer to the value. `read_ptr == 0` **and** `read_len == 0` deletes the entry. |
-| `read_len` | `uint32_t` | Value length; up to `256 * scale` bytes. |
+| `read_len` | `uint32_t` | Value length; up to `256 * scale` bytes, where `scale` is read from the target account. |
 | `kread_ptr` | `uint32_t` | Pointer to the key. |
 | `kread_len` | `uint32_t` | Key length; 1..32 bytes. |
 | `nread_ptr` | `uint32_t` | Pointer to a 32-byte namespace. |
@@ -59,6 +59,11 @@ A successful grant is cached per (account, namespace) so later writes skip the e
   name a 32-byte namespace).
 - Under-funded foreign account for a new entry → `RESERVE_INSUFFICIENT` (reserve is charged
   against the *target* account).
+
+<!-- evidence: the wrapper resolves the foreign AccountID (or the hook account for a local
+write), reads that account's `sfHookStateScale`, and rejects a larger value with `TOO_BIG`
+before dispatching the write (`src/xrpld/app/hook/detail/applyHook.cpp:1344-1361`,
+Xahau/xahaud release commit `22678ca539b5771a90ee84e7278730dfcfa09ad4`). -->
 
 **Caveats / notes.**
 - Writing to your own account (`aread_len == 0` or the supplied account equals
