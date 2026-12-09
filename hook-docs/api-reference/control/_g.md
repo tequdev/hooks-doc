@@ -17,7 +17,7 @@ duplicate the call and break the static guard analysis.
 | Name | Type | Description |
 |---|---|---|
 | `guard_id` | `uint32_t` | A unique id for this guard site. Conventionally derived from the source line (see the `GUARD` macro). |
-| `maxiter` | `uint32_t` | Maximum number of iterations permitted for the associated loop. Must be non-zero. |
+| `maxiter` | `uint32_t` | Maximum number of iterations permitted for the associated loop. The install-time guard validator requires a constant in the range `1`–`65,535`. |
 
 **Return value.** Returns `1` while the loop is within budget. When the per-`guard_id`
 iteration count exceeds `maxiter`, it sets the hook's exit type to `ROLLBACK`, exit code
@@ -27,6 +27,8 @@ iteration count exceeds `maxiter`, it sets the hook's exit type to `ROLLBACK`, e
 - **Install-time rejection:** a loop whose first instructions are not
   `i32.const, i32.const, call _g`, or that passes `maxiter == 0`, fails the guard validator
   and the `SetHook` transaction is rejected.
+- **Install-time bound:** the validator rejects a loop guard whose constant `maxiter` is
+  outside `1`–`65,535`.
 - **Run-time `GUARD_VIOLATION`:** a loop iterating more than `maxiter` times.
 - Reusing the same `guard_id` for two different loops merges their counts and can trip the
   guard early; use distinct ids (the `GUARD`/`GUARDM` macros handle this via `__LINE__`).
@@ -37,6 +39,9 @@ iteration count exceeds `maxiter`, it sets the hook's exit type to `ROLLBACK`, e
 
   <!-- enforced by check_guard in include/xrpl/hook/Guard.h -->
 - Every hook should also call `_g(1,1)` once at the top of `hook()`.
+- The validator permits at most 1,024 guarded loop sites, while runtime execution permits
+  at most 65,535 total `_g` calls for one hook execution. Exceeding the runtime ceiling
+  rolls back with `GUARD_VIOLATION`.
 - Prefer the `GUARD(maxiter)` / `GUARDM(maxiter, n)` macros over raw `_g` calls; they
   generate a unique `guard_id` from `__LINE__`. Use `GUARDM` when two loops share a line.
 - The guard system replaces gas metering for `HookApiVersion` 0 hooks.
@@ -59,3 +64,9 @@ for (int i = 0; GUARD(20), i < 20; ++i)
 
 **Related APIs.** `GUARD`, `GUARDM` macros ([Guards](../../macros/guards.md)); [best
 practices on guards](../../best-practices.md).
+
+<!-- evidence: `check_guard` requires each loop's constant bound to be between 1 and
+65,535 and caps statically counted guard sites at 1,024 (`include/xrpl/hook/Guard.h:405-436`,
+release commit `22678ca539b5771a90ee84e7278730dfcfa09ad4`). The `_g` wrapper clamps
+`maxitr` to 65,535 and rolls back with `GUARD_VIOLATION` after more than 65,535 total
+calls (`src/xrpld/app/hook/detail/applyHook.cpp:3461-3477`, same release commit). -->
