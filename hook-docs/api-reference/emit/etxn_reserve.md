@@ -3,11 +3,15 @@
 **Summary.** Declare the number of transactions this hook execution will emit. Must be called
 before the emission APIs that require a reservation, such as `etxn_burden`, `etxn_details`,
 `etxn_fee_base`, `emit`, and `prepare`. `etxn_generation` and `etxn_nonce` do not require a reservation.
-<!-- evidence: `HookAPI::etxn_burden`, `HookAPI::etxn_details`, `HookAPI::etxn_fee_base`, and
-`HookAPI::emit` reject an unset `expected_etxn_count` (as does `HookAPI::prepare`, `HookAPI.cpp:387-388`), while `HookAPI::etxn_generation` and
-`HookAPI::etxn_nonce` do not check it (xahaud `src/xrpld/app/hook/detail/HookAPI.cpp:475-476,
-813-816, 827-834, 858-863, 932-947, 949-979`; wrappers in
-`src/xrpld/app/hook/detail/applyHook.cpp:1834-1839, 2765-2795`). -->
+<!-- evidence: On xahaud release commit `22678ca539b5771a90ee84e7278730dfcfa09ad4`,
+`HookAPI::emit`, `HookAPI::etxn_burden`, `HookAPI::etxn_fee_base`, and
+`HookAPI::etxn_details` reject an unset `expected_etxn_count`, while
+`HookAPI::etxn_generation` and `HookAPI::etxn_nonce` do not check it
+(`src/xrpld/app/hook/detail/HookAPI.cpp:543-547, 849-865, 868-875, 908-919,
+982-1003, 1005-1010`). The WASM wrappers expose the same reservation call and
+proxy-only generation behavior (`src/xrpld/app/hook/detail/applyHook.cpp:1873-1878,
+2977-2988`). The release test covers `0`, `256`, `255`, and repeat reservations
+(`src/test/app/SetHook_test.cpp:5415-5452`). -->
 
 **Signature.**
 
