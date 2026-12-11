@@ -12,7 +12,7 @@ int64_t slot_size(uint32_t slot);
 **Parameters.**
 
 | Name | Type | Description |
-|---|---|---|
+| --- | --- | --- |
 | `slot` | `uint32_t` | Slot to measure. |
 
 **Return value.** Returns the serialized data length on success. Errors: `DOESNT_EXIST` (-5)

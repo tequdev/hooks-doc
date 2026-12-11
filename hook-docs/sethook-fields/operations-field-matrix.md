@@ -100,7 +100,7 @@ SetHook.cpp:819-837 -->
 ## The matrix
 
 | Field | CREATE | INSTALL | UPDATE | DELETE | NSDELETE | NOOP |
-|---|---|---|---|---|---|---|
+| --- | --- | --- | --- | --- | --- | --- |
 | `sfHookHash` | F [^hash-create] | **R** | F [^hash-update] | F | F | F |
 | `sfCreateCode` | **R** (non-empty) | F [^code-other] | F [^code-other] | **R** (empty) [^code-delete] | F | F |
 | `sfHookGrants` | O | O | O | F | F | F |

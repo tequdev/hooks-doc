@@ -12,7 +12,7 @@ int64_t etxn_details(uint32_t write_ptr, uint32_t write_len);
 **Parameters.**
 
 | Name | Type | Description |
-|---|---|---|
+| --- | --- | --- |
 | `write_ptr` | `uint32_t` | Destination buffer for the serialized `sfEmitDetails` object. |
 | `write_len` | `uint32_t` | Buffer length; must be at least the object size (see below). |
 
@@ -26,7 +26,7 @@ burden overflows; `INTERNAL_ERROR` (-2) if the nonce cannot be generated.
 **Fields written (verified in `HookAPI::etxn_details`).** In serialized order:
 
 | Field | Type | Value |
-|---|---|---|
+| --- | --- | --- |
 | `sfEmitGeneration` | UINT32 | `etxn_generation()` (originating generation + 1). |
 | `sfEmitBurden` | UINT64 | `etxn_burden()` (originating burden × reserved count). |
 | `sfEmitParentTxnID` | UINT256 | The originating transaction's hash. |

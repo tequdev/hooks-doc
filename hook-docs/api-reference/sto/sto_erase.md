@@ -15,7 +15,7 @@ int64_t sto_erase(
 **Parameters.**
 
 | Name | Meaning |
-|---|---|
+| --- | --- |
 | `write_ptr`, `write_len` | Output buffer. Must be at least `read_len`. |
 | `read_ptr`, `read_len` | Source serialized object. |
 | `field_id` | The `sf*` code of the field to remove. |

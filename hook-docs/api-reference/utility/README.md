@@ -32,7 +32,7 @@ keylet length of `34`), and a **negative** return is an error code. Always test
 `result < 0` before using the value. Codes referenced above:
 
 | Code | Value | Code | Value |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | `OUT_OF_BOUNDS` | -1 | `INVALID_FIELD` | -17 |
 | `INTERNAL_ERROR` | -2 | `PARSE_ERROR` | -18 |
 | `TOO_BIG` | -3 | `NO_SUCH_KEYLET` | -21 |
@@ -48,7 +48,7 @@ See [`error.h` / the full error table](../../glossary.md) for the complete list.
 ## Index
 
 | Function | Purpose |
-|---|---|
+| --- | --- |
 | [`util_raddr`](util_raddr.md) | 20-byte AccountID → base58 r-address string. <!-- evidence: the release API requires a 20-byte input and uses the AccountID base58 token (`src/xrpld/app/hook/detail/HookAPI.cpp:24-30`). --> |
 | [`util_accid`](util_accid.md) | base58 r-address string → 20-byte AccountID. |
 | [`util_verify`](util_verify.md) | Verify a secp256k1/ed25519 signature over a payload. <!-- evidence: Xahau `2026.10.13-release+4119` validates the 33-byte public key with `publicKeyType` and calls `ripple::verify` over the supplied data and signature (`src/xrpld/app/hook/detail/HookAPI.cpp:42-60`, release commit `d20e8ffb561034101d24668adbe9a513f639cb37`). --> |

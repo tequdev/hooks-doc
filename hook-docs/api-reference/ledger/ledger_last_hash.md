@@ -15,7 +15,7 @@ int64_t ledger_last_hash(uint32_t write_ptr, uint32_t write_len);
 **Parameters.**
 
 | Name | Type | Description |
-|---|---|---|
+| --- | --- | --- |
 | `write_ptr` | `uint32_t` | Destination buffer. |
 | `write_len` | `uint32_t` | Must be at least 32. |
 

@@ -8,7 +8,7 @@
     "build": "vitepress build hook-docs",
     "preview": "vitepress preview hook-docs",
     "typecheck": "tsc --noEmit",
-    "lint": "biome check .",
+    "lint": "biome check . && markdownlint-cli2",
     "format": "biome format --write .",
     "test": "node --experimental-strip-types --test middleware.test.ts hook-docs/.vitepress/plugins/rawMarkdown.test.ts"
   },
@@ -18,6 +18,7 @@
   "devDependencies": {
     "@biomejs/biome": "^2.5.2",
     "@types/node": "^22.10.2",
+    "markdownlint-cli2": "^0.24.2",
     "typescript": "^5.7.2",
     "vitepress": "^1.6.4",
     "vitepress-plugin-llms": "^1.13.2"

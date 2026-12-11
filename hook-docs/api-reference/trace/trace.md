@@ -16,7 +16,7 @@ int64_t trace(
 **Parameters.**
 
 | Name | Meaning |
-|---|---|
+| --- | --- |
 | `mread_ptr`, `mread_len` | A label string. Truncated to 128 bytes; a trailing NUL is stripped. May be empty (`0, 0`). |
 | `dread_ptr`, `dread_len` | The data to render. Truncated to 1023 bytes. |
 | `as_hex` | If non-zero, render `data` as uppercase hex. If zero, render as text (UTF-16LE input is down-converted to bytes; otherwise raw bytes). |

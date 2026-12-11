@@ -21,7 +21,7 @@ WASM-facing wrappers that marshal arguments across the guest boundary.
 ## Index
 
 | Function | Purpose |
-|---|---|
+| --- | --- |
 | [`fee_base`](fee_base.md) | Base fee (drops) of the current ledger. <!-- evidence: `HookAPI::fee_base()` reads `view().fees().base.drops()` (`src/xrpld/app/hook/detail/HookAPI.cpp:1868-1871` from xahaud commit `d20e8ffb561034101d24668adbe9a513f639cb37`, release `2026.10.13-release+4119`). --> |
 | [`ledger_seq`](ledger_seq.md) | Current ledger sequence number. <!-- evidence: `HookAPI::ledger_seq()` reads `view().info().seq` (`src/xrpld/app/hook/detail/HookAPI.cpp:1873-1877`, `src/xrpld/app/hook/detail/applyHook.cpp:1875-1882` from xahaud commit `d20e8ffb561034101d24668adbe9a513f639cb37`, release `2026.10.13-release+4119`). --> |
 | [`ledger_last_time`](ledger_last_time.md) | Close time of the last closed ledger. <!-- evidence: `HookAPI::ledger_last_time()` reads `view().info().parentCloseTime.time_since_epoch().count()` (`src/xrpld/app/hook/detail/HookAPI.cpp:1885-1891`, `src/xrpld/app/hook/detail/applyHook.cpp:1905-1912` from xahaud commit `d20e8ffb561034101d24668adbe9a513f639cb37`, release `2026.10.13-release+4119`). --> |

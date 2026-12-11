@@ -11,7 +11,7 @@ int64_t slot_float(uint32_t slot_no);
 **Parameters.**
 
 | Name | Type | Description |
-|---|---|---|
+| --- | --- | --- |
 | `slot_no` | `uint32_t` | Slot holding an amount. |
 
 **Return value.** Returns the amount encoded as an XFL (`int64_t`) on success. A zero (or

@@ -12,7 +12,7 @@ int64_t etxn_fee_base(uint32_t read_ptr, uint32_t read_len);
 **Parameters.**
 
 | Name | Type | Description |
-|---|---|---|
+| --- | --- | --- |
 | `read_ptr` | `uint32_t` | Pointer to the serialized transaction. |
 | `read_len` | `uint32_t` | Length of the serialized transaction. |
 
