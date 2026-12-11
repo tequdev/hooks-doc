@@ -91,7 +91,7 @@ if (!hook::canEmit(txType, hookCanEmit))
 <!-- evidence: Release commit `d20e8ffb561034101d24668adbe9a513f639cb37`, `src/test/app/SetHook_test.cpp:16260-16279` verifies the default, all-zero, and all-one `HookCanEmit` outcomes via `emit()` return values. -->
 
 | `HookCanEmit` value | Effect |
-|---|---|
+| --- | --- |
 | *(absent)* | `0x0...400000` (bit 22 only) → default → **all** types emittable, including `ttHOOK_SET` |
 | `0x0...400000` (bit 22 only, set explicitly) | same as absent — this *is* the default |
 | `0x00...00` (all zero) | Everything **except** `ttHOOK_SET` is emittable (`Payment`/`AccountSet` succeed, emitting a `SetHook` returns `EMISSION_FAILURE`) |

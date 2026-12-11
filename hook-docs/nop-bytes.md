@@ -60,7 +60,7 @@ while (!sit.empty())
 The consequences, each of which is verified against that code:
 
 | Behaviour | Detail |
-|---|---|
+| --- | --- |
 | **Which byte** | Exactly one byte, `0x99`: high nibble `9` = type code, low nibble `9` = field code. The two- and three-byte "uncommon" field-ID encodings cannot express a NOP, because the field-ID reader rejects an uncommon type or field code below 16.<!-- src/libxrpl/protocol/Serializer.cpp: SerialIter::getFieldID --> |
 | **Where it is legal** | Anywhere a field ID is expected: between fields of an object, before the object's `0xE1` end marker, between elements of an array, and before the array's `0xF1` end marker. This applies at every nesting level — the top-level transaction, `sfEmitDetails`, each `sfMemo` object, the `sfMemos` array, and so on. |
 | **Where it is *not* legal** | Inside a field's payload. The bytes of a `UInt32`, an `Amount`, or the declared length of a VL blob are decoded as that field's data; a `0x99` there is just the value `0x99`. |
@@ -83,7 +83,7 @@ family uses the hook engine's own lightweight scanner, `get_stobject_length`, wh
 before it ever compares the field code.<!-- src/xrpld/app/hook/detail/HookAPI.cpp: HookAPI::get_stobject_length ("not supported types") -->
 
 | API | Parser | NOP bytes in the input buffer |
-|---|---|---|
+| --- | --- | --- |
 | [`emit`](api-reference/emit/emit.md) | `STTx` (ledger deserializer) | **Skipped.** The emitted transaction and its hash are built from the parsed fields; the NOPs are gone. |
 | [`prepare`](api-reference/emit/prepare.md) | `STObject` (ledger deserializer) | **Skipped.** The returned blob is re-serialized from the parsed fields, so it contains no NOPs — `prepare` doubles as a NOP stripper. |
 | [`etxn_fee_base`](api-reference/emit/etxn_fee_base.md) | `STTx` (ledger deserializer) | **Skipped.** The fee reflects the fields that survive parsing. |

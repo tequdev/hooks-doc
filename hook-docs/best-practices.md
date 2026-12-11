@@ -23,7 +23,7 @@ worked [Examples](examples/) that demonstrate each idea.
 ## Mandatory rules
 
 | Rule | Failure mode |
-|---|---|
+| --- | --- |
 | [`_g` guard first in every loop](#guard-discipline-g-first-in-every-loop) | Install rejected (`GUARD_MISSING`) if the loop doesn't open with `_g`; `GUARD_VIOLATION (-16)` at runtime if an unguarded/over-iterating path executes anyway |
 | [No user-defined function calls / no `call_indirect`](#no-user-defined-functions-—-inline-everything) | `SetHook` rejected (`temMALFORMED`) |
 | [`memory.grow`, `memory.copy`, `memory.fill` are disallowed](#no-memory-grow-memory-copy-memory-fill) | `SetHook` rejected (`temMALFORMED`) |
@@ -273,7 +273,7 @@ Serialized values have exact sizes; size buffers to them and check the returned
 length against what you expect.
 
 | Value | Size | Notes |
-|---|---|---|
+| --- | --- | --- |
 | AccountID (raw) | 20 bytes | `otxn_field(sfAccount/sfDestination)` returns `20`. |
 | Hash / state key / namespace | 32 bytes | State keys are up to 32 bytes; namespaces are exactly 32. |
 | Native (XAH) amount | 8 bytes | `otxn_field(sfAmount)` returns `8`; convert with `AMOUNT_TO_DROPS`. |

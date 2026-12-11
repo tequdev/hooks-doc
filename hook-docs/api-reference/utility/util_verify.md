@@ -22,7 +22,7 @@ int64_t util_verify(
 **Parameters.**
 
 | Name | Meaning |
-|---|---|
+| --- | --- |
 | `dread_ptr`, `dread_len` | The message that was signed. Must be non-empty. |
 | `sread_ptr`, `sread_len` | The signature bytes. Must be at least 30 bytes. |
 | `kread_ptr`, `kread_len` | The public key. Must be exactly 33 bytes and a recognized public-key type. |
@@ -30,7 +30,7 @@ int64_t util_verify(
 **Return value.**
 
 | Result | Value | Meaning |
-|---|---|---|
+| --- | --- | --- |
 | valid | 1 | Signature verifies against the key and data. |
 | invalid | 0 | Signature does not verify. |
 | `OUT_OF_BOUNDS` | -1 | A region is out of bounds. |

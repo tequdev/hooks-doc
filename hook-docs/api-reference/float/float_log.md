@@ -11,7 +11,7 @@ int64_t float_log(int64_t float1);
 **Parameters.**
 
 | Name | Type | Description |
-|---|---|---|
+| --- | --- | --- |
 | `float1` | `int64_t` | The XFL to take the logarithm of. |
 
 **Return value.** `log10(float1)` as an XFL. Errors: `INVALID_FLOAT` (-10024) if `float1` is

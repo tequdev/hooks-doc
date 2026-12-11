@@ -18,7 +18,7 @@ with simple multi-key layouts.
 ## APIs used
 
 | API | Purpose | Reference |
-|---|---|---|
+| --- | --- | --- |
 | `state` | Read a value from the hook account's current namespace. | [state](../api-reference/state/state.md) |
 | `state_set` | Write (or delete) a value under a key. | [state](../api-reference/state/state_set.md) |
 | `otxn_field` | Read `sfAccount` (the sender) to key per-account state. | [transaction](../api-reference/transaction/otxn_field.md) |

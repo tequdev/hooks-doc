@@ -15,7 +15,7 @@ int64_t float_sto(uint32_t write_ptr, uint32_t write_len,
 **Parameters.**
 
 | Name | Type | Description |
-|---|---|---|
+| --- | --- | --- |
 | `write_ptr` | `uint32_t` | Destination buffer for the serialized amount. |
 | `write_len` | `uint32_t` | Destination buffer length. |
 | `cread_ptr` | `uint32_t` | Pointer to the currency code, or `0` for native. |

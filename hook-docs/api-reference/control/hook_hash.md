@@ -14,7 +14,7 @@ int64_t hook_hash(uint32_t write_ptr, uint32_t write_len, int32_t hook_no);
 **Parameters.**
 
 | Name | Type | Description |
-|---|---|---|
+| --- | --- | --- |
 | `write_ptr` | `uint32_t` | Destination buffer. |
 | `write_len` | `uint32_t` | Buffer length; must be at least 32. |
 | `hook_no` | `int32_t` | Chain position to query, or `-1` for the currently executing hook. |

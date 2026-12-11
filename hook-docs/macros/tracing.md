@@ -20,7 +20,7 @@ are gated on `DEBUG`, so they vanish entirely under `-DNDEBUG`.
 (Abbreviated above; the real definitions add the exact casts.)
 
 | Macro | Logs | Argument should be |
-|---|---|---|
+| --- | --- | --- |
 | `TRACEVAR(v)` | label + signed integer | an integer variable |
 | `TRACEHEX(v)` | label + hex dump of the buffer | an array (uses `sizeof(v)`) |
 | `TRACEXFL(v)` | label + XFL float | an `int64_t` XFL value |

@@ -203,7 +203,7 @@ npx hooks-compiler build hook.c -I include -o hook.wasm -Oz
 Its output is already the cleaned module, ready for `hook_validate` (see
 [Validating Hooks](validating.md)) and `sfCreateCode`:
 
-```
+```text
 hook.c  →  hooks-compiler  →  hook.wasm (clean)  →  hook_validate
                                       │
                          hex-encode into sfCreateCode
@@ -231,7 +231,7 @@ you are not compiling from C (see
 
 Run by hand, the pipeline is:
 
-```
+```text
 hook.c  →  wasmcc  →  hook.wasm (raw)  →  hook-cleaner  →  hook.wasm (clean)
 ```
 
@@ -278,7 +278,7 @@ print it (`HookSet(28)` is `GUARD_MISSING`); the
 <!-- include/xrpl/hook/Enum.h:134-273 (2026.10.13-release+4119) — enum hook_log_code : uint16_t; values listed per row below -->
 
 | Symptom (log code) | Code | Cause |
-|---|---|---|
+| --- | --- | --- |
 | `WASM_TOO_BIG` | 79 | Compiled (and cleaned) blob exceeds 65,535 bytes. |
 | `CUSTOM_SECTION_DISALLOWED` | 86 | Raw compiler output still carries a debug/name custom section — run it through `hook-cleaner`. |
 | `EXPORT_MISSING` / `EXPORT_HOOK_FUNC` | 15 / 14 | No export named `hook` at all, or it doesn't have type `int64_t hook(uint32_t)`. |

@@ -16,7 +16,7 @@ int64_t hook_param_set(uint32_t read_ptr, uint32_t read_len,
 **Parameters.**
 
 | Name | Type | Description |
-|---|---|---|
+| --- | --- | --- |
 | `read_ptr` | `uint32_t` | Pointer to the parameter *value* to set. |
 | `read_len` | `uint32_t` | Value length; up to 256 bytes. `0` deletes/hides the parameter. |
 | `kread_ptr` | `uint32_t` | Pointer to the parameter *key* (name). |

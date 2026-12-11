@@ -12,7 +12,7 @@ int64_t slot_set(uint32_t read_ptr, uint32_t read_len, uint32_t slot);
 **Parameters.**
 
 | Name | Type | Description |
-|---|---|---|
+| --- | --- | --- |
 | `read_ptr` | `uint32_t` | Pointer to a 34-byte serialized keylet. |
 | `read_len` | `uint32_t` | Must be exactly 34. |
 | `slot` | `uint32_t` | Destination slot, or `0` to allocate a free slot. |

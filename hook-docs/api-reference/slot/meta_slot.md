@@ -12,7 +12,7 @@ int64_t meta_slot(uint32_t slot_no);
 **Parameters.**
 
 | Name | Type | Description |
-|---|---|---|
+| --- | --- | --- |
 | `slot_no` | `uint32_t` | Destination slot, or `0` to allocate a free slot. |
 
 **Return value.** Returns the slot number the metadata was loaded into on success. Errors:

@@ -58,7 +58,7 @@ Creating a *new* state entry consumes owner reserve. The first time an account i
 a hook execution, the implementation computes how many reserve increments the account can
 still afford: <!-- This is computed by `set_state_cache` (`HookAPI.cpp`). -->
 
-```
+```text
 availableForReserves = (balance - accountReserve(ownerCount)) / feeIncrement
 ```
 
@@ -98,7 +98,7 @@ they are enforced at different points:
 ## Index
 
 | Function | Purpose |
-|---|---|
+| --- | --- |
 | [`state`](state.md) | Read state under the hook account's current namespace. |
 | [`state_set`](state_set.md) | Write (or delete) state under the hook account's current namespace. |
 | [`state_foreign`](state_foreign.md) | Read state from a specified account and namespace. |

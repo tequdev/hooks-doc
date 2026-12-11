@@ -6,7 +6,7 @@ Definitions are grounded in the Hook API's canonical repository source.
 <!-- include/xrpl/hook/Enum.h, hook/extern.h, hook/hookapi.h, src/xrpld/app/hook/, and the test hooks in src/test/app/ -->
 
 | Term | Definition |
-|---|---|
+| --- | --- |
 | **`accept`** | Terminates the hook and lets the originating transaction apply. Never returns. Maps to `ExitType::ACCEPT`. See [Overview](overview.md) and [Control APIs](api-reference/control/README.md). |
 | **Burden** | A measure of how much emitted-transaction "work" descends from a transaction. For the originating transaction it is 1 unless that transaction was itself emitted by a previous hook. Read with `otxn_burden` / `etxn_burden`. See [Transaction APIs](api-reference/transaction/README.md).<!-- comment on otxn_burden in applyHook.cpp --> |
 | **`cbak`** | The callback entry point (`int64_t cbak(uint32_t)`). Called to report the result of a transaction the hook previously emitted. See [Overview](overview.md). |
@@ -36,9 +36,9 @@ Definitions are grounded in the Hook API's canonical repository source.
 | **Slot** | A numbered runtime register (up to 255, `max_slots`) holding a loaded ledger object, the originating transaction, or a subfield. Populated with `slot_set`/`otxn_slot`, navigated with `slot_subfield`/`slot_subarray`, read with `slot`/`slot_size`/`slot_float`. See [Slot APIs](api-reference/slot/README.md). |
 | **Strong execution** | The pre-apply execution mode: the hook runs before the transaction is applied and may `rollback` to reject it (emission flag `hefSTRONG = 0x1`). See [Overview](overview.md).<!-- isStrong in applyHook.h --> |
 | **Strong TSH** | A TSH nominated with `tshSTRONG`/`tshROLLBACK`: its hook chain runs before the transaction applies, alongside the originating account's, and can `rollback` the transaction. See [TSH](tsh.md).<!-- src/xrpld/app/hook/detail/applyHook.cpp:59; src/xrpld/app/tx/detail/Transactor.cpp:1975-2013 --> |
-| **TSH (Transactional Stake Holder)** | An account, other than the originating account, that a transaction affects closely enough that its own installed hooks are also given a chance to run for that transaction. Computed per-transaction by `hook::getTransactionalStakeHolders`, and added as either a **[Strong TSH](#strong-tsh)** (can rollback) or a **[Weak TSH](#weak-tsh)** (collect call only). See [TSH](tsh.md) for the full mechanism and a per-transaction-type table.<!-- src/xrpld/app/hook/detail/applyHook.cpp:27-595 --> |
+| **TSH (Transactional Stake Holder)** | An account, other than the originating account, that a transaction affects closely enough that its own installed hooks are also given a chance to run for that transaction. Computed per-transaction by `hook::getTransactionalStakeHolders`, and added as either a **Strong TSH** (can rollback) or a **Weak TSH** (collect call only). See [TSH](tsh.md) for the full mechanism and a per-transaction-type table.<!-- src/xrpld/app/hook/detail/applyHook.cpp:27-595 --> |
 | **Weak execution** | A post-apply re-execution requested by a strong hook via `hook_again()`. It observes the applied result and cannot roll it back. See [Overview](overview.md).<!-- executeAgainAsWeak comment in applyHook.h --> |
-| **Weak TSH** | A TSH nominated with `tshWEAK`/`tshCOLLECT`: its hook chain runs only as a [Collect call](#collect-call) after the transaction has applied, gated on the account's `asfTshCollect` flag and the hook's `hsfCOLLECT` flag. See [TSH](tsh.md).<!-- src/xrpld/app/hook/detail/applyHook.cpp:60; src/xrpld/app/tx/detail/Transactor.cpp:1751-1763, 1380-1390 --> |
+| **Weak TSH** | A TSH nominated with `tshWEAK`/`tshCOLLECT`: its hook chain runs only as a Collect call after the transaction has applied, gated on the account's `asfTshCollect` flag and the hook's `hsfCOLLECT` flag. See [TSH](tsh.md).<!-- src/xrpld/app/hook/detail/applyHook.cpp:60; src/xrpld/app/tx/detail/Transactor.cpp:1751-1763, 1380-1390 --> |
 | **XFL** | Xahau's fixed-precision floating-point representation for ledger amounts, encoded as an `int64_t` of exponent + mantissa. Built and manipulated with the `float_*` functions. See [XFL](xfl.md). |
 
 ## Related documents

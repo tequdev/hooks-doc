@@ -99,13 +99,13 @@ same release commit). -->
 ## Index
 
 | Function | Purpose |
-|---|---|
+| --- | --- |
 | [`accept`](accept.md) | Terminate the hook and let the originating transaction proceed. |
 | [`rollback`](rollback.md) | Terminate the hook and reject the originating transaction. |
 | [`_g`](_g.md) | Loop/branch guard; required at the top of every loop. |
 | [`hook_account`](hook_account.md) | Write the AccountID the hook is installed on. <!-- evidence: `HookAPI::hook_account` returns `hookCtx.result.account` in Xahau/xahaud `2026.10.13-release+4119` (`src/xrpld/app/hook/detail/HookAPI.cpp:1695-1699`, commit `d20e8ffb561034101d24668adbe9a513f639cb37`). --> |
 | [`hook_hash`](hook_hash.md) | Write the WASM hash of a hook in the chain. |
-| [`hook_pos`](hook_pos.md) | Return this hook's position within the hook chain. <!-- evidence: `HookAPI::hook_pos()` returns `hookCtx.result.hookChainPosition`, and the generated `hook_pos` wrapper in `applyHook.cpp` returns it directly without `HOOK_SETUP()` or `HOOK_TEARDOWN()` (`src/xrpld/app/hook/detail/HookAPI.cpp:1794-1798`, `src/xrpld/app/hook/detail/applyHook.cpp:3898-3901`). --> |
+| [`hook_pos`](hook_pos.md) | Return this hook's position within the hook chain. <!-- evidence: In Xahau/xahaud release `2026.12.7-release+4453` (`22678ca539b5771a90ee84e7278730dfcfa09ad4`), `HookAPI::hook_pos()` returns `hookCtx.result.hookChainPosition`, and the generated wrapper returns it directly (`src/xrpld/app/hook/detail/HookAPI.cpp:1862-1866`, `src/xrpld/app/hook/detail/applyHook.cpp:4033-4036`). --> |
 | [`hook_param`](hook_param.md) | Read this hook's install-time parameter value by key. <!-- evidence: In xahaud `2026.10.13-release+4119` (`d20e8ffb561034101d24668adbe9a513f639cb37`), `HookAPI::hook_param` checks `hookParamOverrides[hookHash]` before `hookParams` and returns `DOESNT_EXIST` for empty override values (`src/xrpld/app/hook/detail/HookAPI.cpp:1738-1774`). --> |
 | [`hook_param_set`](hook_param_set.md) | Override a parameter for a hook in the chain, identified by hash. <!-- evidence: The release implementation stores overrides under the target hash, and `hook_param` checks the current hook's hash-specific override before its own parameters (`d20e8ffb561034101d24668adbe9a513f639cb37`, `src/xrpld/app/hook/detail/HookAPI.cpp:1738-1806`). --> |
 | [`hook_again`](hook_again.md) | Request a weak (post-apply) re-execution of the hook. |
