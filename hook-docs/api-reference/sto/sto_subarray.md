@@ -13,7 +13,7 @@ int64_t sto_subarray(uint32_t read_ptr, uint32_t read_len, uint32_t array_id);
 **Parameters.**
 
 | Name | Meaning |
-|---|---|
+| --- | --- |
 | `read_ptr`, `read_len` | A serialized array (or an object whose leading field is the array). At least 2 bytes. |
 | `array_id` | The zero-based index of the element to locate. |
 

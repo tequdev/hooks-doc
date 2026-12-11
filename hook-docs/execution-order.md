@@ -132,7 +132,7 @@ directly as the WASM call argument.
 For `hook(uint32_t reserved)`:
 
 | Value | Meaning | Pass |
-|---|---|---|
+| --- | --- | --- |
 | `0` | Strong execution | Steps 1–2 |
 | `1` | Weak execution (as a nominated weak/collect-call TSH) | Step 5 |
 | `2` | Weak execution requested by this same hook via `hook_again()` | Step 6 |
@@ -143,7 +143,7 @@ For `hook(uint32_t reserved)`:
 For `cbak(uint32_t what)`:
 
 | Value | Meaning |
-|---|---|
+| --- | --- |
 | `0` | The emitted transaction this hook is being called back about was accepted (applied). |
 | `1` | The emitted transaction failed (an `EMIT_FAILURE` pseudo-transaction). |
 

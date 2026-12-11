@@ -12,7 +12,7 @@ int64_t slot_type(uint32_t slot_no, uint32_t flags);
 **Parameters.**
 
 | Name | Type | Description |
-|---|---|---|
+| --- | --- | --- |
 | `slot_no` | `uint32_t` | Slot to inspect. |
 | `flags` | `uint32_t` | `0` = return the field code; `1` = amount-native check (see below). |
 

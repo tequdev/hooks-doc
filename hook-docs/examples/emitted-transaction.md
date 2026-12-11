@@ -16,7 +16,7 @@ Payment when a condition is met, and handles the result in the callback `cbak`.
 ## APIs used
 
 | API | Purpose | Reference |
-|---|---|---|
+| --- | --- | --- |
 | `etxn_reserve` | Declare, up front, how many transactions the hook will emit. | [Emit APIs](../api-reference/emit/etxn_reserve.md) |
 | `etxn_details` | Write the `EmitDetails` object into the transaction template. | [Emit APIs](../api-reference/emit/etxn_details.md) |
 | `etxn_fee_base` | Compute the required fee for the prepared transaction. | [Emit APIs](../api-reference/emit/etxn_fee_base.md) |
@@ -304,7 +304,7 @@ name: array indices and nested field/object names are joined with
 underscores.
 
 | JSON path | Macro |
-|---|---|
+| --- | --- |
 | `Amounts[0].AmountEntry.Amount` | `AMOUNTS_0_AMOUNTENTRY_AMOUNT_OUT` |
 | `Amounts[1].AmountEntry.Amount` | `AMOUNTS_1_AMOUNTENTRY_AMOUNT_OUT` |
 | `URITokenIDs[0]` | `URITOKENIDS_0_OUT` |

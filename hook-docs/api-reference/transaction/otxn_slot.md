@@ -12,7 +12,7 @@ int64_t otxn_slot(uint32_t slot_no);
 **Parameters.**
 
 | Name | Type | Description |
-|---|---|---|
+| --- | --- | --- |
 | `slot_no` | `uint32_t` | Target slot number (`1`..`255`), or `0` to auto-allocate a free slot. |
 
 **Return value.** Returns the slot number the transaction was loaded into (the same value you

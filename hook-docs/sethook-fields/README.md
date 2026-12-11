@@ -35,7 +35,7 @@ inferred from which fields are present<!-- inferred by `SetHook::inferOperation`
 hook chain. See `../overview.md` for the lifecycle table.
 
 | Field | SField type (code) | Where it can appear | Required/optional |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | `HookHash` | `UINT256` (31) | `sfHook`; `sfHookGrant` (as `sfHookGrant`'s own `HookHash`); `ltHOOK_DEFINITION` (identifies the definition itself) | `soeOPTIONAL` on `sfHook`, `soeREQUIRED` on `sfHookGrant` and `ltHOOK_DEFINITION` |
 | `CreateCode` | `VL` (11) | `sfHook`, `ltHOOK_DEFINITION` | `soeOPTIONAL` on `sfHook`, `soeREQUIRED` on `ltHOOK_DEFINITION` |
 | `HookGrants` | `ARRAY` (20) | `sfHook` **only** — never `ltHOOK_DEFINITION` | `soeOPTIONAL` |
@@ -133,7 +133,7 @@ required/optional/forbidden table for all 12 fields, with `inferOperation`
 explained and every rule cited.
 
 | Field | Purpose |
-|---|---|
+| --- | --- |
 | [HookHash](hookhash.md) | Installs an already-uploaded WASM by hash; drives `ltHOOK_DEFINITION` reference counting. |
 | [CreateCode](createcode.md) | Uploads new WASM (`hsoCREATE`) or, if empty, marks the slot for deletion (`hsoDELETE`). |
 | [HookGrants](hookgrants.md) | Authorizes specific hooks to write into this hook's namespace via `state_foreign_set`. |

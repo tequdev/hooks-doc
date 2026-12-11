@@ -1,7 +1,7 @@
 # slot_subfield
 
 **Summary.** Extract a named subfield of a slotted object into a (new or specified) slot.
-<!-- evidence: `HookAPI::slot_subfield` resolves the requested field from the parent `STObject`, allocates a free slot when `new_slot == 0`, and stores the child entry in the destination slot (`src/xrpld/app/hook/detail/HookAPI.cpp:2244-2269` from xahaud `origin/release`). -->
+<!-- evidence: in release commit `d20e8ffb561034101d24668adbe9a513f639cb37`, `HookAPI::slot_subfield` resolves the requested field from the parent `STObject`, allocates a free slot when `new_slot == 0`, and stores the child entry in the destination slot (`src/xrpld/app/hook/detail/HookAPI.cpp:2444-2503`). -->
 
 **Signature.**
 
@@ -12,7 +12,7 @@ int64_t slot_subfield(uint32_t parent_slot, uint32_t field_id, uint32_t new_slot
 **Parameters.**
 
 | Name | Type | Description |
-|---|---|---|
+| --- | --- | --- |
 | `parent_slot` | `uint32_t` | Slot holding the parent object. |
 | `field_id` | `uint32_t` | Serialized field code of the subfield (e.g. `sfAmount`). |
 | `new_slot` | `uint32_t` | Destination slot, or `0` to allocate a free slot. |
@@ -33,12 +33,12 @@ entry is corrupt; `NOT_AN_OBJECT` (-23) if the parent is not an object.
   [`otxn_field`](../transaction/otxn_field.md) and defined in `hook/sfcodes.h`.
 - If `new_slot` equals `parent_slot`, the child replaces the parent in place; otherwise the
   parent slot is left intact.
-  <!-- evidence: the release implementation copies the parent slot only when `new_slot != parent_slot`, then replaces the destination entry with the requested child (`src/xrpld/app/hook/detail/HookAPI.cpp:2261-2269`). -->
+  <!-- evidence: in release commit `d20e8ffb561034101d24668adbe9a513f639cb37`, the implementation copies the parent slot only when `new_slot != parent_slot`, then replaces the destination entry with the requested child (`src/xrpld/app/hook/detail/HookAPI.cpp:2485-2493`). -->
 - When `new_slot == 0`, the free-slot check runs right after the parent-slot lookup: a missing
   parent slot still returns `DOESNT_EXIST`, but with a full slot pool an invalid `field_id` or a
   field absent from the parent returns `NO_FREE_SLOTS` rather than `INVALID_FIELD` /
   `DOESNT_EXIST`.
-<!-- evidence: `HookAPI::slot_subfield` checks `hookCtx.slot.find(parent_slot)` first, then `new_slot == 0 && no_free_slots()`, then `new_slot > max_slots`, `SField::getField(field_id)`, the null-entry check, and field presence (`src/xrpld/app/hook/detail/HookAPI.cpp:2225-2250`). -->
+<!-- evidence: in release commit `d20e8ffb561034101d24668adbe9a513f639cb37`, `HookAPI::slot_subfield` checks the parent slot, then the free-slot condition, destination bound, field validity, entry, and field presence in that order (`src/xrpld/app/hook/detail/HookAPI.cpp:2449-2475`). -->
 
 **Minimal example.**
 

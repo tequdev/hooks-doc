@@ -24,7 +24,6 @@ if (!hookSetObj.isFieldPresent(sfHookOn))
 ```
 -->
 
-
 Once a directional amendment is enabled, a create may supply **either**
 `sfHookOn` alone **or** the `sfHookOnIncoming`/`sfHookOnOutgoing` pair, but never
 both. With `featureHookOnV2_1`, the same rule also applies to install and
@@ -118,7 +117,7 @@ Start from all-1s (nothing fires) and clear bit 0 (arm `ttPAYMENT`), leaving bit
 `0xFFF...FFE` — all `f`s except the last hex digit, which is `e` (`1110`,
 clearing only bit 0):
 
-```
+```text
 ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffbffffe
 ```
 

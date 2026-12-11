@@ -11,7 +11,7 @@ int64_t float_invert(int64_t float1);
 **Parameters.**
 
 | Name | Type | Description |
-|---|---|---|
+| --- | --- | --- |
 | `float1` | `int64_t` | The XFL to invert. |
 
 **Return value.** The XFL `1/float1`; `float_one()` inverts to itself. Errors:

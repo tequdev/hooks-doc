@@ -148,7 +148,7 @@ bytes. One is generated per mutable field present in the pasted JSON. Common
 examples:
 
 | Macro | Field |
-|---|---|
+| --- | --- |
 | `TT_OUT` | `TransactionType` |
 | `FLAGS_OUT` | `Flags` |
 | `FEE_OUT` | `Fee` |
