@@ -70,8 +70,9 @@ Two enforcement points exist:
    instructions to be exactly `i32.const <guard_id>`, `i32.const <maxiter>`, `call _g`. A
    loop that is missing this prologue, that specifies `maxiter == 0`, or that calls a
    function other than `_g` there is **rejected** and the `SetHook` fails (log codes such as
-   `GUARD_MISSING`). The validator permits at most 1,024 guarded loop sites per hook,
-   and each guard's constant `maxiter` must be between 1 and 65,535.
+   `GUARD_MISSING`). The validator allows at most 1,025 `_g` call instructions in each
+   function (`hook` or `cbak`), counting loop guards and other `_g` calls such as
+   `_g(1,1)`, and each loop guard's constant `maxiter` must be between 1 and 65,535.
 
    <!-- validator: include/xrpl/hook/Guard.h (check_guard) -->
 
@@ -87,8 +88,8 @@ build the `guard_id` from the source line number so each loop gets a distinct id
 [Guards](../../macros/guards.md). You rarely call `_g` by hand except for the mandatory
 `_g(1,1)` at the top of `hook()`.
 
-<!-- evidence: `check_guard` enforces the 1–65,535 constant bound and the 1,024 static
-guard-site limit (`include/xrpl/hook/Guard.h:405-436`, release commit
+<!-- evidence: `check_guard` enforces the 1–65,535 constant bound and the per-function
+static `_g` call limit (`include/xrpl/hook/Guard.h:298-299, 405-436, 528-532`, release commit
 `22678ca539b5771a90ee84e7278730dfcfa09ad4`). The runtime `_g` wrapper enforces the
 65,535 total-call ceiling and reports `GUARD_VIOLATION` (`src/xrpld/app/hook/detail/applyHook.cpp:3461-3477`,
 same release commit). -->

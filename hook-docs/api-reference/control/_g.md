@@ -39,7 +39,8 @@ iteration count exceeds `maxiter`, it sets the hook's exit type to `ROLLBACK`, e
 
   <!-- enforced by check_guard in include/xrpl/hook/Guard.h -->
 - Every hook should also call `_g(1,1)` once at the top of `hook()`.
-- The validator permits at most 1,024 guarded loop sites, while runtime execution permits
+- The validator allows at most 1,025 `_g` call instructions in each function (loop guards
+  plus other `_g` calls), while runtime execution permits
   at most 65,535 total `_g` calls for one hook execution. Exceeding the runtime ceiling
   rolls back with `GUARD_VIOLATION`.
 - Prefer the `GUARD(maxiter)` / `GUARDM(maxiter, n)` macros over raw `_g` calls; they
@@ -66,7 +67,8 @@ for (int i = 0; GUARD(20), i < 20; ++i)
 practices on guards](../../best-practices.md).
 
 <!-- evidence: `check_guard` requires each loop's constant bound to be between 1 and
-65,535 and caps statically counted guard sites at 1,024 (`include/xrpl/hook/Guard.h:405-436`,
+65,535 and caps static `_g` call instructions per function (`guard_count++ > MAX_GUARD_CALLS`, with
+`MAX_GUARD_CALLS` 1024; `include/xrpl/hook/Guard.h:298-299, 405-436, 528-532`,
 release commit `22678ca539b5771a90ee84e7278730dfcfa09ad4`). The `_g` wrapper clamps
 `maxitr` to 65,535 and rolls back with `GUARD_VIOLATION` after more than 65,535 total
 calls (`src/xrpld/app/hook/detail/applyHook.cpp:3461-3477`, same release commit). -->
