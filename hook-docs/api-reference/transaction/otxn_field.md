@@ -12,7 +12,7 @@ int64_t otxn_field(uint32_t write_ptr, uint32_t write_len, uint32_t field_id);
 **Parameters.**
 
 | Name | Type | Description |
-|---|---|---|
+| --- | --- | --- |
 | `write_ptr` | `uint32_t` | Destination buffer, **or** `0` to request the value be returned as an `int64_t`. |
 | `write_len` | `uint32_t` | Buffer length. Must be `0` when `write_ptr` is `0`. |
 | `field_id` | `uint32_t` | The SField code of the field to read (see `hook/sfcodes.h`). |

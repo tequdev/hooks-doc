@@ -11,7 +11,7 @@ int64_t float_compare(int64_t float1, int64_t float2, uint32_t mode);
 **Parameters.**
 
 | Name | Type | Description |
-|---|---|---|
+| --- | --- | --- |
 | `float1` | `int64_t` | Left-hand XFL. |
 | `float2` | `int64_t` | Right-hand XFL. |
 | `mode` | `uint32_t` | A bitmask of the compare-mode flags below. |
@@ -20,7 +20,7 @@ int64_t float_compare(int64_t float1, int64_t float2, uint32_t mode);
 <!-- Defined in `hook/hookapi.h` and mirrored by `hook_api::compare_mode` in `Enum.h`. -->
 
 | Constant | Value | Meaning |
-|---|---|---|
+| --- | --- | --- |
 | `COMPARE_EQUAL` | `1` | `float1 == float2` |
 | `COMPARE_LESS` | `2` | `float1 < float2` |
 | `COMPARE_GREATER` | `4` | `float1 > float2` |

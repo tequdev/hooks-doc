@@ -15,7 +15,7 @@ int64_t otxn_generation();
 this is `0`. For an emitted transaction it is the `sfEmitGeneration` recorded in
 `sfEmitDetails`. Does not return an error; if `sfEmitDetails` is present but missing the
 field it defensively returns `0`.
-<!-- evidence: `HookAPI::otxn_generation` returns `0` without `sfEmitDetails`, warns and returns `0` when `sfEmitGeneration` is absent, otherwise caches and returns the `sfEmitGeneration` value (`src/xrpld/app/hook/detail/HookAPI.cpp:1551-1576` in xahaud `release`). -->
+<!-- evidence: `HookAPI::otxn_generation` returns `0` without `sfEmitDetails`, warns and returns `0` when `sfEmitGeneration` is absent, and caches only a nonzero `sfEmitGeneration` value (`src/xrpld/app/hook/detail/HookAPI.cpp:1551-1576` in xahaud `release`, commit `d20e8ffb561034101d24668adbe9a513f639cb37`). -->
 
 **Common failure patterns.**
 - None. A `0` means the originating transaction was directly submitted, not emitted.
@@ -25,7 +25,8 @@ field it defensively returns `0`.
   multiplicatively; the two together describe an emitted transaction's place in its lineage.
 - Compare with [`etxn_generation`](../emit/etxn_generation.md), the generation a
   transaction emitted from this hook would have.
-- The value is cached per execution (`hookCtx.generation`).
+- Repeated calls within one execution return the same value.
+  <!-- evidence: `HookAPI::otxn_generation` caches a nonzero `sfEmitGeneration` in `hookCtx.generation`; a `0` result is recomputed on each call. The returned value is the same either way (`src/xrpld/app/hook/detail/HookAPI.cpp:1554-1582`, release `2026.12.7-release+4453`). -->
 
 **Minimal example.**
 

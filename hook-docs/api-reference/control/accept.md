@@ -12,7 +12,7 @@ int64_t accept(uint32_t read_ptr, uint32_t read_len, int64_t error_code);
 **Parameters.**
 
 | Name | Type | Description |
-|---|---|---|
+| --- | --- | --- |
 | `read_ptr` | `uint32_t` | Pointer to an optional reason string in WASM memory. May be `0` for no string. |
 | `read_len` | `uint32_t` | Length of the reason string. Capped at 256 bytes (longer is truncated). |
 | `error_code` | `int64_t` | An arbitrary application-defined code recorded in metadata as `sfHookReturnCode`. |

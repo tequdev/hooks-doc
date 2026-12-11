@@ -18,7 +18,7 @@ configuration value, then covers foreign writes and the grant they require.
 ## APIs used
 
 | API | Purpose | Reference |
-|---|---|---|
+| --- | --- | --- |
 | `state_foreign` | Read state from a specified account + namespace. | [state](../api-reference/state/state_foreign.md) |
 | `state_foreign_set` | Write state to another account's namespace (needs a grant). | [state](../api-reference/state/state_foreign_set.md) |
 | `state` / `state_set` | Read/write the hook's own state. | [State APIs](../api-reference/state/README.md) |

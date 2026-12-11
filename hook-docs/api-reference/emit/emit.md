@@ -13,7 +13,7 @@ int64_t emit(uint32_t write_ptr, uint32_t write_len,
 **Parameters.**
 
 | Name | Type | Description |
-|---|---|---|
+| --- | --- | --- |
 | `write_ptr` | `uint32_t` | Destination buffer for the emitted transaction's 32-byte hash. |
 | `write_len` | `uint32_t` | Buffer length; must be at least 32. |
 | `read_ptr` | `uint32_t` | Pointer to the serialized transaction to emit. |
@@ -28,6 +28,12 @@ int64_t emit(uint32_t write_ptr, uint32_t write_len,
 **Emission rules (verified in `HookAPI::emit`).** A transaction is rejected with
 `EMISSION_FAILURE` unless all hold:
 
+- Its serialized form round-trips through the ledger transaction serializer; successful
+  deserialization alone is not sufficient.
+  <!-- evidence: `HookAPI::emit` rejects the transaction when `roundTripsSerialization(*stpTrans)` is false,
+  returning `EMISSION_FAILURE` before the remaining emission-rule checks
+  (`src/xrpld/app/hook/detail/HookAPI.cpp:551-568`, xahaud release commit
+  `22678ca539b5771a90ee84e7278730dfcfa09ad4`, release `2026.12.7-release+4453`). -->
 - It is not a pseudo-transaction, and its type is permitted by the hook's `HookCanEmit` set.
 - `sfAccount` is present and equals the hook account.
 - `sfSequence` is present and `0`.

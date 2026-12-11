@@ -20,14 +20,14 @@ int64_t util_sha512h(
 **Parameters.**
 
 | Name | Meaning |
-|---|---|
+| --- | --- |
 | `write_ptr`, `write_len` | Output buffer. `write_len` must be at least 32; exactly 32 bytes are written. |
 | `read_ptr`, `read_len` | Input data of any length within memory bounds. |
 
 **Return value.** On success, 32 (bytes written). Errors:
 
 | Code | Value | Cause |
-|---|---|---|
+| --- | --- | --- |
 | `TOO_SMALL` | -4 | `write_len < 32`. |
 | `OUT_OF_BOUNDS` | -1 | A region is out of bounds. |
 

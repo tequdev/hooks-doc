@@ -70,32 +70,42 @@ Two enforcement points exist:
    instructions to be exactly `i32.const <guard_id>`, `i32.const <maxiter>`, `call _g`. A
    loop that is missing this prologue, that specifies `maxiter == 0`, or that calls a
    function other than `_g` there is **rejected** and the `SetHook` fails (log codes such as
-   `GUARD_MISSING`). There is a hard limit of 1024 guard calls per hook.
+   `GUARD_MISSING`). The validator allows at most 1,025 `_g` call instructions in each
+   function (`hook` or `cbak`), counting loop guards and other `_g` calls such as
+   `_g(1,1)`, and each loop guard's constant `maxiter` must be between 1 and 65,535.
 
    <!-- validator: include/xrpl/hook/Guard.h (check_guard) -->
 
 2. **Run time (dynamic enforcement).** During execution `_g` counts calls per `guard_id`. If
    a guarded loop exceeds its declared `maxiter`, `_g` sets the exit type to `ROLLBACK` with
-   exit code `GUARD_VIOLATION` (`-16`) and terminates the hook. `GUARD_VIOLATION` in the
-   metadata therefore means "a loop ran more times than it promised."
+   exit code `GUARD_VIOLATION` (`-16`) and terminates the hook. The runtime also caps the
+   total `_g` calls for one hook execution at 65,535. `GUARD_VIOLATION` in the metadata
+   therefore means a loop ran more times than it promised, or the total guard-call ceiling
+   was exceeded.
 
 The developer-facing `GUARD(maxiter)` / `GUARDM(maxiter, n)` macros (in `hook/macro.h`)
 build the `guard_id` from the source line number so each loop gets a distinct id; see
 [Guards](../../macros/guards.md). You rarely call `_g` by hand except for the mandatory
 `_g(1,1)` at the top of `hook()`.
 
+<!-- evidence: `check_guard` enforces the 1–65,535 constant bound and the per-function
+static `_g` call limit (`include/xrpl/hook/Guard.h:298-299, 405-436, 528-532`, release commit
+`22678ca539b5771a90ee84e7278730dfcfa09ad4`). The runtime `_g` wrapper enforces the
+65,535 total-call ceiling and reports `GUARD_VIOLATION` (`src/xrpld/app/hook/detail/applyHook.cpp:3461-3477`,
+same release commit). -->
+
 ---
 
 ## Index
 
 | Function | Purpose |
-|---|---|
+| --- | --- |
 | [`accept`](accept.md) | Terminate the hook and let the originating transaction proceed. |
 | [`rollback`](rollback.md) | Terminate the hook and reject the originating transaction. |
 | [`_g`](_g.md) | Loop/branch guard; required at the top of every loop. |
 | [`hook_account`](hook_account.md) | Write the AccountID the hook is installed on. <!-- evidence: `HookAPI::hook_account` returns `hookCtx.result.account` in Xahau/xahaud `2026.10.13-release+4119` (`src/xrpld/app/hook/detail/HookAPI.cpp:1695-1699`, commit `d20e8ffb561034101d24668adbe9a513f639cb37`). --> |
 | [`hook_hash`](hook_hash.md) | Write the WASM hash of a hook in the chain. |
-| [`hook_pos`](hook_pos.md) | Return this hook's position within the hook chain. <!-- evidence: `HookAPI::hook_pos()` returns `hookCtx.result.hookChainPosition`, and the generated `hook_pos` wrapper in `applyHook.cpp` returns it directly without `HOOK_SETUP()` or `HOOK_TEARDOWN()` (`src/xrpld/app/hook/detail/HookAPI.cpp:1794-1798`, `src/xrpld/app/hook/detail/applyHook.cpp:3898-3901`). --> |
+| [`hook_pos`](hook_pos.md) | Return this hook's position within the hook chain. <!-- evidence: In Xahau/xahaud release `2026.12.7-release+4453` (`22678ca539b5771a90ee84e7278730dfcfa09ad4`), `HookAPI::hook_pos()` returns `hookCtx.result.hookChainPosition`, and the generated wrapper returns it directly (`src/xrpld/app/hook/detail/HookAPI.cpp:1862-1866`, `src/xrpld/app/hook/detail/applyHook.cpp:4033-4036`). --> |
 | [`hook_param`](hook_param.md) | Read this hook's install-time parameter value by key. <!-- evidence: In xahaud `2026.10.13-release+4119` (`d20e8ffb561034101d24668adbe9a513f639cb37`), `HookAPI::hook_param` checks `hookParamOverrides[hookHash]` before `hookParams` and returns `DOESNT_EXIST` for empty override values (`src/xrpld/app/hook/detail/HookAPI.cpp:1738-1774`). --> |
 | [`hook_param_set`](hook_param_set.md) | Override a parameter for a hook in the chain, identified by hash. <!-- evidence: The release implementation stores overrides under the target hash, and `hook_param` checks the current hook's hash-specific override before its own parameters (`d20e8ffb561034101d24668adbe9a513f639cb37`, `src/xrpld/app/hook/detail/HookAPI.cpp:1738-1806`). --> |
 | [`hook_again`](hook_again.md) | Request a weak (post-apply) re-execution of the hook. |

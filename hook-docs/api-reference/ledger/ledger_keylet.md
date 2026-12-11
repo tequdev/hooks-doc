@@ -2,7 +2,7 @@
 
 **Summary.** Given a lo and a hi keylet of the same type, return the first existing keylet strictly
 after `lo` and no later than `hi` — a way to walk ledger objects.
-<!-- evidence: `HookAPI::ledger_keylet` calls `Ledger::succ`, whose `upper_bound(key)` search is strictly greater than the low key and whose `last` check excludes keys at or above `hi.next()` (`src/xrpld/app/hook/detail/HookAPI.cpp:1849-1863`, `src/xrpld/app/ledger/Ledger.cpp:471-478`). -->
+<!-- evidence: `HookAPI::ledger_keylet` calls `Ledger::succ`, whose `upper_bound(key)` search is strictly greater than the low key and whose `last` check excludes keys at or above `hi.next()` (`src/xrpld/app/hook/detail/HookAPI.cpp:2055-2073`, `src/xrpld/app/ledger/Ledger.cpp:471-478`, xahaud release commit `d20e8ffb561034101d24668adbe9a513f639cb37`). -->
 
 **Signature.**
 
@@ -15,7 +15,7 @@ int64_t ledger_keylet(uint32_t write_ptr, uint32_t write_len,
 **Parameters.**
 
 | Name | Type | Description |
-|---|---|---|
+| --- | --- | --- |
 | `write_ptr` | `uint32_t` | Destination buffer for the resulting 34-byte serialized keylet. |
 | `write_len` | `uint32_t` | Must be exactly 34. |
 | `lread_ptr` | `uint32_t` | Pointer to the low (start) 34-byte serialized keylet. |
@@ -39,9 +39,15 @@ serialized keylet; `DOES_NOT_MATCH` (-40) if the lo and hi keylets are of differ
   first key strictly greater than `lo` and less than `hi.next()` (therefore `<= hi`).
   <!-- evidence: `HookAPI::ledger_keylet` rejects different keylet types, then passes `klLo.key` and
   `klHi.key.next()` to `succ`; `Ledger::succ` uses `upper_bound(key)` and rejects keys `>= last`
-  (`src/xrpld/app/hook/detail/HookAPI.cpp:1851-1863`, `src/xrpld/app/ledger/Ledger.cpp:471-478`). -->
-- To enumerate a whole range, feed the returned keylet back in as the new
-  low bound and loop until `DOESNT_EXIST`.
+  (`src/xrpld/app/hook/detail/HookAPI.cpp:2055-2073`, `src/xrpld/app/ledger/Ledger.cpp:471-478`,
+  xahaud release commit `d20e8ffb561034101d24668adbe9a513f639cb37`). -->
+- The RNG ledger object is hidden from Hooks: if a range would return it, `ledger_keylet` skips it and
+  continues searching within the same upper bound.
+  <!-- evidence: `HookAPI::ledger_keylet` detects `keylet::random()` and advances with a second `succ`
+  call, keeping the RNG object invisible to Hook code (`src/xrpld/app/hook/detail/HookAPI.cpp:2061-2069`,
+  xahaud release commit `d20e8ffb561034101d24668adbe9a513f639cb37`). -->
+- To enumerate a whole range, feed the returned keylet back in as the new low bound and loop until
+  `DOESNT_EXIST`.
   <!-- evidence: `Ledger::succ` searches strictly above its low-key argument, so the returned keylet
   itself can be reused as the next low bound (`src/xrpld/app/ledger/Ledger.cpp:471-478`). -->
 - Build the input keylets with [`util_keylet`](../utility/util_keylet.md).

@@ -80,7 +80,7 @@ These are the enforced execution environment limits:
 <!-- taken from include/xrpl/hook/Enum.h -->
 
 | Constraint | Value |
-|---|---|
+| --- | --- |
 | Max WASM size | 65,535 bytes (`0xFFFF`) |
 | Max hooks per account (chain length) | 10 |
 | Max namespaces per account | 256 |
@@ -207,7 +207,7 @@ The error codes a Hook API function can return are the following named values
 <!-- authoritative enum is hook_api::hook_return_code in include/xrpl/hook/Enum.h; hook/error.h mirrors the same names as #define's -->
 
 | Name | Value | Meaning |
-|---|---|---|
+| --- | --- | --- |
 | `SUCCESS` | 0 | Success (values `> 0` may carry a payload such as a length). |
 | `OUT_OF_BOUNDS` | -1 | Could not read/write a pointer the hook supplied. |
 | `INTERNAL_ERROR` | -2 | Internal error (e.g. a corrupt directory). |
@@ -289,7 +289,7 @@ per-hook operation is one of the `HookSetOperation` values:
 <!-- Enum.h -->
 
 | Operation | Value | Meaning |
-|---|---|---|
+| --- | --- | --- |
 | `hsoINVALID` | -1 | Not a valid operation. |
 | `hsoNOOP` | 0 | No operation. |
 | `hsoCREATE` | 1 | Create a new hook (upload WASM). |
@@ -306,7 +306,7 @@ The associated `HookSetFlags`:
 <!-- Enum.h -->
 
 | Flag | Value | Meaning |
-|---|---|---|
+| --- | --- | --- |
 | `hsfOVERRIDE` | 0x01 | Permit overriding/deleting an existing hook. |
 | `hsfNSDELETE` | 0x02 | Permit deleting a namespace. |
 | `hsfCOLLECT` | 0x04 | Allow `collect` calls on this hook. |

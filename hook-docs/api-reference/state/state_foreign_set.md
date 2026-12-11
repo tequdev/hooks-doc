@@ -16,9 +16,9 @@ int64_t state_foreign_set(uint32_t read_ptr, uint32_t read_len,
 **Parameters.**
 
 | Name | Type | Description |
-|---|---|---|
+| --- | --- | --- |
 | `read_ptr` | `uint32_t` | Pointer to the value. `read_ptr == 0` **and** `read_len == 0` deletes the entry. |
-| `read_len` | `uint32_t` | Value length; up to `256 * scale` bytes. |
+| `read_len` | `uint32_t` | Value length; up to `256 * scale` bytes, where `scale` is read from the target account. |
 | `kread_ptr` | `uint32_t` | Pointer to the key. |
 | `kread_len` | `uint32_t` | Key length; 1..32 bytes. |
 | `nread_ptr` | `uint32_t` | Pointer to a 32-byte namespace. |
@@ -26,14 +26,20 @@ int64_t state_foreign_set(uint32_t read_ptr, uint32_t read_len,
 | `aread_ptr` | `uint32_t` | Pointer to a 20-byte AccountID; read only when `aread_len` is 20. Must be `0` when the namespace is also omitted (`nread_ptr == 0`, `nread_len == 0`). |
 | `aread_len` | `uint32_t` | Account length. `0` selects the hook account; exactly 20 selects the supplied foreign AccountID; any other value → `INVALID_ARGUMENT`. |
 
+<!-- evidence: the wrapper resolves the foreign AccountID (or the hook account for a local
+write), reads that account's `sfHookStateScale`, and rejects a larger value with `TOO_BIG`
+before dispatching the write (`src/xrpld/app/hook/detail/applyHook.cpp:1344-1361`,
+Xahau/xahaud release commit `22678ca539b5771a90ee84e7278730dfcfa09ad4`). -->
+
 **Return value.** Returns the value length on success. Errors: `OUT_OF_BOUNDS` (-1);
 `TOO_BIG` (-3) if `kread_len > 32` or `read_len` exceeds the size limit; `TOO_SMALL` (-4) if
 `kread_len < 1`; `INVALID_ARGUMENT` (-7) if `nread_len`/`aread_len` are invalid, or if a
 namespace is omitted while an account is supplied; `NOT_AUTHORIZED` (-34) if a foreign write
-is not covered by a grant; `PREVIOUS_FAILURE_PREVENTS_RETRY` (-35) if a foreign write to this
-account already failed authorization once this execution; `RESERVE_INSUFFICIENT` (-38);
+is not covered by a grant; `PREVIOUS_FAILURE_PREVENTS_RETRY` (-35) if a previous foreign write
+already failed authorization during this execution; `RESERVE_INSUFFICIENT` (-38);
 `TOO_MANY_STATE_MODIFICATIONS` (-44); `TOO_MANY_NAMESPACES` (-45);
 `INTERNAL_ERROR` (-2).
+<!-- evidence: `foreignStateSetDisabled` is stored in the per-execution hook result, checked before every foreign write, and set by both NOT_AUTHORIZED paths, so one failure latches all later foreign writes regardless of target account (`src/xrpld/app/hook/detail/HookAPI.cpp:2133-2134, 2166, 2238`, Xahau/xahaud release commit `22678ca539b5771a90ee84e7278730dfcfa09ad4`). -->
 
 **How the grant check works.** <!-- Source: `HookAPI.cpp`. -->
 When the target account differs from the hook account, `state_foreign_set` looks up the

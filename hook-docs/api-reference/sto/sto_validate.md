@@ -12,13 +12,13 @@ int64_t sto_validate(uint32_t tread_ptr, uint32_t tread_len);
 **Parameters.**
 
 | Name | Meaning |
-|---|---|
+| --- | --- |
 | `tread_ptr`, `tread_len` | The candidate serialized object. |
 
 **Return value.**
 
 | Result | Value | Meaning |
-|---|---|---|
+| --- | --- | --- |
 | valid | 1 | Fields parse cleanly and end exactly at the buffer end. |
 | invalid | 0 | A field failed to parse, or trailing/short bytes remain. |
 | `OUT_OF_BOUNDS` | -1 | Region out of bounds. |
