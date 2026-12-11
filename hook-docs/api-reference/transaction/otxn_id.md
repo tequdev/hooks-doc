@@ -12,7 +12,7 @@ int64_t otxn_id(uint32_t write_ptr, uint32_t write_len, uint32_t flags);
 **Parameters.**
 
 | Name | Type | Description |
-|---|---|---|
+| --- | --- | --- |
 | `write_ptr` | `uint32_t` | Destination buffer in WASM memory. |
 | `write_len` | `uint32_t` | Buffer length; must be at least 32. |
 | `flags` | `uint32_t` | `0` = during a failed-emit callback, return the emitted txn's stored hash (`sfTransactionHash`); otherwise return the computed transaction id. |

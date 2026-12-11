@@ -21,7 +21,7 @@ without burning a transaction.
 The method is enabled per node by the `[hook_validate_rpc]` config section:
 
 | Node | Default | Enable with |
-|---|---|---|
+| --- | --- | --- |
 | Standalone (`xahaud -a`) | On | Nothing to do; `[hook_validate_rpc]` `0` turns it off |
 | Networked (mainnet, testnet, your own node) | Off | `[hook_validate_rpc]` `1` in `xahaud.cfg` |
 
@@ -79,7 +79,7 @@ digits, is not hex, or decodes to more than 65,535 bytes (the `SetHook`
 ## Response
 
 | Field | Type | Meaning |
-|---|---|---|
+| --- | --- | --- |
 | `valid` | boolean | `true` only if the guard checker accepted the module **and** WasmEdge could load and validate it. |
 | `instruction_count_hook` | string | Worst-case instruction count of `hook`, as computed by the guard checker. Present only when the guard check passed. |
 | `instruction_count_cbak` | string | The same for `cbak`; `"0"` when the module has no `cbak`. Present only when the guard check passed. |

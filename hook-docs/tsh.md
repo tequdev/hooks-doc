@@ -100,7 +100,7 @@ opt-in described below.
 When the `featureIOUIssuerWeakTSH` amendment is enabled, there is an
 additional source of weak TSHs on top of the per-transaction-type rules:
 **any** account whose IOU or MPT trust-line balance is changed by the
-transaction — regardless of transaction type — becomes a weak TSH. 
+transaction — regardless of transaction type — becomes a weak TSH.
 <!-- This is how
 AMM operations (`ttAMM_CREATE`, `ttAMM_DEPOSIT`, `ttAMM_WITHDRAW`, `ttAMM_VOTE`,
 `ttAMM_BID`, `ttAMM_DELETE`, `ttAMM_CLAWBACK`), which nominate no TSHs of their
@@ -183,7 +183,7 @@ an amendment, as noted.
 <!-- one case per known TxType; 74 case labels in total, all accounted for below and in the commented NFT/AMM/etc. rows -->
 
 | Transaction type(s) | TSH account(s) | Strength | Notes |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | `ttCRON` | `sfOwner` | Weak | |
 | `ttREMIT` | `sfDestination` | Strong | If present. |
 | | `sfInform` | Weak | Only if `sfInform` differs from both the sender and the destination. |
@@ -240,7 +240,6 @@ type not listed here.
 | `ttCREDENTIAL_CREATE`, `ttCREDENTIAL_ACCEPT`, `ttCREDENTIAL_DELETE` | none | — | `// TODO: Implement if needed`. |
 | `ttNFTOKEN_MODIFY` | none | — | `// TODO: Implement if needed`. |
 | `ttPERMISSIONED_DOMAIN_SET`, `ttPERMISSIONED_DOMAIN_DELETE` | none | — | `// TODO: Implement if needed`. | -->
-
 
 <!-- src/xrpld/app/hook/detail/applyHook.cpp:74-588 — every branch of the switch, in source order -->
 

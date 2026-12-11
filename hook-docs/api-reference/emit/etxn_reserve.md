@@ -22,7 +22,7 @@ int64_t etxn_reserve(uint32_t count);
 **Parameters.**
 
 | Name | Type | Description |
-|---|---|---|
+| --- | --- | --- |
 | `count` | `uint32_t` | Number of transactions the hook intends to emit this execution; `1..255`. |
 
 **Return value.** Returns `count` on success. Errors: `ALREADY_SET` (-8) if a reservation was

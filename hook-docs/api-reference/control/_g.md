@@ -15,7 +15,7 @@ duplicate the call and break the static guard analysis.
 **Parameters.**
 
 | Name | Type | Description |
-|---|---|---|
+| --- | --- | --- |
 | `guard_id` | `uint32_t` | A unique id for this guard site. Conventionally derived from the source line (see the `GUARD` macro). |
 | `maxiter` | `uint32_t` | Maximum number of iterations permitted for the associated loop. Must be non-zero. |
 

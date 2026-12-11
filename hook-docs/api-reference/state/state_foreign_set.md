@@ -16,7 +16,7 @@ int64_t state_foreign_set(uint32_t read_ptr, uint32_t read_len,
 **Parameters.**
 
 | Name | Type | Description |
-|---|---|---|
+| --- | --- | --- |
 | `read_ptr` | `uint32_t` | Pointer to the value. `read_ptr == 0` **and** `read_len == 0` deletes the entry. |
 | `read_len` | `uint32_t` | Value length; up to `256 * scale` bytes. |
 | `kread_ptr` | `uint32_t` | Pointer to the key. |

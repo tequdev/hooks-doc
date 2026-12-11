@@ -13,7 +13,7 @@ int64_t hook_account(uint32_t write_ptr, uint32_t write_len);
 **Parameters.**
 
 | Name | Type | Description |
-|---|---|---|
+| --- | --- | --- |
 | `write_ptr` | `uint32_t` | Destination buffer in WASM memory. |
 | `write_len` | `uint32_t` | Buffer length; must be at least 20. |
 

@@ -143,7 +143,7 @@ code someone else already uploaded.
 <!-- SetHook_test.cpp:2270-2350 -->
 
 | Step | Action | `accept` definition refcount | `rollback` definition refcount |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | 1 | `alice` creates `accept` at position 0 | 1 | — |
 | 2 | `alice` creates `accept` again at position 1 (second install target via the same hash) | 3 *(2 from alice + 1 from an earlier `bob` create in the same test)* | — |
 | 3 | `alice` overrides position 0 with `rollback` (`hsfOVERRIDE`) | 2 (decremented) | 1 (new) |

@@ -15,7 +15,7 @@ for the return-value and error-code conventions they follow, see
 ## Index
 
 | Function | Purpose |
-|---|---|
+| --- | --- |
 | [`trace`](trace.md) | Write a message + data buffer to the server trace log. |
 | [`trace_num`](trace_num.md) | Write a message + signed integer to the trace log. |
 | [`trace_float`](trace_float.md) | Write a message + XFL float to the trace log. |

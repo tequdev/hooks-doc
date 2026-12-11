@@ -15,7 +15,7 @@ int64_t xpop_slot(uint32_t slot_no_tx, uint32_t slot_no_meta);
 **Parameters.**
 
 | Name | Type | Description |
-|---|---|---|
+| --- | --- | --- |
 | `slot_no_tx` | `uint32_t` | Destination slot for the inner transaction, or `0` to allocate. |
 | `slot_no_meta` | `uint32_t` | Destination slot for the inner metadata, or `0` to allocate. |
 

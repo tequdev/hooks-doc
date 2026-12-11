@@ -14,7 +14,7 @@ int64_t sto_subfield(uint32_t read_ptr, uint32_t read_len, uint32_t field_id);
 **Parameters.**
 
 | Name | Meaning |
-|---|---|
+| --- | --- |
 | `read_ptr`, `read_len` | The serialized object to scan (at least 2 bytes). |
 | `field_id` | The field code, encoded as `(type_code << 16) \| field_index` (the `sf*` codes in `hook/sfcodes.h`). |
 
@@ -30,7 +30,7 @@ int64_t sto_subfield(uint32_t read_ptr, uint32_t read_len, uint32_t field_id);
 Errors:
 
 | Code | Value | Cause |
-|---|---|---|
+| --- | --- | --- |
 | `TOO_SMALL` | -4 | `read_len < 2`. |
 | `OUT_OF_BOUNDS` | -1 | Region out of bounds. |
 | `DOESNT_EXIST` | -5 | The field is not present in the object. |

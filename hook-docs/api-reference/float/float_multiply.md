@@ -11,7 +11,7 @@ int64_t float_multiply(int64_t float1, int64_t float2);
 **Parameters.**
 
 | Name | Type | Description |
-|---|---|---|
+| --- | --- | --- |
 | `float1` | `int64_t` | First XFL. |
 | `float2` | `int64_t` | Second XFL. |
 

@@ -17,7 +17,7 @@ int64_t sto_emplace(
 **Parameters.**
 
 | Name | Meaning |
-|---|---|
+| --- | --- |
 | `write_ptr`, `write_len` | Output buffer. Must be at least `sread_len + fread_len`. |
 | `sread_ptr`, `sread_len` | Source serialized object (2 .. 16384 bytes). |
 | `fread_ptr`, `fread_len` | The fully-formed field to insert (2 .. 4096 bytes). Must not overlap the output or source buffers. |
@@ -26,7 +26,7 @@ int64_t sto_emplace(
 **Return value.** On success, the number of bytes written to `write_ptr`. Errors:
 
 | Code | Value | Cause |
-|---|---|---|
+| --- | --- | --- |
 | `OUT_OF_BOUNDS` | -1 | A region out of bounds. |
 | `TOO_SMALL` | -4 | `write_len < sread_len + fread_len`, or a buffer below its minimum (source < 2, field < 2). |
 | `TOO_BIG` | -3 | `sread_len > 16384`, or `fread_len > 4096`. |

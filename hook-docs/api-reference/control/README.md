@@ -89,7 +89,7 @@ build the `guard_id` from the source line number so each loop gets a distinct id
 ## Index
 
 | Function | Purpose |
-|---|---|
+| --- | --- |
 | [`accept`](accept.md) | Terminate the hook and let the originating transaction proceed. |
 | [`rollback`](rollback.md) | Terminate the hook and reject the originating transaction. |
 | [`_g`](_g.md) | Loop/branch guard; required at the top of every loop. |

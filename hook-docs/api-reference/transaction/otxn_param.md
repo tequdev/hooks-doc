@@ -15,7 +15,7 @@ int64_t otxn_param(uint32_t write_ptr, uint32_t write_len,
 **Parameters.**
 
 | Name | Type | Description |
-|---|---|---|
+| --- | --- | --- |
 | `write_ptr` | `uint32_t` | Destination buffer for the parameter value. |
 | `write_len` | `uint32_t` | Destination buffer length. |
 | `read_ptr` | `uint32_t` | Pointer to the parameter *key* (name). |

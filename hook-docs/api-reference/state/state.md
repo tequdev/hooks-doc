@@ -17,7 +17,7 @@ so it reads the hook account under the current namespace.
 **Parameters.**
 
 | Name | Type | Description |
-|---|---|---|
+| --- | --- | --- |
 | `write_ptr` | `uint32_t` | Destination buffer for the value. May be `0` to return the value as an `int64_t` (see notes). |
 | `write_len` | `uint32_t` | Destination buffer length. |
 | `kread_ptr` | `uint32_t` | Pointer to the key. |
