@@ -13,7 +13,7 @@ int64_t etxn_burden();
 
 **Return value.** `otxn_burden() * expected_etxn_count` on success. Errors:
 `PREREQUISITE_NOT_MET` (-9) if `etxn_reserve` was not called; `FEE_TOO_LARGE` (-10) if the
-product would exceed the maximum burden value representable by the API.
+product exceeds `2^63 - 1`.
 <!-- evidence: `HookAPI::etxn_burden` rejects an unset reservation, checks the product against `(1ULL << 63) - 1`, and reports `FEE_TOO_LARGE` when the product would exceed that bound (`src/xrpld/app/hook/detail/HookAPI.cpp:849-865`, Xahau/xahaud release commit `22678ca539b5771a90ee84e7278730dfcfa09ad4`). -->
 
 **Common failure patterns.**
