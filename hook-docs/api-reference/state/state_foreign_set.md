@@ -65,7 +65,6 @@ A successful grant is cached per (account, namespace) so later writes skip the e
 - Under-funded foreign account for a new entry → `RESERVE_INSUFFICIENT` (reserve is charged
   against the *target* account).
 
-
 **Caveats / notes.**
 - Writing to your own account (`aread_len == 0` or the supplied account equals
   [`hook_account`](../control/hook_account.md)) never needs a grant and never touches the grant
