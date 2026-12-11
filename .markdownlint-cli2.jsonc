@@ -1,9 +1,15 @@
 {
-  // Only structural table checks; prose style is not linted.
   "config": {
-    "default": false,
-    "MD055": true,
-    "MD056": true
+    // Prose style only; does not change rendering.
+    "MD013": false,
+    "MD032": false,
+    // markdownlint reads `title:` frontmatter as an H1, and the home page has no H1.
+    "MD025": false,
+    "MD041": false,
+    // markdownlint's heading slugs differ from VitePress's, which gives false positives.
+    "MD051": false,
+    // One table style everywhere: `| a | b |` with `| --- |` delimiters.
+    "MD060": { "style": "compact" }
   },
   "globs": ["hook-docs/**/*.md"],
   "ignores": ["**/node_modules/**"]
