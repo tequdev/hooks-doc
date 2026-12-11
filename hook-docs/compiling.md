@@ -287,7 +287,7 @@ A practical development cycle:
 The number is the code's numeric value, which is how validator log lines
 print it (`HookSet(28)` is `GUARD_MISSING`); the
 [`hook_validate`](validating.md) RPC returns those lines in its `log` array.
-<!-- include/xrpl/hook/Enum.h:134-273 (2026.10.13-release+4119) — enum hook_log_code : uint16_t; values listed per row below -->
+<!-- include/xrpl/hook/Enum.h:134-274 — enum hook_log_code : uint16_t; values listed per row below, verified against xahaud release `2026.12.7-release+4453` at commit `22678ca539b5771a90ee84e7278730dfcfa09ad4`. -->
 
 | Symptom (log code) | Code | Cause |
 | --- | --- | --- |
