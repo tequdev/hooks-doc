@@ -101,12 +101,24 @@ where the mandatory `_g` guard import is discovered.
 A subtlety worth knowing: **every hook must import `_g`, even one with no
 loops at all.** After the import section is fully parsed, the validator
 unconditionally checks that `_g` was among the imports and rejects the whole
-transaction (`GUARD_IMPORT`) if not — this check doesn't depend on whether
-the hook contains any guarded loops. In practice this means every hook must
+transaction (`GUARD_IMPORT`) if not — this check doesn't depend on whether the
+hook contains any guarded loops. In practice this means every hook must
 call `_g` at least once somewhere in its source (conventionally `_g(1,1)` as
 the first statement of `hook`), or the compiler won't emit the `_g` import
 and the binary will never pass validation.
-<!-- include/xrpl/hook/Guard.h:1064-1071 — "if (guard_import_number == -1) { GUARDLOG(GUARD_IMPORT) ... return {}; }" runs once per hook right after the import section is parsed, unconditional on loop presence -->
+<!-- include/xrpl/hook/Guard.h:1311-1320 — "if (guard_import_number == -1) { GUARDLOG(hook::log::GUARD_IMPORT) ... return {}; }" runs once per hook after all sections are parsed, unconditional on loop presence; xahaud release commit `22678ca539b5771a90ee84e7278730dfcfa09ad4`. -->
+
+### Tables and linear memory
+
+The validator also checks the module's table and memory sections before it
+accepts the hook. Across all declared tables, the minimum element counts must
+total no more than **1,024** (`TABLE_EXCESS`); a module may declare at most one
+linear memory, with a minimum of at most **64 WASM pages** (`MEMORY_EXCESS`).
+A table or memory using an unsupported limits encoding is rejected with
+`LIMITS_INVALID`, and a module with no memory of at least one page is rejected
+with `MEMORY_MISSING`. The memory minimum is the effective size because hooks
+cannot use `memory.grow`.
+<!-- evidence: the release validator parses table section 4 and memory section 5, rejects unsupported limits types with `LIMITS_INVALID`, caps total table minimums at `hook_api::max_table_elements` (1024), caps memory minimum at `hook_api::max_memory_pages` (64 pages), rejects more than one memory, and requires at least one declared page (`include/xrpl/hook/Guard.h:1220-1304, 1322-1331`; constants and log codes in `include/xrpl/hook/Enum.h:268-274, 418-425`; xahaud release commit `22678ca539b5771a90ee84e7278730dfcfa09ad4`, release `2026.12.7-release+4453`). -->
 
 ### No user-defined function calls
 
@@ -290,6 +302,8 @@ print it (`HookSet(28)` is `GUARD_MISSING`); the
 | `CALL_ILLEGAL` | 6 | The module calls a locally-defined (non-inlined) helper function instead of a Hook API import. |
 | `CALL_INDIRECT` | 7 | The module uses a function pointer / `call_indirect`. |
 | `MEMORY_GROW` | 52 | The module uses `memory.grow`. |
+| `TABLE_EXCESS` / `MEMORY_EXCESS` | 88 / 89 | Declared table elements exceed 1,024 in total, or the module declares more than one memory or more than 64 WASM pages. |
+| `LIMITS_INVALID` / `MEMORY_MISSING` | 90 / 91 | A table/memory uses an unsupported limits encoding, or the module has no memory of at least one page. |
 | `NESTING_LIMIT` | 84 | Block/loop/if nesting exceeds 32 levels. |
 | `INSTRUCTION_EXCESS` | 51 | Guard-computed worst-case instruction count reaches 65,535. |
 | `WASM_TEST_FAILURE` | 78 | Guard validation passed but WasmEdge couldn't load/validate the module (genuinely malformed WASM). |
@@ -299,11 +313,13 @@ print it (`HookSet(28)` is `GUARD_MISSING`); the
 WASM_TOO_BIG — SetHook.cpp:795-804; CUSTOM_SECTION_DISALLOWED — Guard.h:914-921;
 EXPORT_MISSING/EXPORT_HOOK_FUNC — Guard.h:1081-1159; EXPORT_CBAK_FUNC/HOOK_CBAK_DIFF_TYPES — Guard.h:1130-1221;
 PARAM_HOOK_CBAK/RETURN_HOOK_CBAK — Guard.h:1306-1446; IMPORT_MODULE_ENV/IMPORT_ILLEGAL — Guard.h:947-1071;
-GUARD_IMPORT — Guard.h:1064-1071; GUARD_MISSING — Guard.h:378-422; CALL_ILLEGAL — Guard.h:495-520;
-CALL_INDIRECT — Guard.h:522-529; MEMORY_GROW — Guard.h:686-694; NESTING_LIMIT — Guard.h:794-808;
+GUARD_IMPORT — Guard.h:1311-1320; GUARD_MISSING — Guard.h:378-422; CALL_ILLEGAL — Guard.h:495-520;
+CALL_INDIRECT — Guard.h:522-529; MEMORY_GROW — Guard.h:686-694; TABLE_EXCESS/MEMORY_EXCESS/LIMITS_INVALID/MEMORY_MISSING —
+Guard.h:1220-1304, 1322-1331; NESTING_LIMIT — Guard.h:794-808;
 INSTRUCTION_EXCESS — Guard.h:810-823; WASM_TEST_FAILURE — applyHook.h:369-388 + SetHook.cpp:595-609;
 API_MISSING/API_INVALID — SetHook.cpp:437-456. Paths: include/xrpl/hook/Guard.h,
-src/xrpld/app/hook/applyHook.h, src/xrpld/app/tx/detail/SetHook.cpp. -->
+src/xrpld/app/hook/applyHook.h, src/xrpld/app/tx/detail/SetHook.cpp; all line references and values above are verified against
+xahaud release commit `22678ca539b5771a90ee84e7278730dfcfa09ad4` (`2026.12.7-release+4453`). -->
 
 ## Related documents
 
