@@ -66,16 +66,21 @@ also absent → `hsoNOOP`. Otherwise: `hsoNSDELETE` if `sfHookNamespace` is
 present **and** the `hsfNSDELETE` bit is set in `sfFlags`, else `hsoUPDATE`.
 
 **The subtle NOOP condition.** The `sfHookOn` term inside the NOOP check is
-`!(hasOn || (hasOutgoing && hasIncoming))`, but current `featureHookOnV2_1`
-validation also rejects a lone directional field before the NOOP branch: only
-`sfHookOnOutgoing` **and** `sfHookOnIncoming` together can form the directional
-pair. An `sfHook` object carrying `sfHookOnOutgoing` (or `sfHookOnIncoming`)
-**alone** therefore infers as `hsoINVALID`, not `hsoNOOP`, and the transaction
-is rejected as malformed.<!-- Release commit
-`d20e8ffb561034101d24668adbe9a513f639cb37`:
-`src/xrpld/app/tx/detail/SetHook.cpp:219-225` returns `hsoINVALID` for a lone
-directional field when `featureHookOnV2_1` is enabled; the release test covers
-that case at `src/test/app/SetHook_test.cpp:1682-1694`. -->
+`!(hasOn || (hasOutgoing && hasIncoming))` — note this is **not** symmetric
+between the plain field and the directional pair. `sfHookOn` alone
+disqualifies NOOP the instant it's present, but `sfHookOnOutgoing` and
+`sfHookOnIncoming` only disqualify NOOP when **both** are present together.
+Without `featureHookOnV2_1`, an `sfHook` object carrying `sfHookOnOutgoing`
+(or `sfHookOnIncoming`) **alone**, with every other field absent, infers as
+`hsoNOOP` and that lone directional field is silently ignored: the apply
+loop's NOOP case copies the old hook through unchanged. Submitting
+`{HookOnOutgoing: <value>}` with nothing else in the object does **not**
+update anything.
+<!-- SetHook.cpp:232-241, 320-322, 1564-1570 (release 2026.12.7-release+4453) -->
+With `featureHookOnV2_1`, `inferOperation` classifies a lone directional
+field as `hsoINVALID` before the NOOP check, and the transaction fails
+preflight with `temMALFORMED`.
+<!-- SetHook.cpp:219-225, 652-658, 868-872 (release 2026.12.7-release+4453) -->
 
 **`sfHooks`-array-level checks that apply before any per-object
 inference** gate the whole transaction regardless of what individual
@@ -112,8 +117,10 @@ SetHook.cpp:819-837 -->
 `R` = required, `O` = optional (subject to the cited validation), `F` =
 forbidden (presence is rejected, or — where noted — reclassifies the
 object as a different operation before the forbidding check would even
-run). NOOP has no valid fields: under `featureHookOnV2_1`, a lone
-`sfHookOnIncoming` or `sfHookOnOutgoing` is `hsoINVALID`, not NOOP.
+run). NOOP forbids all 12 fields by construction: any field present makes the
+object something other than NOOP, except a lone `sfHookOnIncoming` or
+`sfHookOnOutgoing` without `featureHookOnV2_1` (see "subtle NOOP condition"
+above). With `featureHookOnV2_1`, that lone field makes the object `hsoINVALID`.
 
 [^hash-create]: Presence together with non-empty `sfCreateCode` infers
     `hsoINVALID`, not `hsoCREATE` — see `inferOperation` above.
