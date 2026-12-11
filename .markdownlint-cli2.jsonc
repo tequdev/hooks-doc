@@ -1,0 +1,10 @@
+{
+  // Only structural table checks; prose style is not linted.
+  "config": {
+    "default": false,
+    "MD055": true,
+    "MD056": true
+  },
+  "globs": ["hook-docs/**/*.md"],
+  "ignores": ["**/node_modules/**"]
+}

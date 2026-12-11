@@ -92,6 +92,8 @@ the custom theme in `hook-docs/.vitepress/theme/`, and the repo-root `middleware
 
 - Package manager is pnpm. Formatting and linting are Biome (space indent, double quotes);
   Markdown under `hook-docs/` is excluded from Biome.
+- `pnpm lint` also runs markdownlint-cli2 on `hook-docs/`, limited to table structure
+  (MD055, MD056). Escape a pipe inside a table cell as `\|`, even inside backticks.
 - Before opening a pull request run `pnpm lint`, `pnpm test` (Node's test runner, no
   framework), and `pnpm build`. The build is the dead-link check.
 - A `vitepress preview` left running across a rebuild serves stale, unstyled HTML; restart

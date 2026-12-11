@@ -16,7 +16,7 @@ int64_t sto_subfield(uint32_t read_ptr, uint32_t read_len, uint32_t field_id);
 | Name | Meaning |
 |---|---|
 | `read_ptr`, `read_len` | The serialized object to scan (at least 2 bytes). |
-| `field_id` | The field code, encoded as `(type_code << 16) | field_index` (the `sf*` codes in `hook/sfcodes.h`). |
+| `field_id` | The field code, encoded as `(type_code << 16) \| field_index` (the `sf*` codes in `hook/sfcodes.h`). |
 
 **Return value.** On success, a packed `int64_t`:
 `(offset << 32) | length`, where `offset` is the byte offset **from `read_ptr`** and

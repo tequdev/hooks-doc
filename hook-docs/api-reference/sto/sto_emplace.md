@@ -21,7 +21,7 @@ int64_t sto_emplace(
 | `write_ptr`, `write_len` | Output buffer. Must be at least `sread_len + fread_len`. |
 | `sread_ptr`, `sread_len` | Source serialized object (2 .. 16384 bytes). |
 | `fread_ptr`, `fread_len` | The fully-formed field to insert (2 .. 4096 bytes). Must not overlap the output or source buffers. |
-| `field_id` | The `sf*` field code of the field being inserted (`type<<16 | index`). |
+| `field_id` | The `sf*` field code of the field being inserted (`type<<16 \| index`). |
 
 **Return value.** On success, the number of bytes written to `write_ptr`. Errors:
 
