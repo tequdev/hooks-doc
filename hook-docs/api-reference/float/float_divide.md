@@ -11,7 +11,7 @@ int64_t float_divide(int64_t float1, int64_t float2);
 **Parameters.**
 
 | Name | Type | Description |
-|---|---|---|
+| --- | --- | --- |
 | `float1` | `int64_t` | Dividend XFL. |
 | `float2` | `int64_t` | Divisor XFL. |
 

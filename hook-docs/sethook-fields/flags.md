@@ -65,7 +65,7 @@ enum HookSetFlags : uint8_t {
 -->
 
 | Flag | Value | Meaning |
-|---|---|---|
+| --- | --- | --- |
 | `hsfOVERRIDE` | `0x1` | Permission bit: this operation may replace/delete a hash already occupying the chain slot. |
 | `hsfNSDELETE` | `0x2` | Request bit: destroy a namespace's Hook State as part of this operation (see [HookNamespace](hooknamespace.md) for full mechanics, including its use as a side effect on non-`hsoNSDELETE` operations). |
 | `hsfCOLLECT` | `0x4` | Persistent bit: marks this hook eligible to run during weak (non-strong) "collect" execution. |

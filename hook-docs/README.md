@@ -30,7 +30,7 @@ codes, and the execution model.
 ## Table of contents
 
 | Document | Description |
-|---|---|
+| --- | --- |
 | [Overview](overview.md) | Conceptual foundation: what Hooks are, entry points, execution modes, environment limits, and the typical processing flow. |
 | [Execution Order](execution-order.md) | Hook chains and the order hooks run in for one transaction: strong, weak, and callback passes, the `reserved` argument, and the chain-control APIs. |
 | [TSH](tsh.md) | Transactional Stake Holders: strong vs. weak TSH, the two-condition gate for weak-TSH ("collect call") execution, and a per-transaction-type TSH table. |
@@ -49,7 +49,7 @@ codes, and the execution model.
 ### API reference, by group
 
 | Group | Description |
-|---|---|
+| --- | --- |
 | [Control APIs](api-reference/control/README.md) | Control functions: `_g`, `accept`, `rollback`, `hook_account`, `hook_hash`, `hook_param`, `hook_param_set`, `hook_again`, `hook_skip`, `hook_pos`. |
 | [Transaction APIs](api-reference/transaction/README.md) | Originating-transaction functions: `otxn_field`, `otxn_id`, `otxn_type`, `otxn_slot`, `otxn_param`, `otxn_burden`, `otxn_generation`. |
 | [State APIs](api-reference/state/README.md) | Hook state: `state`, `state_set`, `state_foreign`, `state_foreign_set`. |
@@ -64,7 +64,7 @@ codes, and the execution model.
 ### Worked examples
 
 | Document | Description |
-|---|---|
+| --- | --- |
 | [Payment Filter](examples/payment-filter.md) | Worked example: inspect an incoming Payment and accept or rollback. |
 | [State Counter](examples/state-counter.md) | Worked example: read/increment/write a counter in hook state. |
 | [Emitted Transaction](examples/emitted-transaction.md) | Worked example: reserve, prepare, and emit a transaction. |

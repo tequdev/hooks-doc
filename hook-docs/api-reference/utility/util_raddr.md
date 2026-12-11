@@ -19,7 +19,7 @@ int64_t util_raddr(
 **Parameters.**
 
 | Name | Meaning |
-|---|---|
+| --- | --- |
 | `write_ptr`, `write_len` | Output buffer for the ASCII r-address. Encoded r-addresses are up to 35 characters; a 50-byte buffer is a safe upper bound. Not NUL-terminated by the API — the return value is the byte count. |
 | `read_ptr`, `read_len` | The AccountID to encode. `read_len` must be exactly 20. |
 
@@ -30,7 +30,7 @@ before writing, and returns the byte count from `WRITE_WASM_MEMORY_AND_RETURN`
 (`src/xrpld/app/hook/detail/applyHook.cpp:3086-3107`; `include/xrpl/hook/Macro.h:209-227`). -->
 
 | Code | Value | Cause |
-|---|---|---|
+| --- | --- | --- |
 | `OUT_OF_BOUNDS` | -1 | `write` or `read` region is out of WASM memory bounds. |
 | `TOO_SMALL` | -4 | `write_len` is smaller than the encoded r-address. |
 | `INVALID_ARGUMENT` | -7 | `read_len` was not exactly 20. |
@@ -41,7 +41,10 @@ before writing, and returns the byte count from `WRITE_WASM_MEMORY_AND_RETURN`
 - Sizing the output buffer to 20 bytes (AccountID length) instead of ~35 → `TOO_SMALL`.
 
 **Caveats.** The output is *not* NUL-terminated. Use the return value as the length;
-if you need a C string, write a `\0` yourself at `write_ptr + returnvalue`.
+if you need a C string, reserve one extra byte and ensure `write_len > returnvalue`
+before writing a terminator at `write_ptr + returnvalue`; otherwise the terminator would be
+outside the output buffer.
+<!-- evidence: the release wrapper copies exactly `raddr.size()` bytes and returns that count; it does not write a terminator (`src/xrpld/app/hook/detail/applyHook.cpp:3098-3107`, commit `d20e8ffb561034101d24668adbe9a513f639cb37`). -->
 
 **Minimal example.**
 

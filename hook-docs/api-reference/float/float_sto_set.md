@@ -12,7 +12,7 @@ int64_t float_sto_set(uint32_t read_ptr, uint32_t read_len);
 **Parameters.**
 
 | Name | Type | Description |
-|---|---|---|
+| --- | --- | --- |
 | `read_ptr` | `uint32_t` | Pointer to the serialized amount. |
 | `read_len` | `uint32_t` | Length of the serialized amount (`8` for a bare number, more with a field header / currency / issuer). |
 

@@ -11,7 +11,7 @@ int64_t float_int(int64_t float1, uint32_t decimal_places, uint32_t abs);
 **Parameters.**
 
 | Name | Type | Description |
-|---|---|---|
+| --- | --- | --- |
 | `float1` | `int64_t` | The XFL to convert. |
 | `decimal_places` | `uint32_t` | Number of fractional digits to keep (i.e. scale by `10^decimal_places`); `0..15`. |
 | `abs` | `uint32_t` | `> 0` allows negative inputs by returning their absolute value; `0` rejects negatives. |

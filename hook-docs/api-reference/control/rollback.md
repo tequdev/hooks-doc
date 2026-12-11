@@ -12,7 +12,7 @@ int64_t rollback(uint32_t read_ptr, uint32_t read_len, int64_t error_code);
 **Parameters.**
 
 | Name | Type | Description |
-|---|---|---|
+| --- | --- | --- |
 | `read_ptr` | `uint32_t` | Pointer to an optional reason string in WASM memory. If `0`, no reason string is read. |
 | `read_len` | `uint32_t` | Length of the reason string. Capped at 256 bytes (longer input is truncated). |
 | `error_code` | `int64_t` | Application-defined code recorded as `sfHookReturnCode`. |

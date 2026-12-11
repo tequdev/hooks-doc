@@ -40,7 +40,7 @@ nothing.
 ## Index
 
 | Page | Covers |
-|---|---|
+| --- | --- |
 | [Control Flow](control-flow.md) | `DONEEMPTY`, `DONEMSG`, `DONE`, `ASSERT`, `NOPE`, `REQUIRE` |
 | [Guards](guards.md) | `GUARD`, `GUARDM` |
 | [Buffer Pairs](buffer-helpers.md) | `SBUF`, `SVAR`, `CLEARBUF`, `BUFFER_SWAP` |

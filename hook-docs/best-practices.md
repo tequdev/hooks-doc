@@ -23,7 +23,7 @@ worked [Examples](examples/) that demonstrate each idea.
 ## Mandatory rules
 
 | Rule | Failure mode |
-|---|---|
+| --- | --- |
 | [`_g` guard first in every loop](#guard-discipline-g-first-in-every-loop) | Install rejected (`GUARD_MISSING`) if the loop doesn't open with `_g`; `GUARD_VIOLATION (-16)` at runtime if an unguarded/over-iterating path executes anyway |
 | [No user-defined function calls / no `call_indirect`](#no-user-defined-functions-—-inline-everything) | `SetHook` rejected (`temMALFORMED`) |
 | [`memory.grow`, `memory.copy`, `memory.fill` are disallowed](#no-memory-grow-memory-copy-memory-fill) | `SetHook` rejected (`temMALFORMED`) |
@@ -72,7 +72,13 @@ for (int i = 0; GUARD(32), i < n && i < 32; ++i) { /* ... */ }
   a compile-time-visible constant so the checker can compute the worst-case
   count.
   <!-- Guard.h: "Guard call cannot specify 0 maxiter" -->
-- There is a hard cap of 1024 total `_g` calls per hook (`MAX_GUARD_CALLS`).
+- The validator allows at most 1,025 `_g` call instructions per function
+  (`hook` or `cbak`); loop guards and other `_g` calls both count. Each loop guard's
+  constant `maxiter` must be between 1 and 65,535.
+- Runtime execution allows at most 65,535 total `_g` calls for one hook execution;
+  exceeding that ceiling trips `GUARD_VIOLATION (-16)`.
+  <!-- include/xrpl/hook/Guard.h:298-299, 405-436, 528-532; src/xrpld/app/hook/detail/applyHook.cpp:3461-3477,
+  release commit 22678ca539b5771a90ee84e7278730dfcfa09ad4 -->
 
 The very first statement of `hook` (and `cbak`) should be `_g(1,1)`: the body
 runs at most once, but the guard is still required by convention for symmetry
@@ -267,7 +273,7 @@ Serialized values have exact sizes; size buffers to them and check the returned
 length against what you expect.
 
 | Value | Size | Notes |
-|---|---|---|
+| --- | --- | --- |
 | AccountID (raw) | 20 bytes | `otxn_field(sfAccount/sfDestination)` returns `20`. |
 | Hash / state key / namespace | 32 bytes | State keys are up to 32 bytes; namespaces are exactly 32. |
 | Native (XAH) amount | 8 bytes | `otxn_field(sfAmount)` returns `8`; convert with `AMOUNT_TO_DROPS`. |

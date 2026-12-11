@@ -169,7 +169,7 @@ a hook writes 256 Hook State entries (`sfOwnerCount` reaches 258). One
 <!-- `SetHook_test.cpp:1153-1272`, "Checks partial nsdelete operation". -->
 
 | Submission | Result | Directory after | `sfOwnerCount` after |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | first | `tesPARTIAL` (capped at 256) | still present | 2 (256 entries refunded) |
 | resubmitted | `tesSUCCESS` | gone | 1 (fully refunded) |
 
