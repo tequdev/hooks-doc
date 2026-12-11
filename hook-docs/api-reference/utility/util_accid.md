@@ -33,6 +33,8 @@ regardless of whether `write_len` is larger. <!-- evidence: the release wrapper 
 **Common failure patterns.**
 - Feeding an X-address or a currency/family-seed base58 string → `INVALID_ARGUMENT`
   (only `TokenType::AccountID` decodes).
+- A base58-check `AccountID` token whose decoded payload is not exactly 20 bytes →
+  `INVALID_ARGUMENT`. <!-- evidence: release commit `22678ca539b5771a90ee84e7278730dfcfa09ad4` changes `HookAPI::util_accid` to reject decoded payloads whose size is not `AccountID::bytes` (`src/xrpld/app/hook/detail/HookAPI.cpp:34-39`); the release test covers payload lengths 1, 19, and 21 (`src/test/app/HookAPI_test.cpp:4816-4825`). -->
 - A trailing NUL counted in `read_len` can shift decoding; pass the exact character
   count, not `sizeof(buffer)`.
 
