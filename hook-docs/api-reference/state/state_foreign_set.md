@@ -30,10 +30,11 @@ int64_t state_foreign_set(uint32_t read_ptr, uint32_t read_len,
 `TOO_BIG` (-3) if `kread_len > 32` or `read_len` exceeds the size limit; `TOO_SMALL` (-4) if
 `kread_len < 1`; `INVALID_ARGUMENT` (-7) if `nread_len`/`aread_len` are invalid, or if a
 namespace is omitted while an account is supplied; `NOT_AUTHORIZED` (-34) if a foreign write
-is not covered by a grant; `PREVIOUS_FAILURE_PREVENTS_RETRY` (-35) if a foreign write to this
-account already failed authorization once this execution; `RESERVE_INSUFFICIENT` (-38);
+is not covered by a grant; `PREVIOUS_FAILURE_PREVENTS_RETRY` (-35) if a previous foreign write
+already failed authorization during this execution; `RESERVE_INSUFFICIENT` (-38);
 `TOO_MANY_STATE_MODIFICATIONS` (-44); `TOO_MANY_NAMESPACES` (-45);
 `INTERNAL_ERROR` (-2).
+<!-- evidence: `foreignStateSetDisabled` is stored in the per-execution hook result, checked before every foreign write, and set by both NOT_AUTHORIZED paths, so one failure latches all later foreign writes regardless of target account (`src/xrpld/app/hook/detail/HookAPI.cpp:2133-2134, 2166, 2238`, Xahau/xahaud release commit `22678ca539b5771a90ee84e7278730dfcfa09ad4`). -->
 
 **How the grant check works.** <!-- Source: `HookAPI.cpp`. -->
 When the target account differs from the hook account, `state_foreign_set` looks up the
