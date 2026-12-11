@@ -181,7 +181,7 @@ caps emission depth independently of burden.
 ## Summary table
 
 | Cost | Trigger | Payer | Documented at |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | Creation surcharge, 500 drops/byte | `SetHook` entry infers `hsoCREATE` (non-empty `sfCreateCode`) | `SetHook` sender | [CreateCode](sethook-fields/createcode.md) |
 | `SetHook`-nested `HookParameters`, 1 drop/byte | `sfHooks[].sfHookParameters` present on create/install/update | `SetHook` sender | [HookParameters](sethook-fields/hookparameters.md) |
 | Hook-slot/grant/parameter owner reserve | Occupied chain slot, stored grant, or stored parameter | The hook's own account (refundable) | This page, [Ledger reserves vs fees](#ledger-reserves-vs-fees) |

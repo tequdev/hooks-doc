@@ -89,7 +89,7 @@ sender.
 armed only for `ttINVOKE`:
 
 | Transaction | Direction for alice | Fires? |
-|---|---|---|
+| --- | --- | --- |
 | `invoke(bob) → dest(alice)` | incoming (alice is destination) | yes (Invoke armed on incoming) |
 | `pay(bob, alice, ...)` | incoming | no (Payment not armed on incoming) |
 | `pay(alice, bob, ...)` | outgoing (alice is sender) | yes (Payment armed on outgoing) |

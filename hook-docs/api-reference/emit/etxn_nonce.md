@@ -12,7 +12,7 @@ int64_t etxn_nonce(uint32_t write_ptr, uint32_t write_len);
 **Parameters.**
 
 | Name | Type | Description |
-|---|---|---|
+| --- | --- | --- |
 | `write_ptr` | `uint32_t` | Destination buffer for the 32-byte nonce. |
 | `write_len` | `uint32_t` | Buffer length; must be at least 32. |
 

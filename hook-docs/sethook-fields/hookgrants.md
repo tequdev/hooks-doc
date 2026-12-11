@@ -121,7 +121,7 @@ for the hook slot itself.
 grants" / "use an empty grants array to reset the grants". -->
 
 | Action | Result |
-|---|---|
+| --- | --- |
 | Set `HookGrants` with two entries (one with `Authorize: bob`, one without) | Stored verbatim, `grants[0].sfAuthorize == bob`, `grants[1]` has no `sfAuthorize` <!-- `SetHook_test.cpp:2864-2911` --> |
 | Update with a single-entry `HookGrants` array | Fully replaces the prior two-entry array <!-- `SetHook_test.cpp:2914-2948` --> |
 | Update with `HookGrants: []` | Clears the field <!-- `!hooks[1].isFieldPresent(sfHookGrants)`, `SetHook_test.cpp:2951-2975` --> |

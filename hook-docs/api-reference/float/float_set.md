@@ -11,7 +11,7 @@ int64_t float_set(int32_t exponent, int64_t mantissa);
 **Parameters.**
 
 | Name | Type | Description |
-|---|---|---|
+| --- | --- | --- |
 | `exponent` | `int32_t` | Base-10 exponent. |
 | `mantissa` | `int64_t` | Signed mantissa; its sign becomes the XFL's sign. |
 
@@ -29,7 +29,7 @@ digits. An exponent above the XFL range returns
 
 **Caveats / notes.**
 - The mantissa need not be pre-normalized; `float_set` normalizes it to 16 significant digits
-  and adjusts the exponent. `float_set(-2, 1234)` and `float_set(0, 12) `… produce the
+  and adjusts the exponent. `float_set(-2, 1234)` and `float_set(0, 12)`… produce the
   canonical XFL for the same numeric value regardless of input scaling.
 - To build a whole number `n`, use `float_set(0, n)`.
 

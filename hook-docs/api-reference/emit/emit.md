@@ -13,7 +13,7 @@ int64_t emit(uint32_t write_ptr, uint32_t write_len,
 **Parameters.**
 
 | Name | Type | Description |
-|---|---|---|
+| --- | --- | --- |
 | `write_ptr` | `uint32_t` | Destination buffer for the emitted transaction's 32-byte hash. |
 | `write_len` | `uint32_t` | Buffer length; must be at least 32. |
 | `read_ptr` | `uint32_t` | Pointer to the serialized transaction to emit. |

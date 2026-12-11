@@ -17,7 +17,7 @@ account, targeting the hook account under the current namespace.
 **Parameters.**
 
 | Name | Type | Description |
-|---|---|---|
+| --- | --- | --- |
 | `read_ptr` | `uint32_t` | Pointer to the value to store. `read_ptr == 0` **and** `read_len == 0` deletes the entry. |
 | `read_len` | `uint32_t` | Value length; up to `256 * scale` bytes (256 by default, 4096 max). |
 | `kread_ptr` | `uint32_t` | Pointer to the key. |

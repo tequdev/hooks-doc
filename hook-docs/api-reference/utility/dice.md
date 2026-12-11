@@ -13,13 +13,13 @@ int64_t dice(uint32_t sides);
 **Parameters.**
 
 | Name | Type | Description |
-|---|---|---|
+| --- | --- | --- |
 | `sides` | `uint32_t` | Number of outcomes. Must be non-zero. |
 
 **Return value.** On success, returns a value from `0` through `sides - 1`. Errors:
 
 | Code | Value | Cause |
-|---|---|---|
+| --- | --- | --- |
 | `INVALID_ARGUMENT` | -7 | `sides == 0`. |
 | `TOO_LITTLE_ENTROPY` | -46 | The current ledger has no usable random seed, or fewer than 80% of the UNLReport contributed entropy (at least one validator must contribute when there is no UNLReport). |
 | `TOO_MANY_NONCES` | -12 | More than 256 RNG draws in one Hook execution. |

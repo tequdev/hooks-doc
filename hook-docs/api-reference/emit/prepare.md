@@ -18,7 +18,7 @@ where that amendment is not enabled, the import is unavailable.
 **Parameters.**
 
 | Name | Type | Description |
-|---|---|---|
+| --- | --- | --- |
 | `write_ptr` | `uint32_t` | Destination buffer for the completed transaction. |
 | `write_len` | `uint32_t` | Destination buffer length. |
 | `read_ptr` | `uint32_t` | Pointer to the template transaction (serialized). |

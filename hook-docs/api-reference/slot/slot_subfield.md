@@ -12,7 +12,7 @@ int64_t slot_subfield(uint32_t parent_slot, uint32_t field_id, uint32_t new_slot
 **Parameters.**
 
 | Name | Type | Description |
-|---|---|---|
+| --- | --- | --- |
 | `parent_slot` | `uint32_t` | Slot holding the parent object. |
 | `field_id` | `uint32_t` | Serialized field code of the subfield (e.g. `sfAmount`). |
 | `new_slot` | `uint32_t` | Destination slot, or `0` to allocate a free slot. |

@@ -60,7 +60,7 @@ strong/weak/callback execution model.
 ## Index
 
 | Function | Purpose |
-|---|---|
+| --- | --- |
 | [`otxn_type`](otxn_type.md) | Transaction type of the originating transaction. |
 | [`otxn_id`](otxn_id.md) | Write the originating transaction's hash/ID. |
 | [`otxn_field`](otxn_field.md) | Write (or return) a field of the originating transaction. |

@@ -13,7 +13,7 @@ int64_t float_mulratio(int64_t float1, uint32_t round_up,
 **Parameters.**
 
 | Name | Type | Description |
-|---|---|---|
+| --- | --- | --- |
 | `float1` | `int64_t` | The XFL to scale. |
 | `round_up` | `uint32_t` | `> 0` rounds the result up; `0` rounds down. |
 | `numerator` | `uint32_t` | Ratio numerator. |

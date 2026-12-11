@@ -81,7 +81,7 @@ lose (SetHook.cpp:1117-1136).
 -->
 
 | Shape | JSON | Effect |
-|---|---|---|
+| --- | --- | --- |
 | Name + populated Value | `{Name: "X", Value: "Y"}` | Set the pair on the account's `sfHook` entry — **unless** it exactly matches the definition's default for that name, in which case it is omitted (implicitly inherits the default) |
 | Name + empty Value (EV) | `{Name: "X", Value: ""}` | Set an explicit null/blank override on the entry — **unless** the definition has no default for that name at all, in which case it is dropped (nothing to override) |
 | Name only, Value absent (AV) | `{Name: "X"}` | **Always** removes any entry-level override for that name, resetting it to the definition's default (even if the default doesn't exist either) |
@@ -137,7 +137,7 @@ code as authoritative.
 <!-- SetHook_test.cpp:2597-2796 -->
 
 | Action | Result |
-|---|---|
+| --- | --- |
 | Add 3 new parameters via update | All 3 stored alongside the 2 set at create <!-- SetHook_test.cpp:2603-2663 --> |
 | Submit `{Name: "CAFE"}` (AV, no value) | `CAFE` removed from the entry — reset to default <!-- SetHook_test.cpp:2665-2716 --> |
 | Submit `{Name: "CAFE", Value: ""}` (EV) | `CAFE` re-added to the entry with an explicit empty value, since `CAFE`'s definition default is non-empty and differs <!-- SetHook_test.cpp:2718-2772 --> |

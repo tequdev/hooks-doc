@@ -11,7 +11,7 @@ int64_t float_root(int64_t float1, uint32_t n);
 **Parameters.**
 
 | Name | Type | Description |
-|---|---|---|
+| --- | --- | --- |
 | `float1` | `int64_t` | The XFL radicand. |
 | `n` | `uint32_t` | The root degree; must be `>= 2`. |
 

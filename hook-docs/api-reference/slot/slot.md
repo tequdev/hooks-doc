@@ -13,7 +13,7 @@ int64_t slot(uint32_t write_ptr, uint32_t write_len, uint32_t slot);
 **Parameters.**
 
 | Name | Type | Description |
-|---|---|---|
+| --- | --- | --- |
 | `write_ptr` | `uint32_t` | Destination buffer. `0` returns the data as an `int64_t` (see notes). |
 | `write_len` | `uint32_t` | Destination length. Must be `0` when `write_ptr == 0`. |
 | `slot` | `uint32_t` | Slot to read. |

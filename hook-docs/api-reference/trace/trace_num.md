@@ -12,7 +12,7 @@ int64_t trace_num(uint32_t read_ptr, uint32_t read_len, int64_t number);
 **Parameters.**
 
 | Name | Meaning |
-|---|---|
+| --- | --- |
 | `read_ptr`, `read_len` | Label string, truncated to 128 bytes, trailing NUL stripped. May be empty. |
 | `number` | The signed value to log. |
 

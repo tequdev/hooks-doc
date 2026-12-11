@@ -16,7 +16,7 @@ int64_t util_random(uint32_t write_ptr, uint32_t write_len);
 **Parameters.**
 
 | Name | Type | Description |
-|---|---|---|
+| --- | --- | --- |
 | `write_ptr` | `uint32_t` | Destination offset in the Hook's linear WASM memory. |
 | `write_len` | `uint32_t` | Number of bytes to write; must be from `1` through `512`. |
 
@@ -24,7 +24,7 @@ int64_t util_random(uint32_t write_ptr, uint32_t write_len);
 written beginning at `write_ptr`. Errors:
 
 | Code | Value | Cause |
-|---|---|---|
+| --- | --- | --- |
 | `OUT_OF_BOUNDS` | -1 | The destination region is outside WASM memory. |
 | `TOO_SMALL` | -4 | `write_len == 0`. |
 | `TOO_BIG` | -3 | `write_len > 512`. |

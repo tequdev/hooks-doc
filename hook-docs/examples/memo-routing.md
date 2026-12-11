@@ -19,7 +19,7 @@ content. It closes with a section on debugging via `trace`.
 ## APIs used
 
 | API | Purpose | Reference |
-|---|---|---|
+| --- | --- | --- |
 | `otxn_slot` | Load the whole originating transaction into a slot. | [transaction](../api-reference/transaction/otxn_slot.md) |
 | `slot_subfield` | Narrow a slot to a subfield (`sfMemos`, `sfMemoData`). | [Slot APIs](../api-reference/slot/slot_subfield.md) |
 | `slot_count` | Number of elements in a slotted array. | [Slot APIs](../api-reference/slot/slot_count.md) |
@@ -149,7 +149,7 @@ server is running with trace logging enabled, so they cost nothing when the leve
 is higher.
 
 | Call | Emits |
-|---|---|
+| --- | --- |
 | `trace(SBUF("msg"), SBUF(buf), 1)` | A message plus `buf` rendered as hex (`as_hex = 1`); pass `0` to render as raw text. |
 | `trace_num(SBUF("count"), count)` | A message plus a signed integer. |
 | `trace_float(SBUF("amt"), xfl)` | A message plus an XFL value, formatted as a number. |

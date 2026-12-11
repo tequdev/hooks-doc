@@ -136,7 +136,7 @@ hooks installed: hook A named `"41424344"` and hook B unnamed.
 <!-- `SetHook_test.cpp:1864-1930`. -->
 
 | Transaction's `HookName` | Hooks that execute | Base fee |
-|---|---|---|
+| --- | --- | --- |
 | *(absent)* | B only | 19 drops |
 | `"41424345"` (wrong name) | B only | 19 drops |
 | `"41424344"` (correct name) | **A and B** | 28 drops (A's fee is added) |

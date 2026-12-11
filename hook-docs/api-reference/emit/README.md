@@ -116,7 +116,7 @@ reservation.
 ## Index
 
 | Function | Purpose |
-|---|---|
+| --- | --- |
 | [`etxn_reserve`](etxn_reserve.md) | Declare how many transactions this hook will emit. Must precede reservation-dependent emission calls. <!-- evidence: On xahaud release commit `22678ca539b5771a90ee84e7278730dfcfa09ad4`, reservation-dependent emission APIs reject an unset `expected_etxn_count`, while `etxn_generation` and `etxn_nonce` do not (`src/xrpld/app/hook/detail/HookAPI.cpp:543-547, 849-865, 868-875, 908-919, 982-1003, 1005-1010`). --> |
 | [`etxn_nonce`](etxn_nonce.md) | Write a unique nonce for an emitted transaction. <!-- evidence: `HookAPI::etxn_nonce` hashes the transaction ID, counter, hook account, hook hash, and flags, then increments the counter and records the nonce for emission validation (`src/xrpld/app/hook/detail/HookAPI.cpp:1003-1025`; release commit `d20e8ffb561034101d24668adbe9a513f639cb37`). --> |
 | [`etxn_details`](etxn_details.md) | Write the `sfEmitDetails` object required in every emitted transaction. <!-- evidence: release `d20e8ffb561034101d24668adbe9a513f639cb37`; `HookAPI::etxn_details` serializes generation, burden, parent transaction ID, nonce, hook hash, and optional callback account (`src/xrpld/app/hook/detail/HookAPI.cpp:905-976`). --> |

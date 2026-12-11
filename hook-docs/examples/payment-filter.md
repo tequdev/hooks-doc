@@ -20,7 +20,7 @@ native XAH and issued (IOU) amounts.
 ## APIs used
 
 | API | Purpose | Reference |
-|---|---|---|
+| --- | --- | --- |
 | `otxn_type` | Read the originating transaction's type. | [transaction](../api-reference/transaction/otxn_type.md) |
 | `otxn_field` | Read `sfAccount` / `sfDestination` / `sfAmount` off the transaction. | [transaction](../api-reference/transaction/otxn_field.md) |
 | `otxn_slot` | Load the whole originating transaction into a slot. | [transaction](../api-reference/transaction/otxn_slot.md) |
