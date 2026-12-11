@@ -11,7 +11,7 @@ int64_t float_negate(int64_t float1);
 **Parameters.**
 
 | Name | Type | Description |
-|---|---|---|
+| --- | --- | --- |
 | `float1` | `int64_t` | The XFL to negate. |
 
 **Return value.** The negated XFL; the XFL `0` negates to `0`. Errors: `INVALID_FLOAT`

@@ -13,7 +13,7 @@ int64_t hook_skip(uint32_t read_ptr, uint32_t read_len, uint32_t flags);
 **Parameters.**
 
 | Name | Type | Description |
-|---|---|---|
+| --- | --- | --- |
 | `read_ptr` | `uint32_t` | Pointer to the 32-byte WASM hash of the hook to skip. |
 | `read_len` | `uint32_t` | Must be exactly 32. |
 | `flags` | `uint32_t` | `0` = add the hook to the skip set; `1` = remove it (un-skip). |

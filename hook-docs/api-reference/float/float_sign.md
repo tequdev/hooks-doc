@@ -11,7 +11,7 @@ int64_t float_sign(int64_t float1);
 **Parameters.**
 
 | Name | Type | Description |
-|---|---|---|
+| --- | --- | --- |
 | `float1` | `int64_t` | The XFL to inspect. |
 
 **Return value.** `1` if `float1` is negative, `0` if it is positive or the XFL `0`. Errors:

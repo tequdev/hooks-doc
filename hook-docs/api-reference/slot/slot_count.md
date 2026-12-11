@@ -12,7 +12,7 @@ int64_t slot_count(uint32_t slot);
 **Parameters.**
 
 | Name | Type | Description |
-|---|---|---|
+| --- | --- | --- |
 | `slot` | `uint32_t` | Slot holding an array. |
 
 **Return value.** Returns the element count on success. Errors: `DOESNT_EXIST` (-5) if the

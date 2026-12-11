@@ -20,7 +20,7 @@ edit it. See [NOP Bytes (0x99)](../../nop-bytes.md).
 ## Index
 
 | Function | Purpose |
-|---|---|
+| --- | --- |
 | [`sto_validate`](sto_validate.md) | Check that a buffer is a well-formed serialized object. |
 | [`sto_subfield`](sto_subfield.md) | Locate a field within an STO (returns packed offset+length). |
 | [`sto_subarray`](sto_subarray.md) | Locate an array element within an STO array. |

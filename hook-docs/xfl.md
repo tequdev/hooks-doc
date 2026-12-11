@@ -34,7 +34,7 @@ An XFL's 64 bits are laid out as follows:
 <!-- from src/xrpld/app/hook/HookAPI.h, functions get_exponent, get_mantissa, is_negative, invert_sign, set_sign, set_mantissa, set_exponent, lines 39-118 -->
 
 | Bits | Meaning |
-|---|---|
+| --- | --- |
 | 63 | Unused, always `0` for any valid XFL. |
 | 62 | Sign: `1` = positive value, `0` = negative value. (Inverted from a plain `int64_t`'s own sign bit — see below.) |
 | 61–54 (8 bits) | Exponent, stored as `exponent + 97` so the stored field is always non-negative. |
@@ -68,7 +68,7 @@ An XFL's 64 bits are laid out as follows:
 <!-- adapted from SetHook_test.cpp, "Test float_sto" -->
 Decoding that value by hand shows the layout above in practice:
 
-```
+```text
 6198187654261802496 = 0b101011000000100011000101101010100000111011111001000011000000000
 bit 63 (unused)        = 0
 bit 62 (sign)           = 1                    -> positive
@@ -103,7 +103,7 @@ might otherwise plausibly return.
 Related normalization error codes, all from `hook/error.h`:
 
 | Code | Value | Meaning |
-|---|---|---|
+| --- | --- | --- |
 | `INVALID_FLOAT` | -10024 | Argument is not a valid XFL (negative `int64_t`, or fails to decode). |
 | `MANTISSA_OVERSIZED` | -26 | Mantissa above `maxMantissa`. |
 | `MANTISSA_UNDERSIZED` | -27 | Mantissa below `minMantissa` after normalization. |

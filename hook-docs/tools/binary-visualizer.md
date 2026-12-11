@@ -61,7 +61,7 @@ Pasting the 49-byte serialized `sfAmount` field for an IOU amount of
 (`6198187654261802496`) <!-- adapted from SetHook_test.cpp, "Test float_sto" -->
 serialized with a placeholder issuer:
 
-```
+```text
 61D60462D5077C86000000000000000000000000005553440000000000ABCDEFABCDEFABCDEFABCDEFABCDEFABCDEFABCD
 ```
 

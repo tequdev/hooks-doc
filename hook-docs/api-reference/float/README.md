@@ -105,7 +105,7 @@ distinguishes the two cases at runtime: `8` for native XAH, `48` for an IOU (8-b
 ## Index
 
 | Function | Purpose |
-|---|---|
+| --- | --- |
 | [`float_set`](float_set.md) | Build an XFL from an exponent and mantissa. |
 | [`float_one`](float_one.md) | The XFL constant `1.0`. |
 | [`float_mantissa`](float_mantissa.md) | Extract the mantissa of an XFL. |

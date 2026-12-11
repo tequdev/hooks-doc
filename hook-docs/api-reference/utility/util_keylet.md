@@ -34,7 +34,7 @@ int64_t util_keylet(
 **`KEYLET_*` type constants** (from `hook/hookapi.h`):
 
 | Constant | Value | Constant | Value |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | `KEYLET_HOOK` | 1 | `KEYLET_DEPOSIT_PREAUTH` | 16 |
 | `KEYLET_HOOK_STATE` | 2 | `KEYLET_UNCHECKED` | 17 |
 | `KEYLET_ACCOUNT` | 3 | `KEYLET_OWNER_DIR` | 18 |
@@ -56,7 +56,7 @@ int64_t util_keylet(
 value (its length partner must be 0); "u64" = a 64-bit value split as `(high, low)`.
 
 | `keylet_type` | `a,b` | `c,d` | `e,f` | Amendment gate |
-|---|---|---|---|---|
+| --- | --- | --- | --- | --- |
 | `KEYLET_ACCOUNT` (3) | acc | 0,0 | 0,0 | — |
 | `KEYLET_HOOK` (1) | acc | 0,0 | 0,0 | — |
 | `KEYLET_SIGNERS` (14) | acc | 0,0 | 0,0 | — |
@@ -129,7 +129,7 @@ default and returns `INVALID_ARGUMENT`. Treat ticket keylets as unsupported here
 **Return value.**
 
 | Code | Value | Cause |
-|---|---|---|
+| --- | --- | --- |
 | success | 34 | 34 bytes (type + index) written. |
 | `TOO_SMALL` | -4 | `write_len < 34`. |
 | `OUT_OF_BOUNDS` | -1 | Output or an input buffer is out of bounds. |

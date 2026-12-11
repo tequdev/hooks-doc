@@ -11,7 +11,7 @@ int64_t float_mantissa(int64_t float1);
 **Parameters.**
 
 | Name | Type | Description |
-|---|---|---|
+| --- | --- | --- |
 | `float1` | `int64_t` | The XFL to inspect. |
 
 **Return value.** The mantissa (`1000000000000000..9999999999999999`), or `0` if `float1` is

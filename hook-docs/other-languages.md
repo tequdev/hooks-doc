@@ -25,7 +25,7 @@ language's syntax you're using to get there.
 ## The contract your module must satisfy
 
 | Constraint | What it means for a non-C toolchain | Documented at |
-|---|---|---|
+| --- | --- | --- |
 | Exports `hook` (and `cbak` if the hook emits) with the exact type `int64_t f(uint32_t)`, identical types for both | Your toolchain must emit exactly these two export names, with this exact WASM signature — no wrapper shims, no differing calling convention between the two | [Compiling Hooks](compiling.md#entry-points-hook-and-cbak) |
 | Imports restricted to module `env` and the Hook API whitelist, plus `_g` — no WASI, no other host imports | Anything your standard library pulls in from `wasi_snapshot_preview1` or any module other than `env` fails validation outright | [Compiling Hooks](compiling.md#imports-only-the-hook-api-nothing-else) |
 | `_g` must be imported even with no loops | Your module must call `_g` at least once (conventionally as the first statement of `hook`) or the compiler never emits the import, and the whole binary is rejected | [Compiling Hooks](compiling.md#imports-only-the-hook-api-nothing-else) |

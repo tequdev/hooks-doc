@@ -15,7 +15,7 @@ int64_t ledger_keylet(uint32_t write_ptr, uint32_t write_len,
 **Parameters.**
 
 | Name | Type | Description |
-|---|---|---|
+| --- | --- | --- |
 | `write_ptr` | `uint32_t` | Destination buffer for the resulting 34-byte serialized keylet. |
 | `write_len` | `uint32_t` | Must be exactly 34. |
 | `lread_ptr` | `uint32_t` | Pointer to the low (start) 34-byte serialized keylet. |

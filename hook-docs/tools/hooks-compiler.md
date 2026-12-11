@@ -76,7 +76,7 @@ npx hooks-compiler check hook.c -I include
 
 ## What the pipeline does
 
-```
+```text
 hook.c  →  clang -c  →  wasm-ld  →  wasm-opt -Oz (MVP only)  →  hook-cleaner  →  hook.wasm
 ```
 
