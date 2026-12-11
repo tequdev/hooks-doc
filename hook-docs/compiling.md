@@ -162,9 +162,9 @@ block/loop/if nesting tree the guard scan builds:
   `INSTRUCTION_EXCESS`.
   <!-- include/xrpl/hook/Guard.h:810-823 — wce >= 0xFFFFU rejects with INSTRUCTION_EXCESS -->
 
-There is also a hard cap of 1024 total `_g` calls per hook (`MAX_GUARD_CALLS`),
-checked both at loop-start guard calls and any other call to `_g`.
-<!-- include/xrpl/hook/Guard.h:421-422, 513-517 — guard_count++ > MAX_GUARD_CALLS rejects with "Too many guard calls! Limit is 1024" at both the loop-guard call site and the general call-instruction site -->
+There is also a hard cap of 1,025 static `_g` call instructions per function (`hook` or
+`cbak`), counting both loop-start guard calls and any other call to `_g`.
+<!-- include/xrpl/hook/Guard.h:298-299, 435-436, 528-532 (release 2026.12.7-release+4453) — guard_count is local to check_guard, which runs per function; guard_count++ > MAX_GUARD_CALLS (1024) at both the loop-guard call site and the general call-instruction site -->
 
 ### Structural limits: size and the smoke test
 

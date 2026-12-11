@@ -72,7 +72,13 @@ for (int i = 0; GUARD(32), i < n && i < 32; ++i) { /* ... */ }
   a compile-time-visible constant so the checker can compute the worst-case
   count.
   <!-- Guard.h: "Guard call cannot specify 0 maxiter" -->
-- There is a hard cap of 1024 total `_g` calls per hook (`MAX_GUARD_CALLS`).
+- The validator allows at most 1,025 `_g` call instructions per function
+  (`hook` or `cbak`); loop guards and other `_g` calls both count. Each loop guard's
+  constant `maxiter` must be between 1 and 65,535.
+- Runtime execution allows at most 65,535 total `_g` calls for one hook execution;
+  exceeding that ceiling trips `GUARD_VIOLATION (-16)`.
+  <!-- include/xrpl/hook/Guard.h:298-299, 405-436, 528-532; src/xrpld/app/hook/detail/applyHook.cpp:3461-3477,
+  release commit 22678ca539b5771a90ee84e7278730dfcfa09ad4 -->
 
 The very first statement of `hook` (and `cbak`) should be `_g(1,1)`: the body
 runs at most once, but the guard is still required by convention for symmetry

@@ -152,7 +152,7 @@ The semantics to reproduce, restated for a toolchain with no macros:
 - **`maxiter` must be a non-zero literal constant**, not a value derived from
   a variable, parameter, or prior computation, and it must be an honest
   worst-case bound for the loop it guards.
-- **There is a hard cap of 1024 total `_g` calls per hook** (loop-guard calls
+- **There is a hard cap of 1,025 static `_g` call instructions per function** (loop-guard calls
   and any other call to `_g` combined) — see
   [Compiling Hooks: Guard validation at install time](compiling.md#guard-validation-at-install-time).
 
