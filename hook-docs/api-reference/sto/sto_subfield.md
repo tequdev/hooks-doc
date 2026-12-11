@@ -42,8 +42,9 @@ Because a valid result is always non-negative and an error is always negative, t
 **Common failure patterns.**
 - Building `field_id` incorrectly. Use the `sf*` constant from `hook/sfcodes.h`
   directly (they already encode `type<<16 | index`); do not pass a bare field index.
-- Forgetting that non-array payloads exclude the field prefix — an `sfAmount` payload
-  is 8 bytes (XAH) or 48 bytes (IOU), not the header+payload.
+- Forgetting that non-array payloads exclude the field prefix — an `sfAmount` payload is
+  8 bytes (native XAH) or 48 bytes (issued currency), not the header+payload.
+  <!-- evidence: the release parser sizes `STI_AMOUNT` payloads from the first payload byte: 48 if `0x80` is set, 33 if `0x20` (MPT) is set, otherwise 8 (`src/xrpld/app/hook/detail/HookAPI.cpp:3288-3301`); MPT amounts do not occur on Xahau because `MPTokensV1` is unsupported (`include/xrpl/protocol/detail/features.macro:56`), commit `22678ca539b5771a90ee84e7278730dfcfa09ad4`. -->
 
 **Caveats.** The returned offset is relative to `read_ptr`, so the absolute pointer is
 `read_ptr + SUB_OFFSET(result)`. The input is validated before the

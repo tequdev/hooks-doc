@@ -70,8 +70,8 @@ if (drops < 0 || drops < 10000000LL)
 accept(SBUF("ok"), 0);
 ```
 
-**2. IOU via `float_sto_set` + `float_compare`.** For a token amount, decode the serialized
-`Amount` field into an XFL and compare against an XFL threshold:
+**2. IOU via `float_sto_set` + `float_compare`.** For an issued-currency amount, decode the
+serialized `Amount` field into an XFL and compare against an XFL threshold:
 
 ```c
 // Reject an IOU Payment below a 100.0 threshold.
@@ -97,8 +97,9 @@ if (fee < 0)
 ```
 
 The number of bytes returned by [`otxn_field`](../transaction/otxn_field.md) for `sfAmount`
-distinguishes the two cases at runtime: `8` for native XAH, `48` for an IOU (8-byte amount +
-20-byte currency + 20-byte issuer).
+distinguishes the two cases at runtime: `8` for native XAH, `48` for an issued-currency
+amount (8-byte amount + 20-byte currency + 20-byte issuer).
+<!-- evidence: `otxn_field` writes `STAmount::add` output: 8 bytes native, 48 bytes issued (`src/xrpld/app/hook/detail/applyHook.cpp:1948`, `src/libxrpl/protocol/STAmount.cpp:612-646`); MPT amounts are rejected in preflight because `MPTokensV1` is unsupported (`include/xrpl/protocol/detail/features.macro:56`, `src/xrpld/app/tx/detail/Payment.cpp:94-97`), commit `22678ca539b5771a90ee84e7278730dfcfa09ad4`. -->
 
 ---
 
