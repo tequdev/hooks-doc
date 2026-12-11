@@ -25,8 +25,8 @@ field it defensively returns `0`.
   multiplicatively; the two together describe an emitted transaction's place in its lineage.
 - Compare with [`etxn_generation`](../emit/etxn_generation.md), the generation a
   transaction emitted from this hook would have.
-- A nonzero generation value is cached per execution (`hookCtx.generation`); generation `0`
-  is returned without populating that cache.
+- Repeated calls within one execution return the same value.
+  <!-- evidence: `HookAPI::otxn_generation` caches a nonzero `sfEmitGeneration` in `hookCtx.generation`; a `0` result is recomputed on each call. The returned value is the same either way (`src/xrpld/app/hook/detail/HookAPI.cpp:1554-1582`, release `2026.12.7-release+4453`). -->
 
 **Minimal example.**
 
