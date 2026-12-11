@@ -53,12 +53,10 @@ Evidence:
 - Common `field_id` values from `hook/sfcodes.h`: `sfAccount` (`(8U<<16)+1`),
   `sfDestination` (`(8U<<16)+3`), `sfAmount` (`(6U<<16)+1`), `sfFee` (`(6U<<16)+8`),
   `sfSequence` (`(2U<<16)+4`), `sfTransactionType` (`(1U<<16)+2`), `sfMemos` (`(15U<<16)+9`).
-- For an `STI_AMOUNT` field like `sfAmount`, the payload is 8 bytes for native XAH, 48 bytes
-  for an issued-currency amount, or 33 bytes for an MPT amount. The release parser classifies
-  the amount from the first payload byte, so negative native amounts remain 8-byte values;
-  size your buffer for the largest form (see [Amount and STO helpers](../../macros/amount-and-sto.md)
-  `AMOUNT_TO_DROPS`).
-  <!-- evidence: `get_stobject_length` uses the amount payload's top bit for 48-byte issued amounts, the MPT bit for 33-byte amounts, and otherwise 8 bytes (`src/xrpld/app/hook/detail/HookAPI.cpp:3288-3301`, Xahau release commit `22678ca539b5771a90ee84e7278730dfcfa09ad4`). -->
+- For an `STI_AMOUNT` field like `sfAmount` the payload is 8 bytes for native XAH or
+  48 bytes for an issued-currency amount; size your buffer for the larger form (see
+  [Amount and STO helpers](../../macros/amount-and-sto.md) `AMOUNT_TO_DROPS`).
+  <!-- evidence: `otxn_field` serializes the field with `STAmount::add`, which writes 8 bytes for native and 8+20+20 for issued amounts (`src/xrpld/app/hook/detail/applyHook.cpp:1948`, `src/libxrpl/protocol/STAmount.cpp:612-646`); MPT amounts are rejected in preflight because `MPTokensV1` is unsupported (`include/xrpl/protocol/detail/features.macro:56`), commit `22678ca539b5771a90ee84e7278730dfcfa09ad4`. -->
 - During an emit-failure callback, `otxn_field` reads from the
   original emitted transaction rather than the `ttEMIT_FAILURE` pseudo-transaction. A field
   present only on the emitted transaction is therefore available, while a field present only

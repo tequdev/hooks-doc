@@ -97,12 +97,9 @@ if (fee < 0)
 ```
 
 The number of bytes returned by [`otxn_field`](../transaction/otxn_field.md) for `sfAmount`
-distinguishes the amount forms at runtime: `8` for native XAH, `48` for an issued-currency
-amount (8-byte amount + 20-byte currency + 20-byte issuer), or `33` for an MPT amount.
-Negative native amounts are still 8 bytes; do not classify them by the sign bits alone.
-<!-- evidence: the release `get_stobject_length` amount branch returns 48 for issued amounts,
-33 for MPT amounts, and 8 otherwise (`src/xrpld/app/hook/detail/HookAPI.cpp:3288-3301`,
-Xahau release commit `22678ca539b5771a90ee84e7278730dfcfa09ad4`). -->
+distinguishes the two cases at runtime: `8` for native XAH, `48` for an issued-currency
+amount (8-byte amount + 20-byte currency + 20-byte issuer).
+<!-- evidence: `otxn_field` writes `STAmount::add` output: 8 bytes native, 48 bytes issued (`src/xrpld/app/hook/detail/applyHook.cpp:1948`, `src/libxrpl/protocol/STAmount.cpp:612-646`); MPT amounts are rejected in preflight because `MPTokensV1` is unsupported (`include/xrpl/protocol/detail/features.macro:56`, `src/xrpld/app/tx/detail/Payment.cpp:94-97`), commit `22678ca539b5771a90ee84e7278730dfcfa09ad4`. -->
 
 ---
 
