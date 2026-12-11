@@ -13,7 +13,7 @@ int64_t hook_pos();
 
 **Return value.** The chain position as a small non-negative integer
 (`hookCtx.result.hookChainPosition`). Does not return an error.
-<!-- evidence: `HookAPI::hook_pos()` returns `hookCtx.result.hookChainPosition`, and the generated `hook_pos` wrapper in `applyHook.cpp` returns it directly without `HOOK_SETUP()` or `HOOK_TEARDOWN()` (`src/xrpld/app/hook/detail/HookAPI.cpp:1794-1798`, `src/xrpld/app/hook/detail/applyHook.cpp:3898-3901`). -->
+<!-- evidence: In Xahau/xahaud release `2026.12.7-release+4453` (`22678ca539b5771a90ee84e7278730dfcfa09ad4`), `HookAPI::hook_pos()` returns `hookCtx.result.hookChainPosition`, and the generated `hook_pos` wrapper returns it directly without `HOOK_SETUP()` or `HOOK_TEARDOWN()` (`src/xrpld/app/hook/detail/HookAPI.cpp:1862-1866`, `src/xrpld/app/hook/detail/applyHook.cpp:4033-4036`). -->
 
 **Common failure patterns.** None — it is a pure accessor.
 
