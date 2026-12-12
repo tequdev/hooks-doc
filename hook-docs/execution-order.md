@@ -236,14 +236,18 @@ the transaction did — balances moved, objects created or destroyed — stands
 regardless of what the weak hook returns.
 <!-- src/xrpld/app/tx/detail/Transactor.cpp:2353 (post-application weak call result is unchecked against the outer transaction result), contrast with the strong-pass early return at 1451 that does abort application -->
 
-Within that constraint, a weak execution is otherwise a normal hook
-execution: it can read the applied `TxMeta` (a provisional metadata object
-built specifically for this pass), read and write its own hook state, and
-emit new transactions exactly as a strong execution can — none of that is
-restricted by strength, only the ability to affect the *originating*
-transaction's outcome is gone. This matches
-[TSH: Strong TSH vs Weak TSH](tsh.md#strong-tsh-vs-weak-tsh)'s description exactly: a weak TSH
-"observes the transaction but cannot change its outcome."
+Within that constraint, a weak execution can read the applied `TxMeta` (a
+provisional metadata object built specifically for this pass), and it may
+attempt state writes or emissions. Those side effects are committed only when
+the weak hook ends with `accept()`: if it rolls back, traps, or otherwise exits
+without `ACCEPT`, its state-map changes are restored and its emitted
+transactions are not finalized. This matches
+[TSH: Strong TSH vs Weak TSH](tsh.md#strong-tsh-vs-weak-tsh)'s description exactly:
+a weak TSH "observes the transaction but cannot change its outcome."
+<!-- evidence: `executeHookChain` snapshots the shared state map for weak
+executions and restores it for every non-`ACCEPT` exit or exception, while the
+post-apply weak-result finalization passes `false` unless the overall result is
+successful and that weak result is `ACCEPT` (`src/xrpld/app/tx/detail/Transactor.cpp:1669-1677,1720-1722,1750-1752,2766-2773`, Xahau/xahaud release commit `22678ca539b5771a90ee84e7278730dfcfa09ad4`). -->
 
 ## Where to observe order
 
