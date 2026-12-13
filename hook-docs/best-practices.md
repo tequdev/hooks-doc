@@ -25,6 +25,7 @@ worked [Examples](examples/) that demonstrate each idea.
 | Rule | Failure mode |
 | --- | --- |
 | [`_g` guard first in every loop](#guard-discipline-g-first-in-every-loop) | Install rejected (`GUARD_MISSING`) if the loop doesn't open with `_g`; `GUARD_VIOLATION (-16)` at runtime if an unguarded/over-iterating path executes anyway |
+| [Import `_g` and declare linear memory](#guard-prerequisites-import-g-and-declare-linear-memory) | `SetHook` rejected (`temMALFORMED`) if `_g` is not imported or the module declares no memory of at least one page |
 | [No user-defined function calls / no `call_indirect`](#no-user-defined-functions-—-inline-everything) | `SetHook` rejected (`temMALFORMED`) |
 | [`memory.grow`, `memory.copy`, `memory.fill` are disallowed](#no-memory-grow-memory-copy-memory-fill) | `SetHook` rejected (`temMALFORMED`) |
 | [Block/loop nesting depth ≤ 32](#bound-nesting-depth) | `SetHook` rejected (`temMALFORMED`) |
@@ -86,6 +87,15 @@ with looped code — see [Control APIs](api-reference/control/README.md).
 
 See [Control APIs](api-reference/control/README.md) for `_g` and [macros](macros/guards.md)
 for the guard macros.
+
+### Guard prerequisites: import `_g` and declare linear memory
+
+A hook's WASM module must import the `_g` guard function and declare a linear memory with a
+minimum of at least one page. `SetHook` rejects modules missing either prerequisite before
+execution begins.
+<!-- evidence: In xahaud release commit `22678ca539b5771a90ee84e7278730dfcfa09ad4`,
+`validateGuards` rejects missing `_g` imports and modules without a memory minimum of one
+page (`include/xrpl/hook/Guard.h:1096-1102,1311-1330`). -->
 
 ### No user-defined functions — inline everything
 
