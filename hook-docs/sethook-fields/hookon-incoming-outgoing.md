@@ -13,9 +13,9 @@ transaction).
 `featureHookOnV2` or its replacement, `featureHookOnV2_1`; the current release
 supports `featureHookOnV2_1` and marks `featureHookOnV2` unsupported. Before
 either amendment is enabled, plain `HookOn` is mandatory on create.<!-- Release commit
-`d20e8ffb561034101d24668adbe9a513f639cb37`: `include/xrpl/protocol/detail/features.macro:42,74-75`
-marks `HookOnV2_1` supported and `HookOnV2` unsupported; `src/xrpld/app/tx/detail/SetHook.cpp:253-305,533-535`
-accepts the directional pair on create when either amendment is enabled; `src/test/app/SetHook_test.cpp:1664-1742`
+`22678ca539b5771a90ee84e7278730dfcfa09ad4`: `include/xrpl/protocol/detail/features.macro:43,75-76`
+marks `HookOnV2_1` supported and `HookOnV2` unsupported; `src/xrpld/app/tx/detail/SetHook.cpp:253-305`
+accepts the directional pair on create when either amendment is enabled; `src/test/app/SetHook_test.cpp:1666-1743`
 checks the preflight behavior for both feature variants. -->
 
 **Validation rules:**<!-- (`SetHook.cpp:253-305`) -->
@@ -44,8 +44,8 @@ checks the preflight behavior for both feature variants. -->
   "Incoming == Outgoing", "HookOn and both Fields" — all `temMALFORMED`). -->
 - With `featureHookOnV2_1`, the same pair, mutual-exclusion, and unequal-value
   checks are applied when `HookOn` fields are supplied by install and update,
-  not only by create.<!-- Release commit `d20e8ffb561034101d24668adbe9a513f639cb37`:
-  `src/xrpld/app/tx/detail/SetHook.cpp:427-432,478-483` calls `validateHookOn`
+  not only by create.<!-- Release commit `22678ca539b5771a90ee84e7278730dfcfa09ad4`:
+  `src/xrpld/app/tx/detail/SetHook.cpp:433-438,490-495` calls `validateHookOn`
   for install and update; `src/test/app/SetHook_test.cpp:1747-1781` covers both. -->
 - `hsoDELETE` and `hsoNSDELETE` operations must **not** carry any of `HookOn`,
   `HookOnIncoming`, or `HookOnOutgoing`.<!-- (`SetHook.cpp:263-330`) -->
