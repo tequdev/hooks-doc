@@ -1,7 +1,7 @@
 # slot_set
 
 **Summary.** Load a ledger object identified by a serialized keylet into a slot.
-<!-- evidence: in release commit `d20e8ffb561034101d24668adbe9a513f639cb37`, `HookAPI::slot_set` accepts 34-byte keylets; gated by `fix20261005` (enabled on mainnet), 32-byte transaction hashes return `INVALID_ARGUMENT` (`src/xrpld/app/hook/detail/HookAPI.cpp:2291-2348`). -->
+<!-- evidence: in xahaud release commit `22678ca539b5771a90ee84e7278730dfcfa09ad4`, `HookAPI::slot_set` accepts 34-byte keylets; gated by `fix20261005` (enabled on mainnet), 32-byte transaction hashes return `INVALID_ARGUMENT` (`src/xrpld/app/hook/detail/HookAPI.cpp:2293-2348`). -->
 
 **Signature.**
 
@@ -38,7 +38,7 @@ keylet does not resolve to a ledger object.
 - A keylet with a zero key returns `DOESNT_EXIST`.
   <!-- evidence: slot `0` is replaced with a free slot before the object is stored; a non-zero slot is assigned directly, and a zero key is rejected (`src/xrpld/app/hook/detail/HookAPI.cpp:2309-2310,2353-2364` in release commit `d20e8ffb561034101d24668adbe9a513f639cb37`). -->
 - The ledger RNG state keylet is intentionally unreadable to Hooks and also returns `DOESNT_EXIST`; this prevents one Hook from predicting later RNG draws.
-  <!-- evidence: `HookAPI::slot_set` compares the supplied keylet key with `keylet::random().key` and rejects it before reading the ledger view (`src/xrpld/app/hook/detail/HookAPI.cpp:2312-2316` in release commit `d20e8ffb561034101d24668adbe9a513f639cb37`). -->
+  <!-- evidence: `HookAPI::slot_set` compares the supplied keylet key with `keylet::random().key` and rejects it before reading the ledger view (`src/xrpld/app/hook/detail/HookAPI.cpp:2315-2319` in xahaud release commit `22678ca539b5771a90ee84e7278730dfcfa09ad4`). -->
 - A hook running later in the same ledger can load an emitted transaction's entry with its
   emitted-transaction keylet. [`slot_subfield`](slot_subfield.md)
   can then extract `sfEmittedTxn` from that slot.
