@@ -8,7 +8,7 @@ paying for a transaction. It performs the same two checks that
 (`validateGuards`) and the WasmEdge load-and-validate smoke test. It also
 reports the worst-case instruction count the guard checker computed, so you
 can see how much of the 65,535 budget a hook consumes before you install it.
-<!-- evidence: xahaud `d20e8ffb561034101d24668adbe9a513f639cb37`, `src/xrpld/rpc/handlers/HookValidate.cpp:79-104` — `hook_validate` runs `validateGuards(...)` and then `HookExecutor::validateWasm(...)`; the release tag is `2026.10.13-release+4119`. -->
+<!-- evidence: On xahaud release `2026.12.7-release+4453` (`22678ca539b5771a90ee84e7278730dfcfa09ad4`), `hook_validate` runs `validateGuards(...)` and then `HookExecutor::validateWasm(...)` (`src/xrpld/rpc/handlers/HookValidate.cpp:79-103`). -->
 
 Use it as the step between "the compiler produced a `.wasm`" and "submit
 `SetHook`": a module that `hook_validate` reports as valid will not be
@@ -25,13 +25,13 @@ The method is enabled per node by the `[hook_validate_rpc]` config section:
 | Standalone (`xahaud -a`) | On | Nothing to do; `[hook_validate_rpc]` `0` turns it off |
 | Networked (mainnet, testnet, your own node) | Off | `[hook_validate_rpc]` `1` in `xahaud.cfg` |
 
-<!-- evidence: xahaud `d20e8ffb561034101d24668adbe9a513f639cb37`, `src/xrpld/core/detail/Config.cpp:858-862`, `cfg/xahaud-example.cfg:1591-1602`, and `src/test/rpc/HookValidate_test.cpp:170-184` — the default is enabled in standalone mode and disabled on networked nodes, with `[hook_validate_rpc]` overriding it; enabled calls are available to user-role clients. -->
+<!-- evidence: On xahaud release `2026.12.7-release+4453` (`22678ca539b5771a90ee84e7278730dfcfa09ad4`), `HOOK_VALIDATE_RPC` defaults to `RUN_STANDALONE` and can be overridden by `[hook_validate_rpc]` (`src/xrpld/core/detail/Config.cpp:865-869`); the example config documents the networked-node default and user-role availability (`cfg/xahaud-example.cfg:1687-1698`), and the release test covers all four default/override combinations (`src/test/rpc/HookValidate_test.cpp:170-184`). -->
 
 When the method is off the node answers with the `notSupported` error. When
 it is on it is open to non-admin clients, so it works on a node's public
 JSON-RPC and WebSocket ports as well as the admin port; the node accounts it
 as a heavy-burden request for rate limiting.
-<!-- evidence: xahaud `d20e8ffb561034101d24668adbe9a513f639cb37`, `src/xrpld/rpc/handlers/HookValidate.cpp:40-43`, `src/xrpld/rpc/detail/Handler.cpp:117`, and `cfg/xahaud-example.cfg:1591-1602` — disabled nodes return `notSupported`; the handler is registered for `Role::USER` and uses the heavy-burden resource class when enabled. -->
+<!-- evidence: On xahaud release `2026.12.7-release+4453` (`22678ca539b5771a90ee84e7278730dfcfa09ad4`), disabled nodes return `notSupported` and the handler is registered for `Role::USER` with `Resource::feeHeavyBurdenRPC` (`src/xrpld/rpc/handlers/HookValidate.cpp:40-43`, `src/xrpld/rpc/detail/Handler.cpp:117`); the config reference documents the same user-role availability (`cfg/xahaud-example.cfg:1691-1698`). -->
 
 For local development the simplest setup is a standalone node, where the
 method is on by default and every amendment can be enabled. See
