@@ -2,7 +2,7 @@
 
 **Summary.** Write the 20-byte AccountID of the account the running hook is installed on
 into hook memory.
-<!-- evidence: in Xahau/xahaud `2026.10.13-release+4119` (`d20e8ffb561034101d24668adbe9a513f639cb37`), `HookAPI::hook_account` returns `hookCtx.result.account`, and the generated wrapper writes 20 bytes after its bounds and minimum-length checks (`src/xrpld/app/hook/detail/HookAPI.cpp:1695-1699`, `src/xrpld/app/hook/detail/applyHook.cpp:2803-2824`). -->
+<!-- evidence: in Xahau/xahaud `2026.12.7-release+4453` (`22678ca539b5771a90ee84e7278730dfcfa09ad4`), `HookAPI::hook_account` returns `hookCtx.result.account`, and the generated wrapper writes 20 bytes after its bounds and minimum-length checks (`src/xrpld/app/hook/detail/HookAPI.cpp:1699-1703`, `src/xrpld/app/hook/detail/applyHook.cpp:2809-2828`). -->
 
 **Signature.**
 
@@ -19,7 +19,7 @@ int64_t hook_account(uint32_t write_ptr, uint32_t write_len);
 
 **Return value.** Returns `20` (the number of bytes written) on success. Errors:
 `OUT_OF_BOUNDS` (-1) if the buffer is outside memory; `TOO_SMALL` (-4) if `write_len < 20`.
-<!-- evidence: the `2026.10.13-release+4119` wrapper checks `NOT_IN_BOUNDS`, then `ptr_len < 20`, and writes exactly 20 bytes (`src/xrpld/app/hook/detail/applyHook.cpp:2813-2822`, commit `d20e8ffb561034101d24668adbe9a513f639cb37`). -->
+<!-- evidence: the `2026.12.7-release+4453` wrapper checks `NOT_IN_BOUNDS`, then `ptr_len < 20`, and writes exactly 20 bytes (`src/xrpld/app/hook/detail/applyHook.cpp:2819-2828`, commit `22678ca539b5771a90ee84e7278730dfcfa09ad4`). -->
 
 **Common failure patterns.**
 - Passing a buffer smaller than 20 bytes → `TOO_SMALL`.
@@ -30,7 +30,7 @@ int64_t hook_account(uint32_t write_ptr, uint32_t write_len);
   [`util_raddr`](../utility/util_raddr.md) to convert to the human-readable form.
 - The "hook account" is the account whose hook is executing — not necessarily the sender of
   the originating transaction. Compare with [`otxn_field(sfAccount)`](../transaction/otxn_field.md).
-<!-- evidence: the `2026.10.13-release+4119` test checks out-of-bounds and short-buffer errors, accepts the 20-byte result, installs the hook on `alice`, and invokes it (`src/test/app/SetHook_test.cpp:7535-7586`, commit `d20e8ffb561034101d24668adbe9a513f639cb37`). -->
+<!-- evidence: the `2026.12.7-release+4453` test checks out-of-bounds and short-buffer errors, accepts the 20-byte result, installs the hook on `alice`, and invokes it (`src/test/app/SetHook_test.cpp:7678-7730`, commit `22678ca539b5771a90ee84e7278730dfcfa09ad4`). -->
 
 **Minimal example.**
 

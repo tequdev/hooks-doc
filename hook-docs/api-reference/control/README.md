@@ -103,7 +103,7 @@ same release commit). -->
 | [`accept`](accept.md) | Terminate the hook and let the originating transaction proceed. |
 | [`rollback`](rollback.md) | Terminate the hook and reject the originating transaction. |
 | [`_g`](_g.md) | Loop/branch guard; required at the top of every loop. |
-| [`hook_account`](hook_account.md) | Write the AccountID the hook is installed on. <!-- evidence: `HookAPI::hook_account` returns `hookCtx.result.account` in Xahau/xahaud `2026.10.13-release+4119` (`src/xrpld/app/hook/detail/HookAPI.cpp:1695-1699`, commit `d20e8ffb561034101d24668adbe9a513f639cb37`). --> |
+| [`hook_account`](hook_account.md) | Write the AccountID the hook is installed on. <!-- evidence: `HookAPI::hook_account` returns `hookCtx.result.account` in Xahau/xahaud `2026.12.7-release+4453` (`src/xrpld/app/hook/detail/HookAPI.cpp:1699-1703`, commit `22678ca539b5771a90ee84e7278730dfcfa09ad4`). --> |
 | [`hook_hash`](hook_hash.md) | Write the WASM hash of a hook in the chain. |
 | [`hook_pos`](hook_pos.md) | Return this hook's position within the hook chain. <!-- evidence: In Xahau/xahaud release `2026.12.7-release+4453` (`22678ca539b5771a90ee84e7278730dfcfa09ad4`), `HookAPI::hook_pos()` returns `hookCtx.result.hookChainPosition`, and the generated wrapper returns it directly (`src/xrpld/app/hook/detail/HookAPI.cpp:1862-1866`, `src/xrpld/app/hook/detail/applyHook.cpp:4033-4036`). --> |
 | [`hook_param`](hook_param.md) | Read this hook's install-time parameter value by key. <!-- evidence: In xahaud `2026.10.13-release+4119` (`d20e8ffb561034101d24668adbe9a513f639cb37`), `HookAPI::hook_param` checks `hookParamOverrides[hookHash]` before `hookParams` and returns `DOESNT_EXIST` for empty override values (`src/xrpld/app/hook/detail/HookAPI.cpp:1738-1774`). --> |
