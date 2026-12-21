@@ -145,11 +145,11 @@ above). With `featureHookOnV2_1`, that lone field makes the object `hsoINVALID`.
     `sfHookOnOutgoing` together, with different values, and never with
     `sfHookOn`. See
     [HookOnIncoming / HookOnOutgoing](hookon-incoming-outgoing.md).
-    <!-- Release commit `d20e8ffb561034101d24668adbe9a513f639cb37`:
-    `src/xrpld/app/tx/detail/SetHook.cpp:219-221,427-432,478-483` apply
-    these checks to install and update only under `featureHookOnV2_1`; the
-    release test exercises both `featureHookOnV2` and `featureHookOnV2_1` at
-    `src/test/app/SetHook_test.cpp:1664-1742`. -->
+    <!-- Release commit `22678ca539b5771a90ee84e7278730dfcfa09ad4`:
+        `src/xrpld/app/tx/detail/SetHook.cpp:219-225,433-438,490-495` apply
+        these checks to install and update only under `featureHookOnV2_1`;
+        the release test exercises both `featureHookOnV2` and `featureHookOnV2_1` at
+        `src/test/app/SetHook_test.cpp:1666-1743`. -->
 [^canemit]: Gated globally: any non-blank `sfHook` object carrying
     `sfHookCanEmit` without `featureHookCanEmit` enabled is `temDISABLED`,
     independent of which operation it is.
