@@ -28,6 +28,7 @@ worked [Examples](examples/) that demonstrate each idea.
 | [Import `_g` and declare linear memory](#guard-prerequisites-import-g-and-declare-linear-memory) | `SetHook` rejected (`temMALFORMED`) if `_g` is not imported or the module declares no memory of at least one page |
 | [No user-defined function calls / no `call_indirect`](#no-user-defined-functions-—-inline-everything) | `SetHook` rejected (`temMALFORMED`) |
 | [`memory.grow`, `memory.copy`, `memory.fill` are disallowed](#no-memory-grow-memory-copy-memory-fill) | `SetHook` rejected (`temMALFORMED`) |
+| [`table.init`, `table.copy`, `table.grow`, and `table.fill` are disallowed](#no-runtime-sized-table-operations) | `SetHook` rejected (`temMALFORMED`) |
 | [Block/loop nesting depth ≤ 32](#bound-nesting-depth) | `SetHook` rejected (`temMALFORMED`) |
 | [Guard-checked worst-case instruction count < 65,535](#keep-hooks-small-and-under-the-instruction-cap) | `SetHook` rejected (`temMALFORMED`) |
 | [Compiled WASM ≤ 65,535 bytes](#keep-hooks-small-and-under-the-instruction-cap) | `SetHook` rejected (`temMALFORMED`) |
@@ -129,6 +130,16 @@ load/store instructions and are unaffected).
 Why: unbounded memory growth and bulk-memory operations undermine the same
 static-bound guarantees that guarded loops exist to provide, so the validator
 closes them off entirely rather than trying to bound them.
+
+### No runtime-sized table operations
+
+The guard checker rejects `table.init`, `table.copy`, `table.grow`, and
+`table.fill`. These operations perform work selected at runtime, and Hooks
+cannot use indirect calls, so they provide no supported execution model for a
+Hook. This is narrower than banning tables altogether: the validator still
+parses the other table instructions and separately validates declared table
+limits.
+<!-- evidence: Xahau/xahaud release `2026.12.7-release+4453` rejects table subopcodes 12, 14, 15, and 17 in `check_guard` (`include/xrpl/hook/Guard.h:634-653`, commit `22678ca539b5771a90ee84e7278730dfcfa09ad4`). -->
 
 ### Bound nesting depth
 
