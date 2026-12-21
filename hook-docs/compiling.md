@@ -106,7 +106,7 @@ hook contains any guarded loops. In practice this means every hook must
 call `_g` at least once somewhere in its source (conventionally `_g(1,1)` as
 the first statement of `hook`), or the compiler won't emit the `_g` import
 and the binary will never pass validation.
-<!-- include/xrpl/hook/Guard.h:1311-1320 — "if (guard_import_number == -1) { GUARDLOG(hook::log::GUARD_IMPORT) ... return {}; }" runs once per hook after all sections are parsed, unconditional on loop presence; xahaud release commit `22678ca539b5771a90ee84e7278730dfcfa09ad4`. -->
+<!-- include/xrpl/hook/Guard.h:1096-1102, 1311-1320 — "if (guard_import_number == -1) { GUARDLOG(hook::log::GUARD_IMPORT) ... return {}; }" runs right after the import section is parsed, and again after all sections for a module with no import section; unconditional on loop presence; xahaud release commit `22678ca539b5771a90ee84e7278730dfcfa09ad4`. -->
 
 ### Tables and linear memory
 
@@ -305,7 +305,7 @@ print it (`HookSet(28)` is `GUARD_MISSING`); the
 | `PARAM_HOOK_CBAK` / `RETURN_HOOK_CBAK` | 70 / 71 | `hook`/`cbak` doesn't take exactly one `i32` parameter and return exactly one `i64`. |
 | `IMPORT_MODULE_ENV` / `IMPORT_ILLEGAL` | 46 / 44 | An import isn't from module `env`, or its name isn't a whitelisted Hook API function. |
 | `GUARD_IMPORT` | 27 | `_g` is never called anywhere in the hook, so the compiler never emitted its import. |
-| `GUARD_MISSING` | 28 | A loop doesn't open with the literal `i32.const, i32.const, call _g` pattern, or `maxiter` is `0`. |
+| `GUARD_MISSING` | 28 | A loop doesn't open with the literal `i32.const, i32.const, call _g` pattern, or `maxiter` is `0`. The guard checker also uses this code when it rejects `memory.copy`, `memory.fill`, `table.init`, `table.copy`, `table.grow`, or `table.fill`. |
 | `CALL_ILLEGAL` | 6 | The module calls a locally-defined (non-inlined) helper function instead of a Hook API import. |
 | `CALL_INDIRECT` | 7 | The module uses a function pointer / `call_indirect`. |
 | `MEMORY_GROW` | 52 | The module uses `memory.grow`. |
@@ -317,15 +317,15 @@ print it (`HookSet(28)` is `GUARD_MISSING`); the
 | `API_MISSING` / `API_INVALID` | 4 / 3 | `sfHookApiVersion` absent, or not `0`, on `hsoCREATE`. |
 
 <!-- Row-by-row source verification (same checkout as the rest of this page):
-WASM_TOO_BIG — SetHook.cpp:795-804; CUSTOM_SECTION_DISALLOWED — Guard.h:914-921;
-EXPORT_MISSING/EXPORT_HOOK_FUNC — Guard.h:1081-1159; EXPORT_CBAK_FUNC/HOOK_CBAK_DIFF_TYPES — Guard.h:1130-1221;
-PARAM_HOOK_CBAK/RETURN_HOOK_CBAK — Guard.h:1306-1446; IMPORT_MODULE_ENV/IMPORT_ILLEGAL — Guard.h:947-1071;
-GUARD_IMPORT — Guard.h:1311-1320; GUARD_MISSING — Guard.h:378-422; CALL_ILLEGAL — Guard.h:495-520;
-CALL_INDIRECT — Guard.h:522-529; MEMORY_GROW — Guard.h:686-694; TABLE_EXCESS/MEMORY_EXCESS/LIMITS_INVALID/MEMORY_MISSING —
-Guard.h:1220-1304, 1322-1331; NESTING_LIMIT — Guard.h:794-808;
-INSTRUCTION_EXCESS — Guard.h:810-823; WASM_TEST_FAILURE — applyHook.h:369-388 + SetHook.cpp:595-609;
-API_MISSING/API_INVALID — SetHook.cpp:437-456. Paths: include/xrpl/hook/Guard.h,
-src/xrpld/app/hook/applyHook.h, src/xrpld/app/tx/detail/SetHook.cpp; all line references and values above are verified against
+WASM_TOO_BIG — SetHook.cpp:824-827; CUSTOM_SECTION_DISALLOWED — Guard.h:948;
+EXPORT_MISSING/EXPORT_HOOK_FUNC — Guard.h:1144, 1189, 1335; EXPORT_CBAK_FUNC/HOOK_CBAK_DIFF_TYPES — Guard.h:1166, 1369;
+PARAM_HOOK_CBAK/RETURN_HOOK_CBAK — Guard.h:1465, 1517, 1589; IMPORT_MODULE_ENV/IMPORT_ILLEGAL — Guard.h:1018, 1052, 1075;
+GUARD_IMPORT — Guard.h:1096-1102, 1311-1320; GUARD_MISSING — Guard.h:136-146 (GUARD_ERROR), 394-436; CALL_ILLEGAL — Guard.h:517;
+CALL_INDIRECT — Guard.h:539; MEMORY_GROW — Guard.h:711-713; TABLE_EXCESS/MEMORY_EXCESS/LIMITS_INVALID/MEMORY_MISSING —
+Guard.h:1236-1296, 1322-1331; NESTING_LIMIT — Guard.h:831-833;
+INSTRUCTION_EXCESS — Guard.h:845-847; WASM_TEST_FAILURE — applyHook.h:375-386 + SetHook.cpp:641;
+API_MISSING/API_INVALID — SetHook.cpp:528, 539. Paths: include/xrpl/hook/Guard.h,
+src/xrpld/app/hook/applyHook.h, src/xrpld/app/tx/detail/SetHook.cpp; all line references above are in
 xahaud release commit `22678ca539b5771a90ee84e7278730dfcfa09ad4` (`2026.12.7-release+4453`). -->
 
 ## Related documents
