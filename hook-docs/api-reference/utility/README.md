@@ -50,7 +50,7 @@ See [`error.h` / the full error table](../../glossary.md) for the complete list.
 | Function | Purpose |
 | --- | --- |
 | [`util_raddr`](util_raddr.md) | 20-byte AccountID → base58 r-address string. <!-- evidence: the release API requires a 20-byte input and uses the AccountID base58 token (`src/xrpld/app/hook/detail/HookAPI.cpp:24-30`). --> |
-| [`util_accid`](util_accid.md) | base58 r-address string → 20-byte AccountID. |
+| [`util_accid`](util_accid.md) | base58 r-address string → 20-byte AccountID. <!-- evidence: `HookAPI::util_accid` accepts the decoded value only when its size is `AccountID::bytes` (`src/xrpld/app/hook/detail/HookAPI.cpp:34-39`, Xahau/xahaud release commit `22678ca539b5771a90ee84e7278730dfcfa09ad4`). --> |
 | [`util_verify`](util_verify.md) | Verify a secp256k1/ed25519 signature over a payload. <!-- evidence: Xahau `2026.10.13-release+4119` validates the 33-byte public key with `publicKeyType` and calls `ripple::verify` over the supplied data and signature (`src/xrpld/app/hook/detail/HookAPI.cpp:42-60`, release commit `d20e8ffb561034101d24668adbe9a513f639cb37`). --> |
 | [`util_sha512h`](util_sha512h.md) | SHA-512Half (first 32 bytes of SHA-512) of a buffer. <!-- evidence: the release API delegates to `ripple::sha512Half` and returns the 32-byte digest (`src/xrpld/app/hook/detail/HookAPI.cpp:60-63`). --> |
 | [`util_keylet`](util_keylet.md) | Compute a ledger keylet of a given `KEYLET_*` type. |
