@@ -56,7 +56,7 @@ different accounts, or under different names in the same account's chain.
    *every* transaction carrying `sfHookName`, not only `SetHook`.
 
 **Validation rules:**
-<!-- `SetHook::validateHookName` (`SetHook.cpp:624-639`):
+<!-- `SetHook::validateHookName` (`SetHook.cpp:663-677`):
 
 ```cpp
 bool
@@ -86,8 +86,11 @@ message and the code agree once you account for the hex encoding. The name
 must also be valid UTF-8 — a purely random 4-byte
 blob like `DEADBEEF` (hex) fails this even though it passes the length check
 while `"41424344"` encodes ASCII `ABCD`.
-<!-- `isValidUTF8` (`SetHook.cpp:660`); `SetHook_test.cpp:1990-2012`,
-`"DEADBEEF" // not utf-8`; `"41424344"` is used in passing tests. -->
+<!-- `isValidUTF8` (`SetHook.cpp:672-675`); `SetHook_test.cpp:1992-2014`,
+`"DEADBEEF" // not utf-8`; `"41424344"` is used in passing tests. Create,
+install, and update entries all call `validateHookName` when `sfHookName` is
+present (`SetHook.cpp:404, 447, 560`). All in Xahau release commit
+`22678ca539b5771a90ee84e7278730dfcfa09ad4`. -->
 
 **Transaction-level empty-name rule.** The `sfHookName` carried by the
 triggering transaction is different from an empty `sfHookName` inside a
