@@ -27,6 +27,10 @@ iteration count exceeds `maxiter`, it sets the hook's exit type to `ROLLBACK`, e
 - **Install-time rejection:** a loop whose first instructions are not
   `i32.const, i32.const, call _g`, or that passes `maxiter == 0`, fails the guard validator
   and the `SetHook` transaction is rejected.
+- **Missing guard import:** the hook must import the `_g` function; a missing `_g` import is
+  rejected by the guard validator at install time.
+- **Missing linear memory:** the hook must declare at least one WASM memory page; a hook with
+  no memory section, or with a zero-page minimum, is rejected at install time.
 - **Install-time bound:** the validator rejects a loop guard whose constant `maxiter` is
   outside `1`–`65,535`.
 - **Run-time `GUARD_VIOLATION`:** a loop iterating more than `maxiter` times.
@@ -38,6 +42,12 @@ iteration count exceeds `maxiter`, it sets the hook's exit type to `ROLLBACK`, e
   install time, not merely a convention.
 
   <!-- enforced by check_guard in include/xrpl/hook/Guard.h -->
+- The WASM module must import `_g` and declare at least one page of linear memory before the
+  guard validator accepts it.
+  <!-- evidence: In xahaud release commit `22678ca539b5771a90ee84e7278730dfcfa09ad4`,
+  `validateGuards` rejects a module without an `_g` import and rejects modules without a
+  memory minimum of at least one page (`include/xrpl/hook/Guard.h:1311-1330`; the import
+  check is also performed at `include/xrpl/hook/Guard.h:1096-1102`). -->
 - Every hook should also call `_g(1,1)` once at the top of `hook()`.
 - The validator allows at most 1,025 `_g` call instructions in each function (loop guards
   plus other `_g` calls), while runtime execution permits

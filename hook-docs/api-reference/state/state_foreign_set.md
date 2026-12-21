@@ -78,7 +78,7 @@ A successful grant is cached per (account, namespace) so later writes skip the e
 - A successful foreign state write also touches the target account once
   per transaction. This keeps the target AccountRoot as a transaction stakeholder; it does not
   change the grant requirement or the reserve account.
-  <!-- evidence: The transaction touches each account whose Hook State was written through `state_foreign_set`, so the target account is threaded into the transaction as a touched AccountRoot (gated by `fix20261005`, enabled on mainnet; `src/xrpld/app/tx/detail/Transactor.cpp:1220-1229`, release commit `d20e8ffb561034101d24668adbe9a513f639cb37`). -->
+  <!-- evidence: `touchHookStateOwners` touches each account returned by `finalizeHookState`, including foreign Hook State owners, only when `fix20261005` is enabled; the transaction calls it after successful state finalization (`src/xrpld/app/tx/detail/Transactor.cpp:1415-1424`, `src/xrpld/app/tx/detail/Transactor.cpp:2319-2325`, release commit `22678ca539b5771a90ee84e7278730dfcfa09ad4`). -->
 - Deletion (zero-length value) works the same as for [`state_set`](state_set.md).
 
 **Minimal example.**
