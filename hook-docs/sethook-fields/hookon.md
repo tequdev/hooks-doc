@@ -30,10 +30,10 @@ both. With `featureHookOnV2_1`, the same rule also applies to install and
 update — see [HookOnIncoming / HookOnOutgoing](hookon-incoming-outgoing.md) for
 the mutual-exclusivity rule and confirming test cases. `featureHookOnV2` is
 unsupported in the current release.<!-- Release commit
-`d20e8ffb561034101d24668adbe9a513f639cb37`: `include/xrpl/protocol/detail/features.macro:42,74-75`
+`22678ca539b5771a90ee84e7278730dfcfa09ad4`: `include/xrpl/protocol/detail/features.macro:43,75-76`
 mark `HookOnV2_1` supported and `HookOnV2` unsupported;
-`src/xrpld/app/tx/detail/SetHook.cpp:253-305,533-535` validate the create
-form under either amendment, and `SetHook.cpp:219-221,427-432,478-483` apply
+`src/xrpld/app/tx/detail/SetHook.cpp:253-305` validates the create
+form under either amendment, and `SetHook.cpp:433-438,490-495` applies
 the checks to install and update only under `featureHookOnV2_1`. -->
 
 **Runtime semantics — the bit layout.** The active-high/active-low split is

@@ -45,7 +45,7 @@ int64_t sto_emplace(
 insertion index. If a field with `field_id` already exists it is replaced. The
 source object is validated before insertion; malformed source data returns `PARSE_ERROR`. Use [`sto_erase`](sto_erase.md) to remove a field. This is the
 workhorse for assembling transaction blobs before [`emit`](../emit/emit.md).
-<!-- evidence: in release commit `d20e8ffb561034101d24668adbe9a513f639cb37`, `HookAPI::sto_emplace` validates `source_object` and returns `PARSE_ERROR` (gated by `fix20260929`, enabled on mainnet; `src/xrpld/app/hook/detail/HookAPI.cpp:291-296`); it parses the injected field with `get_stobject_length` and returns `PARSE_ERROR` when it does not parse, when its parsed length differs from its buffer length, or when its field id differs from `field_id` (gated by `fixHookAPI20251128` and `fix20260929`, both enabled on mainnet; `HookAPI.cpp:298-324`). -->
+<!-- evidence: when `fix20260929` is enabled, `HookAPI::sto_emplace` validates `source_object` and returns `PARSE_ERROR` for invalid input; with `fixHookAPI20251128` enabled it also parses the injected field and rejects malformed, length-mismatched, or wrong-field-id input (`src/xrpld/app/hook/detail/HookAPI.cpp:291-324`, release commit `22678ca539b5771a90ee84e7278730dfcfa09ad4`). -->
 
 **Minimal example.**
 

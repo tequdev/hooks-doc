@@ -133,6 +133,13 @@ Small, constant-sized `memcpy`/`memset` calls are typically lowered by the
 compiler to plain load/store instructions and are unaffected.
 <!-- include/xrpl/hook/Guard.h:686-694 — memory.grow (0x40U) unconditional MEMORY_GROW reject; Guard.h:639-653 — memory.copy (fc_type 10) and memory.fill (fc_type 11) rejected, gated by rulesVersion & GuardRuleFix20250131 (`fix20250131`, enabled on mainnet) -->
 
+The validator also rejects the runtime-sized table operations `table.init`,
+`table.copy`, `table.grow`, and `table.fill`. Hooks cannot make indirect calls,
+so these operations have no useful role in a Hook and their work cannot be
+bounded by the ordinary instruction count. Other table instructions are still
+parsed by the validator; this is not a blanket ban on declaring a table.
+<!-- evidence: the release guard checker rejects 0xFC table subopcodes 12 (`table.init`), 14 (`table.copy`), 15 (`table.grow`), and 17 (`table.fill`) before parsing their immediates, while handling the remaining table subopcodes separately (`include/xrpl/hook/Guard.h:634-653`; Xahau/xahaud release commit `22678ca539b5771a90ee84e7278730dfcfa09ad4`). -->
+
 ### Guard validation at install time
 
 Every `loop` instruction (WASM opcode `0x03`) must open with the exact byte

@@ -28,7 +28,7 @@ directly. Unwrapping handles field values > 15
 serialized data (including a wrapped array whose last byte is not the array end marker
 `0xF1`) returns `PARSE_ERROR`. Up to 1024
 elements are scanned.
-<!-- evidence: in release commit `d20e8ffb561034101d24668adbe9a513f639cb37`, `HookAPI::sto_subarray` validates the input and wrapped-array trailing terminator (gated by `fix20260929`, enabled on mainnet; `src/xrpld/app/hook/detail/HookAPI.cpp:175-195`). -->
+<!-- evidence: `HookAPI::sto_subarray` validates the input and checks a wrapped-array trailing terminator when `fix20260929` is enabled (`src/xrpld/app/hook/detail/HookAPI.cpp:175-195`, release commit `22678ca539b5771a90ee84e7278730dfcfa09ad4`). The release test covers empty arrays, an invalid end marker, a truncated tail, and valid element lookup (`src/test/app/HookAPI_test.cpp:4541-4625`). -->
 
 **Minimal example.**
 
