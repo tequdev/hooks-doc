@@ -32,7 +32,7 @@ which starts at `-1`), so `etxn_reserve` must come before those APIs. The indepe
 `HookAPI::etxn_burden`, `HookAPI::etxn_details`, `HookAPI::etxn_fee_base`, and
 `HookAPI::emit` check `expected_etxn_count`, while `HookAPI::etxn_generation` and
 `HookAPI::etxn_nonce` do not (`src/xrpld/app/hook/detail/HookAPI.cpp:543-547,
-849-865, 868-875, 908-919, 982-1003, 1005-1010`). -->
+849-865, 868-875, 908-919, 982-1003, 1005-1028`). -->
 
 1. **Reserve.** Call [`etxn_reserve(n)`](etxn_reserve.md) once, declaring the number of
    transactions this hook execution intends to emit. Until this is done, the
@@ -117,11 +117,11 @@ reservation.
 
 | Function | Purpose |
 | --- | --- |
-| [`etxn_reserve`](etxn_reserve.md) | Declare how many transactions this hook will emit. Must precede reservation-dependent emission calls. <!-- evidence: On xahaud release commit `22678ca539b5771a90ee84e7278730dfcfa09ad4`, reservation-dependent emission APIs reject an unset `expected_etxn_count`, while `etxn_generation` and `etxn_nonce` do not (`src/xrpld/app/hook/detail/HookAPI.cpp:543-547, 849-865, 868-875, 908-919, 982-1003, 1005-1010`). --> |
-| [`etxn_nonce`](etxn_nonce.md) | Write a unique nonce for an emitted transaction. <!-- evidence: `HookAPI::etxn_nonce` hashes the transaction ID, counter, hook account, hook hash, and flags, then increments the counter and records the nonce for emission validation (`src/xrpld/app/hook/detail/HookAPI.cpp:1003-1025`; release commit `d20e8ffb561034101d24668adbe9a513f639cb37`). --> |
-| [`etxn_details`](etxn_details.md) | Write the `sfEmitDetails` object required in every emitted transaction. <!-- evidence: In Xahau/xahaud release `2026.12.7-release+4453` (`22678ca539b5771a90ee84e7278730dfcfa09ad4`), `HookAPI::etxn_details` serializes generation, burden, parent transaction ID, nonce, hook hash, and the optional callback account (`src/xrpld/app/hook/detail/HookAPI.cpp:908-979`). --> |
+| [`etxn_reserve`](etxn_reserve.md) | Declare how many transactions this hook will emit. Must precede reservation-dependent emission calls. <!-- evidence: On xahaud release commit `22678ca539b5771a90ee84e7278730dfcfa09ad4`, reservation-dependent emission APIs reject an unset `expected_etxn_count`, while `etxn_generation` and `etxn_nonce` do not (`src/xrpld/app/hook/detail/HookAPI.cpp:543-547, 849-865, 868-875, 908-919, 982-1003, 1005-1028`). --> |
+| [`etxn_nonce`](etxn_nonce.md) | Write a unique nonce for an emitted transaction. <!-- evidence: `HookAPI::etxn_nonce` hashes the transaction ID, counter, hook account, hook hash, and flags, then increments the counter and records the nonce for emission validation (`src/xrpld/app/hook/detail/HookAPI.cpp:1005-1028`; release commit `22678ca539b5771a90ee84e7278730dfcfa09ad4`). --> |
+| [`etxn_details`](etxn_details.md) | Write the `sfEmitDetails` object required in every emitted transaction. <!-- evidence: release `22678ca539b5771a90ee84e7278730dfcfa09ad4`; `HookAPI::etxn_details` serializes generation, burden, parent transaction ID, nonce, hook hash, and optional callback account (`src/xrpld/app/hook/detail/HookAPI.cpp:908-979`). --> |
 | [`etxn_fee_base`](etxn_fee_base.md) | Compute the minimum fee an emitted transaction must pay. |
-| [`etxn_generation`](etxn_generation.md) | Generation counter that an emitted transaction will carry. <!-- evidence: `HookAPI::etxn_generation` returns `otxn_generation() + 1` and its wrapper is proxy-only (`src/xrpld/app/hook/detail/HookAPI.cpp:997-1000`; `src/xrpld/app/hook/detail/applyHook.cpp:1868-1872` in xahaud `2026.10.13-release+4119`, commit `d20e8ffb561034101d24668adbe9a513f639cb37`). --> |
+| [`etxn_generation`](etxn_generation.md) | Generation counter that an emitted transaction will carry. <!-- evidence: `HookAPI::etxn_generation` returns `otxn_generation() + 1` and its wrapper is proxy-only (`src/xrpld/app/hook/detail/HookAPI.cpp:999-1003`; `src/xrpld/app/hook/detail/applyHook.cpp:1868-1872` in xahaud `2026.12.7-release+4453`, commit `22678ca539b5771a90ee84e7278730dfcfa09ad4`). --> |
 | [`etxn_burden`](etxn_burden.md) | Burden value that an emitted transaction will carry. |
 | [`emit`](emit.md) | Validate and queue a fully-formed transaction; write its hash. |
 | [`prepare`](prepare.md) | Fill in the common emit fields on a template transaction (requires `HooksUpdate2`). |

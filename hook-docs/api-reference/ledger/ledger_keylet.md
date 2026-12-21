@@ -2,7 +2,7 @@
 
 **Summary.** Given a lo and a hi keylet of the same type, return the first existing keylet strictly
 after `lo` and no later than `hi` — a way to walk ledger objects.
-<!-- evidence: `HookAPI::ledger_keylet` calls `Ledger::succ`, whose `upper_bound(key)` search is strictly greater than the low key and whose `last` check excludes keys at or above `hi.next()` (`src/xrpld/app/hook/detail/HookAPI.cpp:2055-2073`, `src/xrpld/app/ledger/Ledger.cpp:471-478`, xahaud release commit `d20e8ffb561034101d24668adbe9a513f639cb37`). -->
+<!-- evidence: `HookAPI::ledger_keylet` calls `Ledger::succ`, whose `upper_bound(key)` search is strictly greater than the low key and whose `last` check excludes keys at or above `hi.next()` (`src/xrpld/app/hook/detail/HookAPI.cpp:2058-2076`, `src/xrpld/app/ledger/Ledger.cpp:471-478`, xahaud release commit `22678ca539b5771a90ee84e7278730dfcfa09ad4`). -->
 
 **Signature.**
 
