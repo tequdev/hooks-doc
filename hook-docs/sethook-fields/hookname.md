@@ -87,17 +87,10 @@ must also be valid UTF-8 — a purely random 4-byte
 blob like `DEADBEEF` (hex) fails this even though it passes the length check
 while `"41424344"` encodes ASCII `ABCD`.
 <!-- `isValidUTF8` (`SetHook.cpp:672-675`); `SetHook_test.cpp:1992-2014`,
-`"DEADBEEF" // not utf-8`; `"41424344"` is used in passing tests, all in
-Xahau release commit `22678ca539b5771a90ee84e7278730dfcfa09ad4`. -->
-
-**The same validation applies to install and update.** If `sfHookName` is
-present in an `hsoINSTALL` or `hsoUPDATE` entry, the raw-byte length and UTF-8
-checks run before the operation is accepted; an invalid name is rejected as
-`temMALFORMED` rather than being stored unchanged.
-<!-- Xahau release commit `22678ca539b5771a90ee84e7278730dfcfa09ad4`:
-`src/xrpld/app/tx/detail/SetHook.cpp:400-405,443-448` calls
-`validateHookName` for install and update; the name-validation cases and
-create/install/update coverage are in `src/test/app/SetHook_test.cpp:1992-2014,2020-2135`. -->
+`"DEADBEEF" // not utf-8`; `"41424344"` is used in passing tests. Create,
+install, and update entries all call `validateHookName` when `sfHookName` is
+present (`SetHook.cpp:404, 447, 560`). All in Xahau release commit
+`22678ca539b5771a90ee84e7278730dfcfa09ad4`. -->
 
 **Transaction-level empty-name rule.** The `sfHookName` carried by the
 triggering transaction is different from an empty `sfHookName` inside a
