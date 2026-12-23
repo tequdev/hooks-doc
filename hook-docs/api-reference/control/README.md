@@ -109,7 +109,7 @@ same release commit). -->
 | [`hook_param`](hook_param.md) | Read this hook's install-time parameter value by key. <!-- evidence: In xahaud `2026.10.13-release+4119` (`d20e8ffb561034101d24668adbe9a513f639cb37`), `HookAPI::hook_param` checks `hookParamOverrides[hookHash]` before `hookParams` and returns `DOESNT_EXIST` for empty override values (`src/xrpld/app/hook/detail/HookAPI.cpp:1738-1774`). --> |
 | [`hook_param_set`](hook_param_set.md) | Override a parameter for a hook in the chain, identified by hash. <!-- evidence: The release implementation stores overrides under the target hash, and `hook_param` checks the current hook's hash-specific override before its own parameters (`d20e8ffb561034101d24668adbe9a513f639cb37`, `src/xrpld/app/hook/detail/HookAPI.cpp:1738-1806`). --> |
 | [`hook_again`](hook_again.md) | Request a weak (post-apply) re-execution of the hook. |
-| [`hook_skip`](hook_skip.md) | Skip (or un-skip) a hook in the chain by hash. <!-- evidence: `HookAPI::hook_skip` accepts a 32-byte hash, checks that it exists in the current account's `sfHooks` array, and adds/removes it from `hookSkips` (`src/xrpld/app/hook/detail/HookAPI.cpp:1810-1856`, release commit `d20e8ffb561034101d24668adbe9a513f639cb37`). --> |
+| [`hook_skip`](hook_skip.md) | Skip (or un-skip) a hook in the chain by hash. <!-- evidence: In Xahau/xahaud release `2026.12.7-release+4453` (`22678ca539b5771a90ee84e7278730dfcfa09ad4`), `HookAPI::hook_skip` validates the flags, checks the current account's `sfHooks` array, and adds/removes the hash from `hookSkips` (`src/xrpld/app/hook/detail/HookAPI.cpp:1812-1859`). --> |
 
 ## Related documents
 
