@@ -3,6 +3,8 @@
 **Summary.** Write a debug line consisting of a message label and an XFL float,
 formatted as `mantissa*10^(exponent)`.
 
+<!-- evidence: `trace_float` bounds-checks the label, returns `0` below trace level, truncates the label to 128 bytes, strips a trailing NUL, and logs zero or invalid XFL values without returning an error in xahaud release commit `22678ca539b5771a90ee84e7278730dfcfa09ad4`; see `src/xrpld/app/hook/detail/applyHook.cpp:3528-3581`. The release test checks the out-of-bounds cases in `src/test/app/SetHook_test.cpp:14088-14130`. -->
+
 **Signature.**
 
 ```c
