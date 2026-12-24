@@ -27,9 +27,16 @@ int64_t sto_validate(uint32_t tread_ptr, uint32_t tread_len);
 
 **Caveats.** Validation is structural (well-formed field encoding), not semantic — it
 does not check that required fields are present for a given object type, nor that
-values are in range. A maximum of 1024 fields are scanned. The scanner does not recognise
-the `0x99` NOP byte the ledger's deserializer skips, so a NOP-padded template that `emit`
-would accept is reported as invalid (`0`) here; see [NOP Bytes (0x99)](../../nop-bytes.md).
+values are in range. A maximum of 1024 fields are scanned. Variable-length fields must
+use a length encoding supported by the serializer; unsupported encodings are invalid.
+For `STI_AMOUNT`, the scanner sizes the payload from the leading byte: 48 bytes when
+`lead & 0x80` is set, 33 bytes when that bit is clear and `lead & 0x20` is set, or 8
+bytes otherwise.
+<!-- evidence: `get_stobject_length` rejects unsupported variable-length encodings and sizes Amount payloads from the leading flags (`src/xrpld/app/hook/detail/HookAPI.cpp:3235-3252, 3288-3303`, release commit `22678ca539b5771a90ee84e7278730dfcfa09ad4`). -->
+
+The scanner does not recognise the `0x99` NOP byte the ledger's deserializer skips, so a
+NOP-padded template that `emit` would accept is reported as invalid (`0`) here; see [NOP
+Bytes (0x99)](../../nop-bytes.md).
 
 **Minimal example.**
 
