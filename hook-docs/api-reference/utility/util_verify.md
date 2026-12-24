@@ -4,11 +4,11 @@
 key. Both secp256k1 and ed25519 signatures are supported; the key type is inferred
 from the public key using the standard Xahaud convention (an ed25519 public key is 33
 bytes prefixed with `0xED`; a secp256k1 public key is a 33-byte compressed point).
-<!-- evidence: Xahau `2026.10.13-release+4119` requires a 33-byte key, validates it with
+<!-- evidence: Xahau `2026.12.7-release+4453` requires a 33-byte key, validates it with
 `publicKeyType`, then passes it to `ripple::verify`; the generated wrapper checks all
 three WASM-memory regions before calling the API (`src/xrpld/app/hook/detail/HookAPI.cpp:42-60`,
-`src/xrpld/app/hook/detail/applyHook.cpp:3346-3377`, release commit
-`d20e8ffb561034101d24668adbe9a513f639cb37`). -->
+`src/xrpld/app/hook/detail/applyHook.cpp:3357-3388`, release commit
+`22678ca539b5771a90ee84e7278730dfcfa09ad4`). -->
 
 **Signature.**
 
@@ -39,11 +39,10 @@ int64_t util_verify(
 <!-- evidence: `HookAPI::util_verify` returns `TOO_SMALL` for empty data or signatures
 shorter than 30 bytes, and `INVALID_KEY` for a key other than 33 bytes or an
 unrecognized key type (`src/xrpld/app/hook/detail/HookAPI.cpp:46-56` in Xahau
-`2026.10.13-release+4119`, commit `d20e8ffb561034101d24668adbe9a513f639cb37`).
-The release tests also cover out-of-bounds regions, invalid key length/type, both
-supported key types, and the valid/invalid signature results
-(`src/test/app/HookAPI_test.cpp:4895-4944`; WASM integration coverage in
-`src/test/app/SetHook_test.cpp:15820-15932`). -->
+`2026.12.7-release+4453`, commit `22678ca539b5771a90ee84e7278730dfcfa09ad4`).
+The C++ release test covers the error cases (`src/test/app/HookAPI_test.cpp:4906-4950`),
+and the WASM integration test covers out-of-bounds regions, both supported key types,
+and valid/invalid signature results (`src/test/app/SetHook_test.cpp:15963-16075`). -->
 
 **Common failure patterns.**
 - Passing an uncompressed (65-byte) secp256k1 key → `INVALID_KEY`; use the 33-byte
@@ -57,10 +56,10 @@ supported key types, and the valid/invalid signature results
 `mustBeFullyCanonical = false`). The function does not hash the data for you — pass the
 exact bytes that were signed (many Xahau signing schemes sign a prefixed/serialized
 blob; reproduce that blob before verifying).
-<!-- evidence: the Xahau `2026.10.13-release+4119` API calls
+<!-- evidence: the Xahau `2026.12.7-release+4453` API calls
 `ripple::verify(pubkey, data, sig, false)` and does not transform `data` before
 verification (`src/xrpld/app/hook/detail/HookAPI.cpp:58-59`, release commit
-`d20e8ffb561034101d24668adbe9a513f639cb37`). -->
+`22678ca539b5771a90ee84e7278730dfcfa09ad4`). -->
 
 **Minimal example.**
 
