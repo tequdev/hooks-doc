@@ -314,7 +314,7 @@ above). With `featureHookOnV2_1`, that lone field makes the object `hsoINVALID`.
   instead of plain `sfHookOn`; `featureHookOnV2_1` also applies those checks
   to install and update. See
   [HookOnIncoming / HookOnOutgoing](hookon-incoming-outgoing.md).
-  <!-- Release commit `d20e8ffb561034101d24668adbe9a513f639cb37`: `include/xrpl/protocol/detail/features.macro:42,74-75`; `src/xrpld/app/tx/detail/SetHook.cpp:253-305,533-535` (create), `SetHook.cpp:219-221,427-432,478-483` (install/update). -->
+  <!-- Release commit `22678ca539b5771a90ee84e7278730dfcfa09ad4`: `include/xrpl/protocol/detail/features.macro:43,75-76` marks `HookOnV2_1` supported and `HookOnV2` unsupported; `src/xrpld/app/tx/detail/SetHook.cpp:253-305` validates the create form, and `SetHook.cpp:433-438,490-495` applies the checks to install/update under `featureHookOnV2_1`; `src/test/app/SetHook_test.cpp:1666-1743,1747-1841` exercises both feature variants and the install/update cases. -->
 - `featureHookCanEmit` and `featureNamedHooks`
   each gate their field **globally**, on every
   non-blank `sfHook` object regardless of inferred operation.
