@@ -32,7 +32,11 @@ If a hook function returns normally (falls off the end of `hook()`) without call
 the exit type stays `UNSET` (0) and the transaction fails with `tecHOOK_REJECTED`.
 **Always call `accept` explicitly on the success path.**
 
-<!-- evidence: In xahaud release `2026.12.7-release+4453` (`22678ca539b5771a90ee84e7278730dfcfa09ad4`), the hook result is initialised with `exitType = UNSET` under `fixXahauV3` (`src/xrpld/app/hook/detail/applyHook.cpp:1085-1088`); the transaction path logs `no exit type specified` and returns `tecHOOK_REJECTED` for `UNSET` (`src/xrpld/app/tx/detail/Transactor.cpp:1712-1722`). -->
+<!-- evidence: In Xahau `2026.12.7-release+4453` (`22678ca539b5771a90ee84e7278730dfcfa09ad4`),
+the hook result is initialised with `exitType = UNSET` under `fixXahauV3`
+(`src/xrpld/app/hook/detail/applyHook.cpp:1085-1089`), and any non-ACCEPT exit type, including
+`UNSET` ("no exit type specified"), returns `tecHOOK_REJECTED`
+(`src/xrpld/app/tx/detail/Transactor.cpp:1701-1722`). -->
 
 Each hook execution records a metadata entry (`sfHookExecution`) that captures the outcome:
 
