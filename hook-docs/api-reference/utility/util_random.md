@@ -56,10 +56,14 @@ per-execution draw limit (`src/xrpld/app/hook/detail/applyHook.cpp:2906-2933`,
 **Minimal example.**
 
 ```c
-uint8_t bytes[32];
-int64_t written = util_random((uint32_t)bytes, sizeof(bytes));
+uint32_t write_ptr = 1024; // offset in the Hook's linear WASM memory
+int64_t written = util_random(write_ptr, 32);
 if (written < 0)
     rollback(SBUF("random bytes unavailable"), 1);
 ```
+
+The returned bytes are written to the Hook's WASM memory beginning at
+`write_ptr`; `write_ptr` is an offset, not a host-language pointer.
+<!-- evidence: On xahaud release commit `22678ca539b5771a90ee84e7278730dfcfa09ad4`, the wrapper passes `write_ptr` to `WRITE_WASM_MEMORY_AND_RETURN` after checking the WASM range (`src/xrpld/app/hook/detail/applyHook.cpp:2913-2930`). -->
 
 **Related APIs.** [`dice`](dice.md) returns a uniformly distributed integer.
