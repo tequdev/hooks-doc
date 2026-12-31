@@ -1,10 +1,7 @@
 # ledger_last_hash
 
 **Summary.** Write the 32-byte hash of the last closed ledger into hook memory.
-<!-- evidence: `HookAPI::ledger_last_hash` returns `view().info().parentHash`, and the WASM wrapper
-requires an in-bounds buffer of at least 32 bytes before copying exactly 32 bytes
-(`src/xrpld/app/hook/detail/HookAPI.cpp:1879-1883`; `src/xrpld/app/hook/detail/applyHook.cpp:1884-1902`,
-from xahaud commit `d20e8ffb561034101d24668adbe9a513f639cb37`, release `2026.10.13-release+4119`). -->
+<!-- evidence: `HookAPI::ledger_last_hash` returns `view().info().parentHash` (`src/xrpld/app/hook/detail/HookAPI.cpp:1882-1886`); the WASM wrapper rejects out-of-bounds or shorter-than-32-byte buffers and copies exactly 32 bytes (`src/xrpld/app/hook/detail/applyHook.cpp:1890-1909`); `HookAPI_test.cpp:2637-2651` compares the API result with the parent ledger hash, from xahaud commit `22678ca539b5771a90ee84e7278730dfcfa09ad4`, release `2026.12.7-release+4453`. -->
 
 **Signature.**
 
