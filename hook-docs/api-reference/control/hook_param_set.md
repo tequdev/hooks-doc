@@ -3,7 +3,7 @@
 **Summary.** Override (or delete) a parameter value for a hook identified by hash; the override
 is read whenever that hook executes, including later lookups in the same execution if you
 address the current hook's own hash.
-<!-- evidence: In xahaud `2026.10.13-release+4119` (`d20e8ffb561034101d24668adbe9a513f639cb37`), `HookAPI::hook_param_set` stores overrides under the supplied hash, while `HookAPI::hook_param` checks the current hook hash's override before the hook's own parameters (`src/xrpld/app/hook/detail/HookAPI.cpp:1738-1806`). -->
+<!-- evidence: In Xahau/xahaud `2026.12.7-release+4453` (`22678ca539b5771a90ee84e7278730dfcfa09ad4`), `HookAPI::hook_param_set` stores overrides under the supplied hash, while `HookAPI::hook_param` checks the current hook hash's override before the hook's own parameters (`src/xrpld/app/hook/detail/HookAPI.cpp:1741-1810`). -->
 
 **Signature.**
 
@@ -36,11 +36,11 @@ for bad pointers; `TOO_SMALL` (-4) if the key length is 0; `TOO_BIG` (-3) if the
 **Caveats / notes.**
 - Overrides are keyed by the target hook hash. If you target a later hook, that hook sees
   the value when it runs; if you target this hook's own hash, later [`hook_param`](hook_param.md)
-  calls in the same execution see the override too. <!-- evidence: The release implementation stores under the supplied hash and reads the current hook hash's override first (`d20e8ffb561034101d24668adbe9a513f639cb37`, `src/xrpld/app/hook/detail/HookAPI.cpp:1738-1806`). -->
+  calls in the same execution see the override too. <!-- evidence: The release implementation stores under the supplied hash and reads the current hook hash's override first (`22678ca539b5771a90ee84e7278730dfcfa09ad4`, `src/xrpld/app/hook/detail/HookAPI.cpp:1741-1810`). -->
 - A `read_len` of `0` sets an empty override, which causes the target hook's
   [`hook_param`](hook_param.md) lookup for that key to return `DOESNT_EXIST` (an effective
-  "delete"). <!-- evidence: The release implementation stores the empty value and `hook_param` treats it as `DOESNT_EXIST` (`d20e8ffb561034101d24668adbe9a513f639cb37`, `src/xrpld/app/hook/detail/HookAPI.cpp:1747-1771`, `src/xrpld/app/hook/detail/HookAPI.cpp:1797-1804`). -->
-- At most 16 overrides may be set across the hook (`max_params`). <!-- evidence: `hook_api::max_params` is 16 and `HookAPI::hook_param_set` rejects calls once `overrideCount >= max_params` (`d20e8ffb561034101d24668adbe9a513f639cb37`, `include/xrpl/hook/Enum.h:401-406`, `src/xrpld/app/hook/detail/HookAPI.cpp:1789-1795`). -->
+  "delete"). <!-- evidence: The release implementation stores the empty value and `hook_param` treats it as `DOESNT_EXIST` (`22678ca539b5771a90ee84e7278730dfcfa09ad4`, `src/xrpld/app/hook/detail/HookAPI.cpp:1750-1777`, `src/xrpld/app/hook/detail/HookAPI.cpp:1781-1810`). -->
+- At most 16 overrides may be set across the hook (`max_params`). <!-- evidence: `hook_api::max_params` is 16 and `HookAPI::hook_param_set` rejects calls once `overrideCount >= max_params` (`22678ca539b5771a90ee84e7278730dfcfa09ad4`, `include/xrpl/hook/Enum.h:407-410`, `src/xrpld/app/hook/detail/HookAPI.cpp:1789-1796`). -->
 
 **Minimal example.**
 
