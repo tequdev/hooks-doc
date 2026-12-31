@@ -3,8 +3,9 @@
 **Summary.** Convert a 20-byte AccountID into its base58-check encoded r-address
 string (e.g. `rB6v18pQ765Z9DH5RQsTFevoQPFmRtBqhT`). This is the inverse of
 [`util_accid`](util_accid.md).
-<!-- evidence: `util_raddr` rejects inputs whose length is not 20 and encodes the
-AccountID with the AccountID base58 token (`src/xrpld/app/hook/detail/HookAPI.cpp:24-30`). -->
+<!-- evidence: In Xahau/xahaud release commit `22678ca539b5771a90ee84e7278730dfcfa09ad4`,
+`util_raddr` rejects inputs whose length is not 20 and encodes the AccountID with
+the AccountID base58 token (`src/xrpld/app/hook/detail/HookAPI.cpp:24-30`). -->
 
 **Signature.**
 
@@ -25,9 +26,11 @@ int64_t util_raddr(
 
 **Return value.** On success, the number of bytes written (the r-address length).
 Errors:
-<!-- evidence: the release wrapper checks both WASM regions, returns `TOO_SMALL`
-before writing, and returns the byte count from `WRITE_WASM_MEMORY_AND_RETURN`
-(`src/xrpld/app/hook/detail/applyHook.cpp:3086-3107`; `include/xrpl/hook/Macro.h:209-227`). -->
+<!-- evidence: In Xahau/xahaud release commit `22678ca539b5771a90ee84e7278730dfcfa09ad4`,
+the wrapper checks both WASM regions before calling the API, returns `TOO_SMALL`
+when the encoded result does not fit, and returns the byte count from
+`WRITE_WASM_MEMORY_AND_RETURN` (`src/xrpld/app/hook/detail/applyHook.cpp:3080-3113`;
+`include/xrpl/hook/Macro.h:209-227`). -->
 
 | Code | Value | Cause |
 | --- | --- | --- |
@@ -44,7 +47,9 @@ before writing, and returns the byte count from `WRITE_WASM_MEMORY_AND_RETURN`
 if you need a C string, reserve one extra byte and ensure `write_len > returnvalue`
 before writing a terminator at `write_ptr + returnvalue`; otherwise the terminator would be
 outside the output buffer.
-<!-- evidence: the release wrapper copies exactly `raddr.size()` bytes and returns that count; it does not write a terminator (`src/xrpld/app/hook/detail/applyHook.cpp:3098-3107`, commit `d20e8ffb561034101d24668adbe9a513f639cb37`). -->
+<!-- evidence: In Xahau/xahaud release commit `22678ca539b5771a90ee84e7278730dfcfa09ad4`,
+the wrapper copies exactly `raddr.size()` bytes and returns that count; it does not
+write a terminator (`src/xrpld/app/hook/detail/applyHook.cpp:3098-3113`). -->
 
 **Minimal example.**
 
