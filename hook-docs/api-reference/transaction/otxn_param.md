@@ -3,7 +3,7 @@
 **Summary.** Read the value of a `HookParameter` carried on the *originating transaction* (the
 transaction's `sfHookParameters` array), by key.
 
-<!-- evidence: `HookAPI::otxn_param` reads `sfHookParameters` from the originating transaction, matches `sfHookParameterName`, and returns the matching `sfHookParameterValue` (`src/xrpld/app/hook/detail/HookAPI.cpp:1669-1690` in Xahau/xahaud `release`). -->
+<!-- evidence: `HookAPI::otxn_param` reads `sfHookParameters` from the originating transaction, matches `sfHookParameterName`, and returns the matching `sfHookParameterValue` (`src/xrpld/app/hook/detail/HookAPI.cpp:1664-1690` in Xahau/xahaud release commit `22678ca539b5771a90ee84e7278730dfcfa09ad4`). -->
 
 **Signature.**
 
@@ -27,7 +27,7 @@ destination buffer is smaller than the value; `TOO_BIG` (-3) if the key length e
 `DOESNT_EXIST` (-5) if the transaction carries no `sfHookParameters`, if no parameter with
 the key is present, or if the matching parameter has an empty/absent value.
 
-<!-- evidence: the WASM wrapper checks both pointer/length pairs before the API call and returns `TOO_SMALL` when the value exceeds `write_len`; the release API returns `TOO_SMALL`, `TOO_BIG`, or `DOESNT_EXIST` for the documented key/value cases (`src/xrpld/app/hook/detail/applyHook.cpp:3877-3894`, `src/xrpld/app/hook/detail/HookAPI.cpp:1663-1690`). -->
+<!-- evidence: the WASM wrapper checks both pointer/length pairs before the API call and returns `TOO_SMALL` when the value exceeds `write_len`; the release API returns `TOO_SMALL`, `TOO_BIG`, or `DOESNT_EXIST` for the documented key/value cases (`src/xrpld/app/hook/detail/applyHook.cpp:3896-3924`, `src/xrpld/app/hook/detail/HookAPI.cpp:1663-1694` in release commit `22678ca539b5771a90ee84e7278730dfcfa09ad4`). -->
 
 **Common failure patterns.**
 - Key length 0 → `TOO_SMALL`; key length > 32 → `TOO_BIG`.
