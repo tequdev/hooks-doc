@@ -31,7 +31,7 @@ listed in `hook/tts.h`, for example `ttPAYMENT` (0), `ttESCROW_CREATE` (1), `ttH
 int64_t tt = otxn_type();   // e.g. 0 for a Payment
 ```
 
-**Practical example (a payment filter, mirrors `control.md`'s `rollback` example).**
+**Practical example (a payment filter, mirrors `rollback.md`'s example).**
 
 ```c
 #define ttPAYMENT 0
