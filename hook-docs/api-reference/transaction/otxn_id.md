@@ -17,7 +17,7 @@ int64_t otxn_id(uint32_t write_ptr, uint32_t write_len, uint32_t flags);
 | `write_len` | `uint32_t` | Buffer length; must be at least 32. |
 | `flags` | `uint32_t` | `0` = during a failed-emit callback, return the emitted txn's stored hash (`sfTransactionHash`); otherwise return the computed transaction id. |
 
-<!-- evidence: Xahau/xahaud release commit `d20e8ffb561034101d24668adbe9a513f639cb37`, `src/xrpld/app/hook/detail/HookAPI.cpp:1609-1617` — `HookAPI::otxn_id` selects `sfTransactionHash` only when `emitFailure` is active and `flags == 0`; every other case uses `getTransactionID()`. -->
+<!-- evidence: Xahau/xahaud release commit `22678ca539b5771a90ee84e7278730dfcfa09ad4`, `src/xrpld/app/hook/detail/HookAPI.cpp:1612-1621` — `HookAPI::otxn_id` selects `sfTransactionHash` only when `emitFailure` is active and `flags == 0`; every other case uses `getTransactionID()`. -->
 
 **Return value.** Returns the number of bytes written (32) on success. Errors:
 `TOO_SMALL` (-4) if `write_len < 32`; `OUT_OF_BOUNDS` (-1) if the buffer is outside memory.
