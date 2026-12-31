@@ -20,6 +20,8 @@ for the return-value and error-code conventions they follow, see
 | [`trace_num`](trace_num.md) | Write a message + signed integer to the trace log. |
 | [`trace_float`](trace_float.md) | Write a message + XFL float to the trace log. |
 
+<!-- evidence: The `trace_float` index entry corresponds to the release wrapper and signature in xahaud commit `22678ca539b5771a90ee84e7278730dfcfa09ad4`; see `include/xrpl/hook/hook_api.macro:258-260` and `src/xrpld/app/hook/detail/applyHook.cpp:3528-3581`. -->
+
 ## Related documents
 
 - [Utility APIs](../utility/README.md) — return-value conventions, `util_keylet`, and the other `util_*` functions.
