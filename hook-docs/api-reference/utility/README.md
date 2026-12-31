@@ -5,11 +5,13 @@ sidebarTitle: "Utility APIs"
 # Utility APIs
 
 Helper functions for cryptography, address conversion, keylet computation,
-serialized-object (STO) inspection/editing, and debug tracing. These functions do
-not read or mutate ledger state directly (with the exception of `util_keylet`,
-which consults the active `Rules`/amendments to decide which keylet types are
-available). They are pure helpers you call to prepare data for the state, slot,
-emit, and transaction APIs documented elsewhere.
+serialized-object (STO) inspection/editing, and debug tracing. Most of these
+functions do not read or mutate ledger state directly. Exceptions include
+`util_keylet`, which consults the active `Rules`/amendments to decide which
+keylet types are available, and the RNG APIs, which consume and update the
+ledger's RNG state. They are helpers you call to prepare data for the state,
+slot, emit, and transaction APIs documented elsewhere.
+<!-- evidence: On xahaud release commit `22678ca539b5771a90ee84e7278730dfcfa09ad4`, `rng_next` reads the ledger random object and updates its random state (`src/xrpld/app/hook/detail/HookAPI.cpp:1953-1955,1973-1993`). -->
 
 `dice` and `util_random` require the `featureRNG` amendment; a few `util_keylet`
 *keylet types* are individually amendment-gated — see below. This page covers the
