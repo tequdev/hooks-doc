@@ -270,7 +270,7 @@ The fields set on each `sfHookExecution` object are:
 
 - `sfHookResult` — the exit type (`ExitType`: `ACCEPT`, `ROLLBACK`, `WASM_ERROR`, or `UNSET`
   when the hook returned without calling `accept` or `rollback`).
-  <!-- evidence: `exitType` starts as `UNSET` (gated by `fixXahauV3`, enabled on mainnet; `src/xrpld/app/hook/detail/applyHook.cpp:1085-1088`) and the release test expects `sfHookResult == UNSET` in metadata for a hook execution that ended without an exit type being set (`src/test/app/SetHook_test.cpp:3670-3677`), release commit `d20e8ffb561034101d24668adbe9a513f639cb37`. -->
+  <!-- evidence: In xahaud release `2026.12.7-release+4453` (`22678ca539b5771a90ee84e7278730dfcfa09ad4`), `exitType` starts as `UNSET` when `fixXahauV3` is enabled (`src/xrpld/app/hook/detail/applyHook.cpp:1085-1088`), and the release test verifies `sfHookResult == UNSET` for the unfixed path (`src/test/app/SetHook_test.cpp:3814-3824`). -->
 - `sfHookAccount` — the account the hook that produced this entry is installed on.
 - `sfHookReturnCode` — the exit/return code the hook passed to `accept`/`rollback`.
 - `sfHookReturnString` — the message buffer passed to `accept`/`rollback`.
