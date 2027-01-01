@@ -21,7 +21,7 @@ int64_t otxn_field(uint32_t write_ptr, uint32_t write_len, uint32_t field_id);
 `write_ptr == 0` and `write_len == 0`: the field value packed into an `int64_t` (via
 `data_as_int64`), useful for small numeric fields. Errors:
 
-<!-- evidence: `otxn_field` serializes the field, then `WRITE_WASM_MEMORY_OR_RETURN_AS_INT64` strips the leading variable-length byte for account fields and returns the number of payload bytes written (`src/xrpld/app/hook/detail/applyHook.cpp:1914-1949`, `include/xrpl/hook/Macro.h:278-303`, Xahau release commit `d20e8ffb561034101d24668adbe9a513f639cb37`). -->
+<!-- evidence: `otxn_field` validates pointer/length mode, serializes the field, then `WRITE_WASM_MEMORY_OR_RETURN_AS_INT64` strips the leading variable-length byte for account fields and returns the number of payload bytes written (`src/xrpld/app/hook/detail/applyHook.cpp:1920-1955`, `include/xrpl/hook/Macro.h:278-303`, Xahau release commit `22678ca539b5771a90ee84e7278730dfcfa09ad4`). -->
 `INVALID_ARGUMENT` (-7) if `write_ptr == 0` but `write_len != 0`;
 `OUT_OF_BOUNDS` (-1) for a bad buffer; `INVALID_FIELD` (-17) if `field_id` resolves to
 `sfInvalid`; `DOESNT_EXIST` (-5) if the field is not present on the transaction;
@@ -31,8 +31,8 @@ int64 form for a field larger than 8 bytes, or if the encoded value would set th
 
 <!--
 Evidence:
-- xahaud: src/xrpld/app/hook/detail/applyHook.cpp:1914-1949; src/xrpld/app/hook/detail/HookAPI.cpp:1579-1606
-- commit: d20e8ffb561034101d24668adbe9a513f639cb37
+- xahaud: src/xrpld/app/hook/detail/applyHook.cpp:1920-1958; src/xrpld/app/hook/detail/HookAPI.cpp:1582-1610
+- commit: 22678ca539b5771a90ee84e7278730dfcfa09ad4
 - notes: the release wrapper validates the pointer/length mode and serializes the field; the API returns INVALID_FIELD for sfInvalid and DOESNT_EXIST for an absent field, while the int64 conversion rejects values longer than 8 bytes or with bit 63 set.
 -->
 
