@@ -29,7 +29,8 @@ account, targeting the hook account under the current namespace.
 `RESERVE_INSUFFICIENT` (-38) if a new entry would exceed the account reserve;
 `TOO_MANY_STATE_MODIFICATIONS` (-44) once 256 entries have been modified this execution;
 `TOO_MANY_NAMESPACES` (-45) if a new namespace would exceed 256;
-`INTERNAL_ERROR` (-2) if the account object cannot be read.
+`INTERNAL_ERROR` (-2) if the executing hook account cannot be read.
+<!-- evidence: `state_set` delegates to `state_foreign_set` with the account omitted, and the wrapper returns `INTERNAL_ERROR` when the executing hook account is absent (`src/xrpld/app/hook/detail/applyHook.cpp:1269-1288, 1373-1378`); the `DOESNT_EXIST` path in `set_state_cache` applies to a missing selected target account in the foreign-write path, not this local wrapper (`src/xrpld/app/hook/detail/HookAPI.cpp:2981-2984, 2246-2249`); Xahau/xahaud release commit `22678ca539b5771a90ee84e7278730dfcfa09ad4`. -->
 
 **Common failure patterns.**
 - Trying to create many new entries on an under-funded account → `RESERVE_INSUFFICIENT`.
